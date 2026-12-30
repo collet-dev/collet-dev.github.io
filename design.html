@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Language &amp; Presentation Mocks — Collet</title>
+  <meta name="description" content="Collet's unified terminal design language across collet, alder, strop, writfold, and Borrowed Giants—with live palette-switched visual mock plates.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/tokens.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('collet-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <style>
+    .palette-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--paper-raised);
+      border: 1px solid var(--hairline-strong);
+      margin-bottom: 1.5rem;
+    }
+    .palette-bar-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-3);
+      margin-right: 0.35rem;
+    }
+    .pal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.38rem 0.72rem;
+      border-radius: 6px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--paper-sunken);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .pal-btn.active {
+      border-color: var(--brass);
+      background: var(--paper-raised);
+      box-shadow: 0 0 0 1px var(--brass);
+      font-weight: 650;
+    }
+    .pal-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      border: 1px solid rgba(128,128,128,0.35);
+      display: inline-block;
+    }
+
+    /* Live Preview Surface driven by JS variables */
+    .plate-scope {
+      --p-ground: #201E1C;
+      --p-surface: #2A2826;
+      --p-raised: #35322F;
+      --p-sel: #2F4149;
+      --p-border: rgba(239, 235, 227, 0.14);
+      --p-ink: #EFEBE3;
+      --p-sec: #D0CABF;
+      --p-muted: #968F85;
+      --p-faint: #625D57;
+      --p-focus: #E8985F;
+      --p-on-focus: #1F130B;
+      --p-ok: #A4D3BD;
+      --p-info: #A9C3CF;
+      --p-warn: #EEB480;
+      --p-danger: #EF9584;
+      --p-type: #B5DECC;
+    }
+
+    .ansi-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 0.5rem;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: var(--p-ground);
+      border: 1px solid var(--p-border);
+      font-family: var(--font-mono);
+    }
+    .ansi-cell {
+      padding: 0.55rem 0.6rem;
+      border-radius: 6px;
+      background: var(--p-surface);
+      border: 1px solid var(--p-border);
+      font-size: 0.72rem;
+    }
+    .ansi-bar {
+      height: 16px;
+      border-radius: 3px;
+      margin-bottom: 0.38rem;
+      border: 1px solid rgba(128,128,128,0.22);
+    }
+    .ansi-idx { color: var(--p-muted); font-size: 0.66rem; }
+    .ansi-hex { color: var(--p-ink); display: block; font-size: 0.7rem; }
+    .ansi-cr { color: var(--p-ok); font-size: 0.66rem; }
+
+    .plate-card {
+      margin-bottom: 1.75rem;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--p-ground);
+      border: 1px solid var(--p-border);
+      box-shadow: var(--shadow-term);
+      color: var(--p-ink);
+    }
+    .plate-chrome {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.65rem 1rem;
+      background: var(--p-surface);
+      border-bottom: 1px solid var(--p-border);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+    .plate-title { color: var(--p-sec); }
+    .plate-title strong { color: var(--p-ink); }
+    .plate-btns { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .plate-btn {
+      padding: 0.25rem 0.6rem;
+      border-radius: 5px;
+      border: 1px solid var(--p-border);
+      background: var(--p-raised);
+      color: var(--p-muted);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+    .plate-btn.active {
+      background: var(--p-focus);
+      color: var(--p-on-focus);
+      border-color: var(--p-focus);
+      font-weight: 700;
+    }
+    .plate-body {
+      padding: 1rem 1.15rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.56;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .plate-footer {
+      padding: 0.45rem 1rem;
+      background: var(--p-surface);
+      border-top: 1px solid var(--p-border);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--p-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .c-ink    { color: var(--p-ink); }
+    .c-sec    { color: var(--p-sec); }
+    .c-muted  { color: var(--p-muted); }
+    .c-faint  { color: var(--p-faint); }
+    .c-focus  { color: var(--p-focus); font-weight: 650; }
+    .c-ok     { color: var(--p-ok); }
+    .c-info   { color: var(--p-info); }
+    .c-warn   { color: var(--p-warn); }
+    .c-danger { color: var(--p-danger); }
+    .c-type   { color: var(--p-type); }
+    .c-pill-ok {
+      background: color-mix(in srgb, var(--p-ok) 18%, transparent);
+      color: var(--p-ok);
+      padding: 0 0.35rem;
+      border-radius: 3px;
+      font-weight: 650;
+    }
+    .c-pill-focus {
+      background: var(--p-focus);
+      color: var(--p-on-focus);
+      padding: 0 0.35rem;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    .c-row-sel {
+      display: inline-block;
+      width: 100%;
+      background: var(--p-sel);
+      border-left: 2px solid var(--p-focus);
+      padding-left: 0.35rem;
+      margin-left: -0.45rem;
+    }
+
+    /* Intentional 90s VGA "Before" simulation */
+    .vga-box { color: #888; }
+    .vga-red { color: #ff5555; font-weight: 700; }
+    .vga-cyn { color: #55ffff; }
+    .vga-mag { color: #ff55ff; }
+    .vga-ylw { color: #ffff55; }
+    .vga-grn { color: #55ff55; }
+    .vga-blu { color: #5555ff; font-weight: 700; }
+    .vga-ow  { background: #00aa00; color: #0000aa; font-weight: 700; }
+
+    .laws-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    @media (max-width: 900px) {
+      .ansi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .laws-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .ansi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/collet-mark.svg" alt="" width="28" height="28">
+        <span>collet</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#instruments">Tier 1 Mocks</a>
+        <a href="/design.html" style="color: var(--ink); font-weight: 600;">Design Language</a>
+        <a href="/basis.html">Terminal Basis</a>
+        <a href="#plates">Visual Plates</a>
+        <a href="#bridges">L1 + L2 Bridges</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">Theme</button>
+        <a class="icon-btn" href="https://github.com/collet-dev/collet">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>RFC-0005 · Unified Terminal Design Language</p>
+        <h1>One semantic grammar across every tool in the terminal.</h1>
+        <p class="hero-lead">
+          Borrowed Giants don't need to be rewritten to feel cohesive. Just as <strong>Alder Linux</strong> projects one token file across GTK, Qt, and KWin, <strong>Collet</strong> unifies <code>alder</code>, <code>strop</code>, <code>writfold</code>, <code>collet</code>, and 18 Borrowed Giants through <strong>L1 Palette Bridges</strong> (<code>stride theme</code>, 0.00 ms runtime cost) and <strong>L2 Presentation</strong> (<code>seam</code> Hex, JSONL, and inline tables).
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#plates">Judge the Visual Plates ↓</a>
+          <a class="btn btn-secondary" href="/basis.html">Formal Terminal Basis (𝓑)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01 · The Six Non-Negotiable Laws</p>
+            <h2>The Carbon Canon</h2>
+            <p class="section-sub">
+              Every project keeps its own signature surface temperature and focus hue, while obeying one invariant typographic and contrast grammar.
+            </p>
+          </div>
+        </div>
+
+        <div class="laws-grid">
+          <div class="pillar-card">
+            <h3>1. <code>focus</code> Means "Here", Never Syntax</h3>
+            <p>Copper/Brass marks only active loci: cursor, <code>▸</code>, active hunk <code>▌</code>, search hit, active stamp. Static syntax types use calm cyan/verdigris—never the focus hue.</p>
+          </div>
+          <div class="pillar-card">
+            <h3>2. Planes &amp; Hairlines Over Box Cages</h3>
+            <p>No <code>┌──┬──┐</code> ASCII fences. Structure comes from quiet background planes (<code>ground → surface → raised</code>), single <code>│</code> hairlines, and 2-space column gutters.</p>
+          </div>
+          <div class="pillar-card">
+            <h3>3. 70%+ Neutral Ink &amp; <code>SGR 39/49</code></h3>
+            <p>Color is reserved for signal, never wallpaper. Inline CLI outputs (<code>stride prompt</code>, <code>gauge --summary</code>, <code>seam --inline</code>) inherit terminal ground so light/dark shells never get dark slabs.</p>
+          </div>
+          <div class="pillar-card">
+            <h3>4. Lean-Proved ANSI-16 Contrast</h3>
+            <p>Every palette's 16 ANSI slots are mathematically checked: <code>≥ 4.5:1</code> on slots <code>1..6, 9..14</code>, <code>≥ 3.0:1</code> on slot <code>8</code> (dim), and <code>≥ 4.5:1</code> for <code>0</code> on <code>7/15</code> pills.</p>
+          </div>
+          <div class="pillar-card">
+            <h3>5. Zero-Cost L1 Bridges</h3>
+            <p><code>stride theme</code> generates <code>LS_COLORS</code> (killing WSL2 neon-green <code>0777</code> blocks), 24-bit <code>JQ_COLORS</code>, <code>RIPGREP_CONFIG_PATH</code>, <code>eza</code>, <code>yazi</code>, <code>tmux</code>, and live <code>OSC 4/10/11/12</code>.</p>
+          </div>
+          <div class="pillar-card">
+            <h3>6. One Universal Sink (<code>seam</code>)</h3>
+            <p>No brittle per-tool wrapper binaries. <code>seam</code> absorbs <code>hexyl</code> (<code>DocumentKind::Hex</code>), retires <code>delta</code> (<code>--paging=never</code>), and renders <code>--json</code> tables/trees for <code>hyperfine</code>, <code>duckdb</code>, and <code>gh</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plates" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">02 · Live Palette-Switched Contract Plates</p>
+            <h2>Judge Every Surface Before We Build It</h2>
+            <p class="section-sub">
+              Switch between your workstation palettes below—every ANSI-16 swatch and all four mock plates update live so you can judge contrast, density, and cohesion directly.
+            </p>
+          </div>
+        </div>
+
+        <div class="palette-bar" role="group" aria-label="Active workstation palette">
+          <span class="palette-bar-label">Live Palette:</span>
+          <button class="pal-btn active" data-palette="strop-copper" type="button"><span class="pal-swatch" style="background:#201E1C;box-shadow:inset 4px 0 0 #E8985F;"></span>strop-copper</button>
+          <button class="pal-btn" data-palette="collet-dark" type="button"><span class="pal-swatch" style="background:#11181F;box-shadow:inset 4px 0 0 #E3A54B;"></span>collet-dark</button>
+          <button class="pal-btn" data-palette="alder-dark" type="button"><span class="pal-swatch" style="background:#181715;box-shadow:inset 4px 0 0 #EDA06E;"></span>alder-dark</button>
+          <button class="pal-btn" data-palette="alder-light" type="button"><span class="pal-swatch" style="background:#FDFBF6;box-shadow:inset 4px 0 0 #B85C2A;"></span>alder-light</button>
+          <button class="pal-btn" data-palette="collet-light" type="button"><span class="pal-swatch" style="background:#FDFBF6;box-shadow:inset 4px 0 0 #B97822;"></span>collet-light</button>
+          <button class="pal-btn" data-palette="writfold" type="button"><span class="pal-swatch" style="background:#131417;box-shadow:inset 4px 0 0 #F05D3B;"></span>writfold</button>
+        </div>
+
+        <div id="plate-scope" class="plate-scope">
+          <!-- Live ANSI-16 Strip -->
+          <div style="margin-bottom: 1.75rem;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.45rem;">
+              <span class="mono" style="font-size:0.74rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.06em;">Compiled ANSI-16 Palette &amp; Contrast Audit (<span id="pal-active-name">strop-copper</span>)</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--teal);">WCAG verified · OSC 4;0..15 ready</span>
+            </div>
+            <div id="ansi-grid" class="ansi-grid"></div>
+          </div>
+
+          <!-- PLATE 1: seam --hex vs 90s hexyl -->
+          <div class="plate-card">
+            <div class="plate-chrome">
+              <span class="plate-title"><strong>Plate 01 · Binary Inspection</strong> — <code>seam target/release/gauge</code> (<code>DocumentKind::Hex</code>)</span>
+              <div class="plate-btns">
+                <button class="plate-btn active" data-p1="after" type="button">After: seam --hex</button>
+                <button class="plate-btn" data-p1="before" type="button">Before: 90s hexyl</button>
+              </div>
+            </div>
+            <div id="plate-1-body" class="plate-body"></div>
+            <div class="plate-footer">
+              <span>Retires <code>hexyl</code> · 0x00 zero-runs dimmed to faint <code>·</code> · O(1) virtual scroll over multi-GiB binaries</span>
+              <span><code>/</code> hex+ASCII search · <code>y</code> OSC 52 yank</span>
+            </div>
+          </div>
+
+          <!-- PLATE 2: seam --inline / JsonStream (hyperfine, duckdb, gauge --jsonl) -->
+          <div class="plate-card">
+            <div class="plate-chrome">
+              <span class="plate-title"><strong>Plate 02 · Universal <code>--json</code> Presenter</strong> — <code>seam</code> Auto-Table &amp; Tree Fold</span>
+              <div class="plate-btns">
+                <button class="plate-btn active" data-p2="hyperfine" type="button">hyperfine | seam --inline</button>
+                <button class="plate-btn" data-p2="duckdb" type="button">duckdb -json | seam</button>
+                <button class="plate-btn" data-p2="jsonl" type="button">gauge --jsonl | seam (z fold)</button>
+              </div>
+            </div>
+            <div id="plate-2-body" class="plate-body"></div>
+            <div class="plate-footer">
+              <span>Borderless hairline tables via <code>collet-tui::apportion_table</code> · <code>t</code> toggle Tree ↔ Table · <code>z</code> fold</span>
+              <span>Zero wrapper binaries · 0 process forks</span>
+            </div>
+          </div>
+
+          <!-- PLATE 3: L1 Palette Bridges (rg, eza, jq on WSL2) -->
+          <div class="plate-card">
+            <div class="plate-chrome">
+              <span class="plate-title"><strong>Plate 03 · L1 Palette Bridges</strong> — <code>rg</code>, <code>eza -la</code>, and <code>jq</code> under <code>stride theme env</code></span>
+              <div class="plate-btns">
+                <button class="plate-btn active" data-p3="after" type="button">After: stride theme env (0.00 ms)</button>
+                <button class="plate-btn" data-p3="before" type="button">Before: Raw VGA + WSL2 ow=34;42</button>
+              </div>
+            </div>
+            <div id="plate-3-body" class="plate-body"></div>
+            <div class="plate-footer">
+              <span>Generated <code>LS_COLORS</code>, <code>EZA_COLORS</code>, 24-bit <code>JQ_COLORS</code>, <code>RIPGREP_CONFIG_PATH</code></span>
+              <span>Fixes WSL2 <code>/mnt/c</code> neon-green 0777 directories</span>
+            </div>
+          </div>
+
+          <!-- PLATE 4: stride pick + gauge F6 Ports -->
+          <div class="plate-card">
+            <div class="plate-chrome">
+              <span class="plate-title"><strong>Plate 04 · Terminal Basis Closures</strong> — <code>stride pick</code> (χ) &amp; <code>gauge</code> F6 Ports</span>
+              <div class="plate-btns">
+                <button class="plate-btn active" data-p4="pick" type="button">fd | stride pick (InlineDrawer)</button>
+                <button class="plate-btn" data-p4="ports" type="button">gauge F6 Ports (pidfd kill)</button>
+              </div>
+            </div>
+            <div id="plate-4-body" class="plate-body"></div>
+            <div class="plate-footer">
+              <span>Closes Interactive Choice (χ) and Port → Grove → 3-step <code>pidfd</code> kill without new binaries</span>
+              <span>100% consistent semantic tokens</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bridges" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">03 · Zero-Daemon Workflow</p>
+            <h2>How <code>stride theme</code> Keeps Every Config Drift-Free</h2>
+            <p class="section-sub">
+              Modeled directly on <code>alder-theme-bridges</code>: pure token emitters in <code>collet-term::bridges</code> (<code>effects = []</code>), sentinel-guarded file writes, and CI drift checks so stale Gruvbox or Catppuccin hexes never creep back in.
+            </p>
+          </div>
+        </div>
+
+        <div class="roadmap-grid">
+          <div class="phase-card">
+            <span class="phase-num">01 · Env</span>
+            <h3 class="mono">stride theme env</h3>
+            <p>&lt;0.3 ms cached Bash export for <code>LS_COLORS</code>, <code>EZA_COLORS</code>, 24-bit <code>JQ_COLORS</code>, <code>RIPGREP_CONFIG_PATH</code>, <code>BAT_THEME</code>, <code>GH_PAGER</code>.</p>
+          </div>
+          <div class="phase-card">
+            <span class="phase-num">02 · Apply</span>
+            <h3 class="mono">stride theme apply</h3>
+            <p>Sentinel-guarded config emitters for <code>ripgrep</code>, <code>eza</code>, <code>yazi</code>, <code>tmux</code>, <code>lazygit</code>, <code>gh-dash</code>, <code>fastfetch</code>, and Windows Terminal JSON.</p>
+          </div>
+          <div class="phase-card">
+            <span class="phase-num">03 · Live</span>
+            <h3 class="mono">stride theme osc</h3>
+            <p>Instant <code>OSC 4/10/11/12</code> live dark ↔ light palette switching inside Windows Terminal, Ghostty, Alacritty, and <code>tmux</code>.</p>
+          </div>
+          <div class="phase-card">
+            <span class="phase-num">04 · Gate</span>
+            <h3 class="mono">stride theme check</h3>
+            <p>Verifies committed theme files match <code>collet-term</code> byte-for-byte in CI—zero silent drift.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>collet-dev</strong> · Unified terminal design language (RFC-0005).</span>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/basis.html">Terminal Basis</a>
+        <a href="https://github.com/collet-dev/collet">Monorepo</a>
+        <a href="https://alderlinux.github.io/">Alder Linux</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var palettes = {
+        'strop-copper': {
+          name: 'strop-copper (Workstation Default)',
+          ground: '#201E1C', surface: '#2A2826', raised: '#35322F', sel: '#2F4149',
+          border: 'rgba(239,235,227,0.14)', ink: '#EFEBE3', sec: '#D0CABF', muted: '#968F85', faint: '#625D57',
+          focus: '#E8985F', onFocus: '#1F130B', ok: '#A4D3BD', info: '#A9C3CF', warn: '#EEB480', danger: '#EF9584', type: '#B5DECC',
+          ansi: ['#201E1C','#EF9584','#A4D3BD','#EEB480','#A9C3CF','#D4A8C8','#9CC8C3','#D0CABF','#968F85','#F5ABA0','#B8E0CD','#F3C79A','#BED4DF','#E0BBD6','#B1D6D1','#EFEBE3']
+        },
+        'collet-dark': {
+          name: 'collet-dark (Blued Steel & Brass)',
+          ground: '#11181F', surface: '#162029', raised: '#1C2833', sel: '#243443',
+          border: 'rgba(234,229,219,0.14)', ink: '#EAE5DB', sec: '#C6CCD2', muted: '#8493A0', faint: '#5D6C78',
+          focus: '#E3A54B', onFocus: '#11181F', ok: '#57B89F', info: '#6AA9D4', warn: '#E0B04E', danger: '#E57B73', type: '#7AC7BA',
+          ansi: ['#11181F','#E57B73','#57B89F','#E0B04E','#6AA9D4','#C69AD4','#7AC7BA','#C6CCD2','#8493A0','#EE968F','#76CBB5','#EBC36F','#89BEE2','#D5B2E0','#96D5CA','#EAE5DB']
+        },
+        'alder-dark': {
+          name: 'alder-dark (Alder v3 Charcoal & Copper)',
+          ground: '#181715', surface: '#201E1C', raised: '#2C2A27', sel: '#342F29',
+          border: 'rgba(239,235,227,0.13)', ink: '#EFEBE3', sec: '#ADA79E', muted: '#878179', faint: '#625D57',
+          focus: '#EDA06E', onFocus: '#1F130B', ok: '#8CCBA6', info: '#74A9CC', warn: '#E0B04E', danger: '#E0736A', type: '#7FB4D6',
+          ansi: ['#181715','#E0736A','#8CCBA6','#E0B04E','#74A9CC','#B99CD4','#7EC0B7','#ADA79E','#878179','#EB9189','#A3D8B8','#EBC470','#90BEDA','#C9B2E0','#98CFC8','#EFEBE3']
+        },
+        'alder-light': {
+          name: 'alder-light (Alder v3 Hero Paper)',
+          ground: '#FDFBF6', surface: '#F3EFE6', raised: '#E7E1D5', sel: '#DFD8CA',
+          border: 'rgba(29,35,32,0.13)', ink: '#1D2320', sec: '#424A45', muted: '#646B65', faint: '#98948A',
+          focus: '#B85C2A', onFocus: '#FFFFFF', ok: '#2B6849', info: '#2A5B7B', warn: '#8B5E0E', danger: '#A1372E', type: '#23636D',
+          ansi: ['#1D2320','#A1372E','#2B6849','#8B5E0E','#2A5B7B','#6B458C','#23636D','#565E57','#646B65','#B5443A','#347A56','#9C6B14','#336B8F','#7C53A0','#2C7580','#FDFBF6']
+        },
+        'collet-light': {
+          name: 'collet-light (Archival Paper & Brass)',
+          ground: '#FDFBF6', surface: '#F3EFE6', raised: '#E9E3D6', sel: '#DFD7C6',
+          border: 'rgba(23,35,44,0.13)', ink: '#17232C', sec: '#3F4D58', muted: '#5D6A74', faint: '#939BA1',
+          focus: '#B06E18', onFocus: '#FFFFFF', ok: '#226656', info: '#265879', warn: '#8A5D10', danger: '#A33A31', type: '#1E636B',
+          ansi: ['#17232C','#A33A31','#226656','#8A5D10','#265879','#69468A','#1E636B','#46535E','#5D6A74','#B8463C','#2B7866','#9D6A14','#30698F','#7B54A0','#27757E','#FDFBF6']
+        },
+        'writfold': {
+          name: 'writfold (Obsidian & Signal Orange)',
+          ground: '#131417', surface: '#1B1D22', raised: '#24272F', sel: '#23262E',
+          border: 'rgba(229,231,236,0.13)', ink: '#E5E7EC', sec: '#B5BAC6', muted: '#858B98', faint: '#555B68',
+          focus: '#F05D3B', onFocus: '#131417', ok: '#4EC07A', info: '#7E9EF0', warn: '#EAB642', danger: '#F4586A', type: '#66C5DB',
+          ansi: ['#131417','#F4586A','#4EC07A','#EAB642','#7E9EF0','#B892F0','#66C5DB','#B5BAC6','#858B98','#F77B89','#6ECF94','#F0C869','#9BB4F4','#C9AAF4','#85D3E4','#E5E7EC']
+        }
+      };
+
+      var state = { pal: 'strop-copper', p1: 'after', p2: 'hyperfine', p3: 'after', p4: 'pick', jsonFold: false };
+      var scope = document.getElementById('plate-scope');
+
+      function lum(hex) {
+        var r = parseInt(hex.slice(1,3), 16) / 255;
+        var g = parseInt(hex.slice(3,5), 16) / 255;
+        var b = parseInt(hex.slice(5,7), 16) / 255;
+        function f(c) { return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+      }
+      function contrast(a, b) {
+        var l1 = lum(a), l2 = lum(b);
+        return ((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)).toFixed(1);
+      }
+
+      function applyPalette() {
+        var p = palettes[state.pal];
+        scope.style.setProperty('--p-ground', p.ground);
+        scope.style.setProperty('--p-surface', p.surface);
+        scope.style.setProperty('--p-raised', p.raised);
+        scope.style.setProperty('--p-sel', p.sel);
+        scope.style.setProperty('--p-border', p.border);
+        scope.style.setProperty('--p-ink', p.ink);
+        scope.style.setProperty('--p-sec', p.sec);
+        scope.style.setProperty('--p-muted', p.muted);
+        scope.style.setProperty('--p-faint', p.faint);
+        scope.style.setProperty('--p-focus', p.focus);
+        scope.style.setProperty('--p-on-focus', p.onFocus);
+        scope.style.setProperty('--p-ok', p.ok);
+        scope.style.setProperty('--p-info', p.info);
+        scope.style.setProperty('--p-warn', p.warn);
+        scope.style.setProperty('--p-danger', p.danger);
+        scope.style.setProperty('--p-type', p.type);
+        document.getElementById('pal-active-name').textContent = p.name;
+
+        var names = ['0 bg','1 red','2 grn','3 ylw','4 blu','5 mag','6 cyn','7 fg','8 dim','9 red+','10 grn+','11 ylw+','12 blu+','13 mag+','14 cyn+','15 fg+'];
+        document.getElementById('ansi-grid').innerHTML = p.ansi.map(function (hex, i) {
+          var cr = i === 0 ? 'ground' : contrast(hex, p.ground) + ':1';
+          return '<div class="ansi-cell"><div class="ansi-bar" style="background:' + hex + '"></div><span class="ansi-idx">' + names[i] + '</span><span class="ansi-hex">' + hex + '</span><span class="ansi-cr">' + cr + '</span></div>';
+        }).join('');
+      }
+
+      function renderPlates() {
+        var p1 = document.getElementById('plate-1-body');
+        if (state.p1 === 'after') {
+          p1.innerHTML =
+            '<span class="c-muted">offset   │ 00 01 02 03 04 05 06 07  08 09 0a 0b 0c 0d 0e 0f │ decoded ASCII</span>\n' +
+            '<span class="c-faint">─────────┼──────────────────────────────────────────────────┼─────────────────</span>\n' +
+            '<span class="c-muted">00000000</span> <span class="c-faint">│</span> <span class="c-warn">7f</span> <span class="c-ok">45 4c 46</span> <span class="c-info">02 01 01</span> <span class="c-faint">00  00 00 00 00 00 00 00 00</span> <span class="c-faint">│</span> <span class="c-warn">·</span><span class="c-ok">ELF</span><span class="c-info">···</span><span class="c-faint">·········</span>\n' +
+            '<span class="c-muted">00000010</span> <span class="c-faint">│</span> <span class="c-info">03</span> <span class="c-faint">00</span> <span class="c-info">3e</span> <span class="c-faint">00</span> <span class="c-info">01</span> <span class="c-faint">00 00 00</span>  <span class="c-sec">40 9a 01</span> <span class="c-faint">00 00 00 00 00</span> <span class="c-faint">│</span> <span class="c-info">·</span><span class="c-faint">·</span><span class="c-info">&gt;</span><span class="c-faint">·</span><span class="c-info">·</span><span class="c-faint">···</span><span class="c-sec">@··</span><span class="c-faint">·····</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">00000020</span> <span class="c-faint">│</span> <span class="c-sec">40</span> <span class="c-faint">00 00 00 00 00 00 00</span>  <span class="c-focus">c8 31 0d</span> <span class="c-faint">00 00 00 00 00</span> <span class="c-faint">│</span> <span class="c-sec">@</span><span class="c-faint">·······</span><span class="c-focus">·1·</span><span class="c-faint">·····</span></span>\n' +
+            '<span class="c-muted">00000030</span> <span class="c-faint">│</span> <span class="c-faint">00 00 00 00</span> <span class="c-info">40</span> <span class="c-faint">00</span> <span class="c-info">38</span> <span class="c-faint">00</span>  <span class="c-info">0c</span> <span class="c-faint">00</span> <span class="c-info">40</span> <span class="c-faint">00</span> <span class="c-info">22</span> <span class="c-faint">00</span> <span class="c-info">21</span> <span class="c-faint">00</span> <span class="c-faint">│</span> <span class="c-faint">····</span><span class="c-info">@</span><span class="c-faint">·</span><span class="c-info">8</span><span class="c-faint">··</span><span class="c-info">·</span><span class="c-faint">·</span><span class="c-info">@</span><span class="c-faint">·</span><span class="c-info">"</span><span class="c-faint">·</span><span class="c-info">!</span><span class="c-faint">·</span>\n' +
+            '<span class="c-faint">00000040 │ ··· 240 zero bytes collapsed (press z to expand) ···</span>\n' +
+            '<span class="c-muted">00000130</span> <span class="c-faint">│</span> <span class="c-ok">2f 6c 69 62 36 34 2f 6c  64 2d 6c 69 6e 75 78 2e</span> <span class="c-faint">│</span> <span class="c-ok">/lib64/ld-linux.</span>';
+        } else {
+          p1.innerHTML =
+            '<span class="vga-box">┌────────┬─────────────────────────┬─────────────────────────┬────────┬────────┐</span>\n' +
+            '<span class="vga-box">│</span>00000000<span class="vga-box">│</span> <span class="vga-mag">7f</span> <span class="vga-cyn">45 4c 46</span> <span class="vga-mag">02 01 01</span> <span class="vga-box">00</span> <span class="vga-box">│</span> <span class="vga-box">00 00 00 00 00 00 00 00</span> <span class="vga-box">│</span><span class="vga-mag">×</span><span class="vga-cyn">ELF</span><span class="vga-mag">•••</span><span class="vga-box">⋄</span><span class="vga-box">│</span><span class="vga-box">⋄⋄⋄⋄⋄⋄⋄⋄</span><span class="vga-box">│</span>\n' +
+            '<span class="vga-box">│</span>00000010<span class="vga-box">│</span> <span class="vga-mag">03</span> <span class="vga-box">00</span> <span class="vga-cyn">3e</span> <span class="vga-box">00</span> <span class="vga-mag">01</span> <span class="vga-box">00 00 00</span> <span class="vga-box">│</span> <span class="vga-cyn">40</span> <span class="vga-ylw">9a</span> <span class="vga-mag">01</span> <span class="vga-box">00 00 00 00 00</span> <span class="vga-box">│</span><span class="vga-mag">•</span><span class="vga-box">⋄</span><span class="vga-cyn">&gt;</span><span class="vga-box">⋄</span><span class="vga-mag">•</span><span class="vga-box">⋄⋄⋄</span><span class="vga-box">│</span><span class="vga-cyn">@</span><span class="vga-ylw">×</span><span class="vga-mag">•</span><span class="vga-box">⋄⋄⋄⋄⋄</span><span class="vga-box">│</span>\n' +
+            '<span class="vga-box">│</span>00000020<span class="vga-box">│</span> <span class="vga-cyn">40</span> <span class="vga-box">00 00 00 00 00 00 00</span> <span class="vga-box">│</span> <span class="vga-ylw">c8</span> <span class="vga-cyn">31</span> <span class="vga-grn">0d</span> <span class="vga-box">00 00 00 00 00</span> <span class="vga-box">│</span><span class="vga-cyn">@</span><span class="vga-box">⋄⋄⋄⋄⋄⋄⋄</span><span class="vga-box">│</span><span class="vga-ylw">×</span><span class="vga-cyn">1</span><span class="vga-grn">_</span><span class="vga-box">⋄⋄⋄⋄⋄</span><span class="vga-box">│</span>\n' +
+            '<span class="vga-box">└────────┴─────────────────────────┴─────────────────────────┴────────┴────────┘</span>';
+        }
+
+        var p2 = document.getElementById('plate-2-body');
+        if (state.p2 === 'hyperfine') {
+          p2.innerHTML =
+            '<span class="c-muted">$ hyperfine --warmup 5 --export-json - "seam HEAD~1..HEAD --json" "git diff HEAD~1 | delta" | seam --inline</span>\n\n' +
+            '<span class="c-muted">COMMAND                           MEAN          ± σ          MIN        MAX     RELATIVE</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-ink">seam HEAD~1..HEAD --json</span>          <span class="c-ok">5.65 ms</span>   <span class="c-muted">0.18 ms</span>      <span class="c-sec">5.46 ms</span>    <span class="c-sec">6.00 ms</span>   <span class="c-pill-ok">1.00× fastest</span></span>\n' +
+            '<span class="c-sec">git diff HEAD~1 | delta</span>          <span class="c-warn">24.80 ms</span>   <span class="c-muted">1.12 ms</span>     <span class="c-sec">23.41 ms</span>   <span class="c-sec">27.15 ms</span>   <span class="c-muted">4.39× slower</span>\n' +
+            '<span class="c-sec">hunk diff HEAD~1</span>                <span class="c-danger">186.40 ms</span>   <span class="c-muted">9.40 ms</span>    <span class="c-sec">174.20 ms</span>  <span class="c-sec">208.10 ms</span>  <span class="c-danger">32.99× slower</span>';
+        } else if (state.p2 === 'duckdb') {
+          p2.innerHTML =
+            '<span class="c-muted">$ duckdb -json stride-v1.sqlite "SELECT cwd, count(*) AS runs, avg(duration_ms) AS avg_ms FROM history_events GROUP BY 1 LIMIT 4" | seam</span>\n\n' +
+            '<span class="c-muted">CWD                             RUNS     AVG_MS   SHARE</span>\n' +
+            '<span class="c-faint">───────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-info">~/workspace/collet</span>             <span class="c-ink">1,428</span>       <span class="c-ok">412 ms</span>   <span class="c-focus">48.2%</span></span>\n' +
+            '<span class="c-info">~/workspace/alder</span>                <span class="c-sec">892</span>       <span class="c-sec">640 ms</span>   <span class="c-muted">30.1%</span>\n' +
+            '<span class="c-info">~/workspace/tympan</span>               <span class="c-sec">415</span>       <span class="c-sec">295 ms</span>   <span class="c-muted">14.0%</span>\n' +
+            '<span class="c-info">~/workspace/dotfiles</span>             <span class="c-sec">228</span>       <span class="c-sec">180 ms</span>    <span class="c-muted">7.7%</span>';
+        } else {
+          p2.innerHTML =
+            '<span class="c-muted">$ gauge --jsonl -n 3 | seam   (DocumentKind::JsonStream · Tree View · press t for Auto-Table)</span>\n\n' +
+            '<span class="c-focus">▾</span> <span class="c-muted">[0]</span> <span class="c-info">gauge.snapshot.v1</span> <span class="c-faint">·</span> <span class="c-sec">ts=1798643102000</span> <span class="c-faint">·</span> <span class="c-ok">procs=90</span> <span class="c-faint">·</span> <span class="c-muted">groups=26</span>\n' +
+            '    <span class="c-info">cpu_total_bps</span><span class="c-faint">:</span> <span class="c-warn">480</span>   <span class="c-faint">(4.80%)</span>\n' +
+            '    <span class="c-info">mem_used_bytes</span><span class="c-faint">:</span> <span class="c-warn">7194070220</span>\n' +
+            '    <span class="c-info">psi_cpu_some_bps</span><span class="c-faint">:</span> <span class="c-ok">0</span>\n' +
+            '  <span class="c-muted">▸</span> <span class="c-info">processes</span><span class="c-faint">: [ 90 items: top pid=1842 rustc 44.2%, pid=2109 lake 28.6%, … ]</span>\n' +
+            '<span class="c-muted">▸</span> <span class="c-muted">[1]</span> <span class="c-info">gauge.snapshot.v1</span> <span class="c-faint">·</span> <span class="c-sec">ts=1798643103000</span> <span class="c-faint">·</span> <span class="c-ok">procs=91</span> <span class="c-faint">·</span> <span class="c-muted">groups=26</span>';
+        }
+
+        var p3 = document.getElementById('plate-3-body');
+        if (state.p3 === 'after') {
+          p3.innerHTML =
+            '<span class="c-muted">$ rg "SyntaxRole::Type" crates/collet-diff/src/</span>\n' +
+            '<span class="c-info">crates/collet-diff/src/syntax_contrast.rs</span>\n' +
+            '<span class="c-muted">65</span><span class="c-faint">:</span><span class="c-faint">13</span><span class="c-faint">:</span>  <span class="c-type">SyntaxRole::Type</span> =&gt; tokens.syntax.<span class="c-pill-focus">type_name</span>,\n\n' +
+            '<span class="c-muted">$ eza -la /mnt/c/Users/tarek/Downloads/collet-dev-*   (WSL2 0777 fixed!)</span>\n' +
+            '<span class="c-faint">drwxrwxrwx</span> <span class="c-muted">tarek</span> <span class="c-sec">  4.0K</span> <span class="c-muted">Dec 30 12:54</span> <span class="c-info">collet-exports/</span>\n' +
+            '<span class="c-faint">-rwxrwxrwx</span> <span class="c-muted">tarek</span> <span class="c-sec">   24K</span> <span class="c-muted">Dec 30 12:54</span> <span class="c-ink">collet-dev-org-icon-1024.png</span>\n\n' +
+            '<span class="c-muted">$ gauge --summary --json | jq "{host: .data.host, cpu_bps: .data.cpu_bps, psi: .data.psi_supported}"</span>\n' +
+            '<span class="c-sec">{</span> <span class="c-info">"host"</span>: <span class="c-ok">"workstation"</span>, <span class="c-info">"cpu_bps"</span>: <span class="c-warn">480</span>, <span class="c-info">"psi"</span>: <span class="c-warn">true</span> <span class="c-sec">}</span>';
+        } else {
+          p3.innerHTML =
+            '<span class="c-muted">$ rg "SyntaxRole::Type" crates/collet-diff/src/</span>\n' +
+            '<span class="vga-mag">crates/collet-diff/src/syntax_contrast.rs</span>\n' +
+            '<span class="vga-grn">65</span>:13:  SyntaxRole::Type =&gt; tokens.accents.<span class="vga-red">focus</span>,\n\n' +
+            '<span class="c-muted">$ eza -la /mnt/c/Users/tarek/Downloads/collet-dev-*   (default WSL2 ow=34;42!)</span>\n' +
+            '<span class="vga-ylw">d</span><span class="vga-grn">rwx</span><span class="vga-ylw">rwx</span><span class="vga-red">rwx</span> <span class="vga-ylw">tarek</span> <span class="vga-grn">  4.0K</span> <span class="vga-blu">Dec 30 12:54</span> <span class="vga-ow">collet-exports/</span>\n' +
+            '<span class="vga-grn">-rwxrwxrwx</span> <span class="vga-ylw">tarek</span> <span class="vga-grn">   24K</span> <span class="vga-blu">Dec 30 12:54</span> <span class="vga-grn">collet-dev-org-icon-1024.png</span>\n\n' +
+            '<span class="c-muted">$ gauge --summary --json | jq ...   (default jq dark-blue keys!)</span>\n' +
+            '{ <span class="vga-blu">"host"</span>: <span class="vga-grn">"workstation"</span>, <span class="vga-blu">"cpu_bps"</span>: 480, <span class="vga-blu">"psi"</span>: true }';
+        }
+
+        var p4 = document.getElementById('plate-4-body');
+        if (state.p4 === 'pick') {
+          p4.innerHTML =
+            '<span class="c-info">~/workspace/collet</span> <span class="c-ok">main ✓</span> <span class="c-focus">❯</span> <span class="c-ink">seam "$(fd -e rs | stride pick)"</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-focus">pick ▸</span> <span class="c-ink">syncon</span><span class="c-faint">                                                 3 / 48 matched</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-muted">crates/collet-diff/src/</span><span class="c-focus">syn</span><span class="c-ink">tax_</span><span class="c-focus">con</span><span class="c-ink">trast.rs</span>                     <span class="c-ok">score 184</span></span>\n' +
+            '  <span class="c-muted">crates/collet-diff/src/</span><span class="c-focus">syn</span><span class="c-ink">tax_tables.rs</span>                       <span class="c-muted">score  92</span>\n' +
+            '  <span class="c-muted">crates/collet-diff/src/</span><span class="c-focus">syn</span><span class="c-ink">tax.rs</span>                              <span class="c-muted">score  88</span>';
+        } else {
+          p4.innerHTML =
+            '<span class="c-muted">gauge · F6 Listening Ports (/proc/net/* → ProcessRef → 3-step pidfd_open)</span>\n\n' +
+            '<span class="c-muted">PROTO  LOCAL ADDR         PID     GROVE            CPU%    MEM   COMMAND</span>\n' +
+            '<span class="c-faint">───────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-ok">tcp</span>    <span class="c-focus">127.0.0.1:8080</span>    <span class="c-ink">4812</span>     <span class="c-info">grove:alder-dev</span>  <span class="c-warn"> 4.2%</span>   <span class="c-sec"> 48M</span>   <span class="c-ink">python3 -m http.server</span></span>\n' +
+            '<span class="c-ok">tcp</span>    <span class="c-sec">127.0.0.1:9222</span>    <span class="c-sec">1204</span>     <span class="c-muted">host</span>             <span class="c-muted"> 0.1%</span>   <span class="c-sec"> 12M</span>   <span class="c-sec">socat TCP-LISTEN:9222</span>\n' +
+            '<span class="c-ok">tcp6</span>   <span class="c-sec">[::1]:5432</span>        <span class="c-sec">2910</span>     <span class="c-info">podman:pg16</span>      <span class="c-muted"> 0.6%</span>   <span class="c-sec">142M</span>   <span class="c-sec">postgres -D /var/lib</span>\n\n' +
+            '<span class="c-muted">Press </span><span class="c-focus">k</span><span class="c-muted"> to signal pid=4812 (verified start_ticks=9184421 · zero TOCTOU)</span>';
+        }
+      }
+
+      document.querySelectorAll('.pal-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.pal = btn.getAttribute('data-palette');
+          document.querySelectorAll('.pal-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          applyPalette();
+        });
+      });
+      function wire(attr, key) {
+        document.querySelectorAll('[' + attr + ']').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state[key] = btn.getAttribute(attr);
+            document.querySelectorAll('[' + attr + ']').forEach(function (b) { b.classList.toggle('active', b === btn); });
+            renderPlates();
+          });
+        });
+      }
+      wire('data-p1', 'p1');
+      wire('data-p2', 'p2');
+      wire('data-p3', 'p3');
+      wire('data-p4', 'p4');
+
+      applyPalette();
+      renderPlates();
+    })();
+  </script>
+</body>
+</html>
