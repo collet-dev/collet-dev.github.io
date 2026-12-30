@@ -61,8 +61,8 @@
             <span class="fact-value">Static musl · Zero JS</span>
           </div>
           <div class="fact-cell">
-            <span class="fact-label">Verification Bar</span>
-            <span class="fact-value">Tauten + Lean 4 Laws</span>
+            <span class="fact-label">Machine Contract</span>
+            <span class="fact-value">TTY + Schema <code>--json</code></span>
           </div>
           <div class="fact-cell">
             <span class="fact-label">Scope Discipline</span>
@@ -167,7 +167,7 @@
           <div class="spec-grid">
             <div class="spec-card">
               <h4>Why Replace htop</h4>
-              <p><code>htop</code> is aging C (requiring conda-forge packaging in minimal prefixes) while Rust monitors trade dense muscle memory for dashboard widgets.</p>
+              <p><code>htop</code> is aging C (requiring conda-forge packaging in minimal prefixes) while Rust monitors trade dense muscle memory for dashboard widgets. Unifies <code>htop</code>, <code>bottom</code>, and <code>procs</code> with signals, grove grouping, and <code>--json</code>.</p>
             </div>
             <div class="spec-card">
               <h4>Shoulders of Giants</h4>
@@ -227,7 +227,7 @@
           <div class="spec-grid">
             <div class="spec-card">
               <h4>Why Replace hunk</h4>
-              <p>Reviewing diffs in the terminal should not ship a TypeScript + Zig runtime. <code>seam</code> opens in under 10 ms and doubles as a crisp stdin/git pager.</p>
+              <p>Reviewing diffs in the terminal should not ship a TypeScript + Zig runtime. <code>seam</code> opens in under 10 ms, emits <code>--json</code> hunk stats, and doubles as a crisp stdin/code pager (with future JSON/JSONL log paging).</p>
             </div>
             <div class="spec-card">
               <h4>Shoulders of Giants</h4>
@@ -382,7 +382,7 @@
           <div class="spec-grid">
             <div class="spec-card">
               <h4>Why Unify Three Tools</h4>
-              <p><code>starship</code>, <code>atuin</code>, and <code>flyline</code> fight over bash hooks, repeat git/history work, and turn WSL typing sluggish. One cohesive design fixes all three.</p>
+              <p><code>starship</code>, <code>atuin</code>, and <code>flyline</code> fight over bash hooks, repeat git/history work, and turn WSL typing sluggish. One cohesive binary (with <code>--json</code> history and optional frecency <code>z</code> jump) fixes all of them.</p>
             </div>
             <div class="spec-card">
               <h4>Shoulders of Giants</h4>
@@ -446,29 +446,36 @@
           </div>
 
           <div class="panel-card">
-            <h3>Borrowed Giants (Never Rewritten)</h3>
-            <p>Pinned cleanly in <code>gripsack.toml</code> and Alder images. Standing on the shoulders of giants means knowing when to reuse their finished work.</p>
+            <h3>Recommended Companion Stack (Borrowed Giants)</h3>
+            <p>Pinned cleanly in <code>gripsack.toml</code> and Alder images. Standing on the shoulders of giants means knowing when to pair Collet's <code>--json</code> output with finished upstream tools instead of rewriting them.</p>
             <div class="item-list">
               <div class="item-row">
                 <div class="item-row-head">
-                  <strong class="mono">ripgrep · fd</strong>
-                  <span class="badge badge-keep">Keep Upstream</span>
+                  <strong class="mono">ripgrep · fd · sd</strong>
+                  <span class="badge badge-keep">Search &amp; Replace</span>
                 </div>
-                <p>Unmatched SIMD literal extraction, finite-automata regex, and gitignore traversal. Zero UX reason to rewrite.</p>
+                <p>Unmatched SIMD literal search, gitignore traversal, and ergonomic regex replace. No reason to rewrite or invent a new <code>sed</code>/<code>awk</code> DSL.</p>
               </div>
               <div class="item-row">
                 <div class="item-row-head">
-                  <strong class="mono">eza · jq · tmux</strong>
-                  <span class="badge badge-keep">Keep Upstream</span>
+                  <strong class="mono">jq · xh</strong>
+                  <span class="badge badge-keep">Structured Data &amp; HTTP</span>
                 </div>
-                <p>Mature, fast, and already great at their exact jobs. No maintenance upside in cloning them.</p>
+                <p>Pair Collet's schema-locked <code>--json</code> output with <code>jq</code> (or one-shot <code>nu -c</code>) and use <code>xh</code> for crisp HTTP—structured pipelines without breaking Bash.</p>
               </div>
               <div class="item-row">
                 <div class="item-row-head">
-                  <strong class="mono">fastfetch · POSIX coreutils</strong>
-                  <span class="badge badge-keep">Keep Upstream</span>
+                  <strong class="mono">eza · bat · dust · yazi</strong>
+                  <span class="badge badge-keep">Files &amp; Disk</span>
                 </div>
-                <p>System coreutils are a huge surface area with little payoff; <code>fastfetch</code> works fine (and <code>gauge --summary</code> covers quick checks).</p>
+                <p>Fast, mature Rust utilities that already excel at interactive directory listing, file previews, disk trees, and file management.</p>
+              </div>
+              <div class="item-row">
+                <div class="item-row-head">
+                  <strong class="mono">tmux · worktrunk · fastfetch · POSIX</strong>
+                  <span class="badge badge-keep">Session &amp; System</span>
+                </div>
+                <p>Immortal multiplexer, worktree ergonomics, quick system banner, and standard POSIX coreutils—staying out of these tar pits keeps Collet razor-sharp.</p>
               </div>
             </div>
           </div>
