@@ -13,6 +13,32 @@
       var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       if (saved === 'dark' || (!saved && prefersDark)) {
         document.documentElement.setAttribute('data-theme', 'dark');
+        var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
       }
     })();
   </script>
@@ -401,6 +427,24 @@
               <span>100% consistent semantic tokens</span>
             </div>
           </div>
+
+          <!-- PLATE 5: stride Stage C (Prompt Kiln Stamp + Modal Vi Insert/Normal/Visual + Tab Completion Popup) -->
+          <div class="plate-card">
+            <div class="plate-chrome">
+              <span class="plate-title"><strong>Plate 05 · <code>stride</code> Stage C (v0.2.0)</strong> — Kiln Stamp, Live Vi Mode &amp; <code>Tab</code> Completion Popup</span>
+              <div class="plate-btns">
+                <button class="plate-btn active" data-p5="insert" type="button">INSERT (▸ bar)</button>
+                <button class="plate-btn" data-p5="normal" type="button">NORMAL (NOR · h/l/w/d)</button>
+                <button class="plate-btn" data-p5="visual" type="button">VISUAL (VIS · v/iw)</button>
+                <button class="plate-btn" data-p5="tab" type="button">Tab Popup Drawer</button>
+              </div>
+            </div>
+            <div id="plate-5-body" class="plate-body"></div>
+            <div class="plate-footer">
+              <span>Instant zero-fork mode indicator + DECSCUSR cursor (bar ↔ block) · full <code>h/j/k/l/w/b/d/c/y/iw</code> + 2D multiline</span>
+              <span><code>Tab</code> Tier 2 native specs + lazy <code>COMPREPLY</code> · <code>0</code> man-page scraping</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -466,45 +510,227 @@
           border: 'rgba(239,235,227,0.14)', ink: '#EFEBE3', sec: '#D0CABF', muted: '#968F85', faint: '#625D57',
           focus: '#E8985F', onFocus: '#1F130B', ok: '#A4D3BD', info: '#A9C3CF', warn: '#EEB480', danger: '#EF9584', type: '#B5DECC',
           ansi: ['#201E1C','#EF9584','#A4D3BD','#EEB480','#A9C3CF','#D4A8C8','#9CC8C3','#D0CABF','#968F85','#F5ABA0','#B8E0CD','#F3C79A','#BED4DF','#E0BBD6','#B1D6D1','#EFEBE3']
-        },
+          var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
+      },
         'collet-dark': {
           name: 'collet-dark (Blued Steel & Brass)',
           ground: '#11181F', surface: '#162029', raised: '#1C2833', sel: '#243443',
           border: 'rgba(234,229,219,0.14)', ink: '#EAE5DB', sec: '#C6CCD2', muted: '#8493A0', faint: '#5D6C78',
           focus: '#E3A54B', onFocus: '#11181F', ok: '#57B89F', info: '#6AA9D4', warn: '#E0B04E', danger: '#E57B73', type: '#7AC7BA',
           ansi: ['#11181F','#E57B73','#57B89F','#E0B04E','#6AA9D4','#C69AD4','#7AC7BA','#C6CCD2','#8493A0','#EE968F','#76CBB5','#EBC36F','#89BEE2','#D5B2E0','#96D5CA','#EAE5DB']
-        },
+          var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
+      },
         'alder-dark': {
           name: 'alder-dark (Alder v3 Charcoal & Copper)',
           ground: '#181715', surface: '#201E1C', raised: '#2C2A27', sel: '#342F29',
           border: 'rgba(239,235,227,0.13)', ink: '#EFEBE3', sec: '#ADA79E', muted: '#878179', faint: '#625D57',
           focus: '#EDA06E', onFocus: '#1F130B', ok: '#8CCBA6', info: '#74A9CC', warn: '#E0B04E', danger: '#E0736A', type: '#7FB4D6',
           ansi: ['#181715','#E0736A','#8CCBA6','#E0B04E','#74A9CC','#B99CD4','#7EC0B7','#ADA79E','#878179','#EB9189','#A3D8B8','#EBC470','#90BEDA','#C9B2E0','#98CFC8','#EFEBE3']
-        },
+          var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
+      },
         'alder-light': {
           name: 'alder-light (Alder v3 Hero Paper)',
           ground: '#FDFBF6', surface: '#F3EFE6', raised: '#E7E1D5', sel: '#DFD8CA',
           border: 'rgba(29,35,32,0.13)', ink: '#1D2320', sec: '#424A45', muted: '#646B65', faint: '#98948A',
           focus: '#B85C2A', onFocus: '#FFFFFF', ok: '#2B6849', info: '#2A5B7B', warn: '#8B5E0E', danger: '#A1372E', type: '#23636D',
           ansi: ['#1D2320','#A1372E','#2B6849','#8B5E0E','#2A5B7B','#6B458C','#23636D','#565E57','#646B65','#B5443A','#347A56','#9C6B14','#336B8F','#7C53A0','#2C7580','#FDFBF6']
-        },
+          var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
+      },
         'collet-light': {
           name: 'collet-light (Archival Paper & Brass)',
           ground: '#FDFBF6', surface: '#F3EFE6', raised: '#E9E3D6', sel: '#DFD7C6',
           border: 'rgba(23,35,44,0.13)', ink: '#17232C', sec: '#3F4D58', muted: '#5D6A74', faint: '#939BA1',
           focus: '#B06E18', onFocus: '#FFFFFF', ok: '#226656', info: '#265879', warn: '#8A5D10', danger: '#A33A31', type: '#1E636B',
           ansi: ['#17232C','#A33A31','#226656','#8A5D10','#265879','#69468A','#1E636B','#46535E','#5D6A74','#B8463C','#2B7866','#9D6A14','#30698F','#7B54A0','#27757E','#FDFBF6']
-        },
+          var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
+      },
         'writfold': {
           name: 'writfold (Obsidian & Signal Orange)',
           ground: '#131417', surface: '#1B1D22', raised: '#24272F', sel: '#23262E',
           border: 'rgba(229,231,236,0.13)', ink: '#E5E7EC', sec: '#B5BAC6', muted: '#858B98', faint: '#555B68',
           focus: '#F05D3B', onFocus: '#131417', ok: '#4EC07A', info: '#7E9EF0', warn: '#EAB642', danger: '#F4586A', type: '#66C5DB',
           ansi: ['#131417','#F4586A','#4EC07A','#EAB642','#7E9EF0','#B892F0','#66C5DB','#B5BAC6','#858B98','#F77B89','#6ECF94','#F0C869','#9BB4F4','#C9AAF4','#85D3E4','#E5E7EC']
+          var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
+      }
+        var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
         }
       };
 
-      var state = { pal: 'strop-copper', p1: 'after', p2: 'hyperfine', p3: 'after', p4: 'pick', jsonFold: false };
+      var state = { pal: 'strop-copper', p1: 'after', p2: 'hyperfine', p3: 'after', p4: 'pick', p5: 'insert', jsonFold: false };
       var scope = document.getElementById('plate-scope');
 
       function lum(hex) {
@@ -513,10 +739,62 @@
         var b = parseInt(hex.slice(5,7), 16) / 255;
         function f(c) { return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
         return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+        var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
       }
       function contrast(a, b) {
         var l1 = lum(a), l2 = lum(b);
         return ((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)).toFixed(1);
+        var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
       }
 
       function applyPalette() {
@@ -543,7 +821,59 @@
         document.getElementById('ansi-grid').innerHTML = p.ansi.map(function (hex, i) {
           var cr = i === 0 ? 'ground' : contrast(hex, p.ground) + ':1';
           return '<div class="ansi-cell"><div class="ansi-bar" style="background:' + hex + '"></div><span class="ansi-idx">' + names[i] + '</span><span class="ansi-hex">' + hex + '</span><span class="ansi-cr">' + cr + '</span></div>';
-        }).join('');
+          var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
+      }).join('');
+        var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
       }
 
       function renderPlates() {
@@ -558,14 +888,66 @@
             '<span class="c-muted">00000030</span> <span class="c-faint">│</span> <span class="c-faint">00 00 00 00</span> <span class="c-info">40</span> <span class="c-faint">00</span> <span class="c-info">38</span> <span class="c-faint">00</span>  <span class="c-info">0c</span> <span class="c-faint">00</span> <span class="c-info">40</span> <span class="c-faint">00</span> <span class="c-info">22</span> <span class="c-faint">00</span> <span class="c-info">21</span> <span class="c-faint">00</span> <span class="c-faint">│</span> <span class="c-faint">····</span><span class="c-info">@</span><span class="c-faint">·</span><span class="c-info">8</span><span class="c-faint">··</span><span class="c-info">·</span><span class="c-faint">·</span><span class="c-info">@</span><span class="c-faint">·</span><span class="c-info">"</span><span class="c-faint">·</span><span class="c-info">!</span><span class="c-faint">·</span>\n' +
             '<span class="c-faint">00000040 │ ··· 240 zero bytes collapsed (press z to expand) ···</span>\n' +
             '<span class="c-muted">00000130</span> <span class="c-faint">│</span> <span class="c-ok">2f 6c 69 62 36 34 2f 6c  64 2d 6c 69 6e 75 78 2e</span> <span class="c-faint">│</span> <span class="c-ok">/lib64/ld-linux.</span>';
+          var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
         } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
+      } else {
           p1.innerHTML =
             '<span class="vga-box">┌────────┬─────────────────────────┬─────────────────────────┬────────┬────────┐</span>\n' +
             '<span class="vga-box">│</span>00000000<span class="vga-box">│</span> <span class="vga-mag">7f</span> <span class="vga-cyn">45 4c 46</span> <span class="vga-mag">02 01 01</span> <span class="vga-box">00</span> <span class="vga-box">│</span> <span class="vga-box">00 00 00 00 00 00 00 00</span> <span class="vga-box">│</span><span class="vga-mag">×</span><span class="vga-cyn">ELF</span><span class="vga-mag">•••</span><span class="vga-box">⋄</span><span class="vga-box">│</span><span class="vga-box">⋄⋄⋄⋄⋄⋄⋄⋄</span><span class="vga-box">│</span>\n' +
             '<span class="vga-box">│</span>00000010<span class="vga-box">│</span> <span class="vga-mag">03</span> <span class="vga-box">00</span> <span class="vga-cyn">3e</span> <span class="vga-box">00</span> <span class="vga-mag">01</span> <span class="vga-box">00 00 00</span> <span class="vga-box">│</span> <span class="vga-cyn">40</span> <span class="vga-ylw">9a</span> <span class="vga-mag">01</span> <span class="vga-box">00 00 00 00 00</span> <span class="vga-box">│</span><span class="vga-mag">•</span><span class="vga-box">⋄</span><span class="vga-cyn">&gt;</span><span class="vga-box">⋄</span><span class="vga-mag">•</span><span class="vga-box">⋄⋄⋄</span><span class="vga-box">│</span><span class="vga-cyn">@</span><span class="vga-ylw">×</span><span class="vga-mag">•</span><span class="vga-box">⋄⋄⋄⋄⋄</span><span class="vga-box">│</span>\n' +
             '<span class="vga-box">│</span>00000020<span class="vga-box">│</span> <span class="vga-cyn">40</span> <span class="vga-box">00 00 00 00 00 00 00</span> <span class="vga-box">│</span> <span class="vga-ylw">c8</span> <span class="vga-cyn">31</span> <span class="vga-grn">0d</span> <span class="vga-box">00 00 00 00 00</span> <span class="vga-box">│</span><span class="vga-cyn">@</span><span class="vga-box">⋄⋄⋄⋄⋄⋄⋄</span><span class="vga-box">│</span><span class="vga-ylw">×</span><span class="vga-cyn">1</span><span class="vga-grn">_</span><span class="vga-box">⋄⋄⋄⋄⋄</span><span class="vga-box">│</span>\n' +
             '<span class="vga-box">└────────┴─────────────────────────┴─────────────────────────┴────────┴────────┘</span>';
+          var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
         }
+      }
 
         var p2 = document.getElementById('plate-2-body');
         if (state.p2 === 'hyperfine') {
@@ -576,7 +958,33 @@
             '<span class="c-row-sel"><span class="c-ink">seam HEAD~1..HEAD --json</span>          <span class="c-ok">5.65 ms</span>   <span class="c-muted">0.18 ms</span>      <span class="c-sec">5.46 ms</span>    <span class="c-sec">6.00 ms</span>   <span class="c-pill-ok">1.00× fastest</span></span>\n' +
             '<span class="c-sec">git diff HEAD~1 | delta</span>          <span class="c-warn">24.80 ms</span>   <span class="c-muted">1.12 ms</span>     <span class="c-sec">23.41 ms</span>   <span class="c-sec">27.15 ms</span>   <span class="c-muted">4.39× slower</span>\n' +
             '<span class="c-sec">hunk diff HEAD~1</span>                <span class="c-danger">186.40 ms</span>   <span class="c-muted">9.40 ms</span>    <span class="c-sec">174.20 ms</span>  <span class="c-sec">208.10 ms</span>  <span class="c-danger">32.99× slower</span>';
-        } else if (state.p2 === 'duckdb') {
+          var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
+      } else if (state.p2 === 'duckdb') {
           p2.innerHTML =
             '<span class="c-muted">$ duckdb -json stride-v1.sqlite "SELECT cwd, count(*) AS runs, avg(duration_ms) AS avg_ms FROM history_events GROUP BY 1 LIMIT 4" | seam</span>\n\n' +
             '<span class="c-muted">CWD                             RUNS     AVG_MS   SHARE</span>\n' +
@@ -585,7 +993,33 @@
             '<span class="c-info">~/workspace/alder</span>                <span class="c-sec">892</span>       <span class="c-sec">640 ms</span>   <span class="c-muted">30.1%</span>\n' +
             '<span class="c-info">~/workspace/tympan</span>               <span class="c-sec">415</span>       <span class="c-sec">295 ms</span>   <span class="c-muted">14.0%</span>\n' +
             '<span class="c-info">~/workspace/dotfiles</span>             <span class="c-sec">228</span>       <span class="c-sec">180 ms</span>    <span class="c-muted">7.7%</span>';
+          var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
         } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
+      } else {
           p2.innerHTML =
             '<span class="c-muted">$ gauge --jsonl -n 3 | seam   (DocumentKind::JsonStream · Tree View · press t for Auto-Table)</span>\n\n' +
             '<span class="c-focus">▾</span> <span class="c-muted">[0]</span> <span class="c-info">gauge.snapshot.v1</span> <span class="c-faint">·</span> <span class="c-sec">ts=1798643102000</span> <span class="c-faint">·</span> <span class="c-ok">procs=90</span> <span class="c-faint">·</span> <span class="c-muted">groups=26</span>\n' +
@@ -594,7 +1028,33 @@
             '    <span class="c-info">psi_cpu_some_bps</span><span class="c-faint">:</span> <span class="c-ok">0</span>\n' +
             '  <span class="c-muted">▸</span> <span class="c-info">processes</span><span class="c-faint">: [ 90 items: top pid=1842 rustc 44.2%, pid=2109 lake 28.6%, … ]</span>\n' +
             '<span class="c-muted">▸</span> <span class="c-muted">[1]</span> <span class="c-info">gauge.snapshot.v1</span> <span class="c-faint">·</span> <span class="c-sec">ts=1798643103000</span> <span class="c-faint">·</span> <span class="c-ok">procs=91</span> <span class="c-faint">·</span> <span class="c-muted">groups=26</span>';
+          var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
         }
+      }
 
         var p3 = document.getElementById('plate-3-body');
         if (state.p3 === 'after') {
@@ -607,7 +1067,33 @@
             '<span class="c-faint">-rwxrwxrwx</span> <span class="c-muted">tarek</span> <span class="c-sec">   24K</span> <span class="c-muted">Dec 30 12:54</span> <span class="c-ink">collet-dev-org-icon-1024.png</span>\n\n' +
             '<span class="c-muted">$ gauge --summary --json | jq "{host: .data.host, cpu_bps: .data.cpu_bps, psi: .data.psi_supported}"</span>\n' +
             '<span class="c-sec">{</span> <span class="c-info">"host"</span>: <span class="c-ok">"workstation"</span>, <span class="c-info">"cpu_bps"</span>: <span class="c-warn">480</span>, <span class="c-info">"psi"</span>: <span class="c-warn">true</span> <span class="c-sec">}</span>';
+          var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
         } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
+      } else {
           p3.innerHTML =
             '<span class="c-muted">$ rg "SyntaxRole::Type" crates/collet-diff/src/</span>\n' +
             '<span class="vga-mag">crates/collet-diff/src/syntax_contrast.rs</span>\n' +
@@ -617,7 +1103,33 @@
             '<span class="vga-grn">-rwxrwxrwx</span> <span class="vga-ylw">tarek</span> <span class="vga-grn">   24K</span> <span class="vga-blu">Dec 30 12:54</span> <span class="vga-grn">collet-dev-org-icon-1024.png</span>\n\n' +
             '<span class="c-muted">$ gauge --summary --json | jq ...   (default jq dark-blue keys!)</span>\n' +
             '{ <span class="vga-blu">"host"</span>: <span class="vga-grn">"workstation"</span>, <span class="vga-blu">"cpu_bps"</span>: 480, <span class="vga-blu">"psi"</span>: true }';
+          var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
         }
+      }
 
         var p4 = document.getElementById('plate-4-body');
         if (state.p4 === 'pick') {
@@ -628,7 +1140,33 @@
             '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-muted">crates/collet-diff/src/</span><span class="c-focus">syn</span><span class="c-ink">tax_</span><span class="c-focus">con</span><span class="c-ink">trast.rs</span>                     <span class="c-ok">score 184</span></span>\n' +
             '  <span class="c-muted">crates/collet-diff/src/</span><span class="c-focus">syn</span><span class="c-ink">tax_tables.rs</span>                       <span class="c-muted">score  92</span>\n' +
             '  <span class="c-muted">crates/collet-diff/src/</span><span class="c-focus">syn</span><span class="c-ink">tax.rs</span>                              <span class="c-muted">score  88</span>';
+          var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
         } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
+      } else {
           p4.innerHTML =
             '<span class="c-muted">gauge · F6 Listening Ports (/proc/net/* → ProcessRef → 3-step pidfd_open)</span>\n\n' +
             '<span class="c-muted">PROTO  LOCAL ADDR         PID     GROVE            CPU%    MEM   COMMAND</span>\n' +
@@ -637,6 +1175,58 @@
             '<span class="c-ok">tcp</span>    <span class="c-sec">127.0.0.1:9222</span>    <span class="c-sec">1204</span>     <span class="c-muted">host</span>             <span class="c-muted"> 0.1%</span>   <span class="c-sec"> 12M</span>   <span class="c-sec">socat TCP-LISTEN:9222</span>\n' +
             '<span class="c-ok">tcp6</span>   <span class="c-sec">[::1]:5432</span>        <span class="c-sec">2910</span>     <span class="c-info">podman:pg16</span>      <span class="c-muted"> 0.6%</span>   <span class="c-sec">142M</span>   <span class="c-sec">postgres -D /var/lib</span>\n\n' +
             '<span class="c-muted">Press </span><span class="c-focus">k</span><span class="c-muted"> to signal pid=4812 (verified start_ticks=9184421 · zero TOCTOU)</span>';
+          var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
+      }
+        var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
         }
       }
 
@@ -645,7 +1235,59 @@
           state.pal = btn.getAttribute('data-palette');
           document.querySelectorAll('.pal-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
           applyPalette();
-        });
+          var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
+      });
+        var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
       });
       function wire(attr, key) {
         document.querySelectorAll('[' + attr + ']').forEach(function (btn) {
@@ -653,13 +1295,92 @@
             state[key] = btn.getAttribute(attr);
             document.querySelectorAll('[' + attr + ']').forEach(function (b) { b.classList.toggle('active', b === btn); });
             renderPlates();
-          });
-        });
+            var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
+      });
+          var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
+      });
+        var p5 = document.getElementById('plate-5-body');
+        var line1 = '<span class="c-pill-focus"> TAREK </span> <span class="c-muted">~/workspace/</span><span class="c-ink" style="font-weight:700;">collet</span> <span class="c-warn">main</span> <span class="c-ok" style="background:var(--p-raised);padding:0 0.35rem;border-radius:3px;"> rust-1.98 </span>                       <span class="c-muted">1.4s · 18:42</span>\n';
+        if (state.p5 === 'insert') {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">cargo</span> <span class="c-ink">test --workspace </span><span class="c-focus">▏</span><span class="c-faint">--locked -- --nocapture</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-focus">INSERT</span><span class="c-muted"> · DECSCUSR 6 (thin bar) · ghost-text </span><span class="c-ok">14 µs</span><span class="c-muted"> · </span><span class="c-sec">→</span><span class="c-muted"> accept · </span><span class="c-sec">Esc</span><span class="c-muted"> → Normal</span>';
+        } else if (state.p5 === 'normal') {
+          p5.innerHTML = line1 +
+            '<span class="c-pill-ok"> NOR </span> <span class="c-ok">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-ok);color:var(--p-on-focus);font-weight:700;">-</span><span class="c-info">-workspace</span> <span class="c-info">--locked</span>\n' +
+            '<span class="c-faint">  ┆</span>       <span class="c-ok">&&</span> <span class="c-ok">gauge</span> <span class="c-info">--summary</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-ok">NORMAL</span><span class="c-muted"> · DECSCUSR 2 (solid block) · </span><span class="c-sec">h/j/k/l</span><span class="c-muted"> across 2D multiline · </span><span class="c-sec">w/b/e/dw/ciw/u</span>';
+        } else if (state.p5 === 'visual') {
+          p5.innerHTML = line1 +
+            '<span style="background:var(--p-info);color:var(--p-on-focus);padding:0 0.35rem;border-radius:3px;font-weight:700;"> VIS </span> <span class="c-info">◂</span> <span class="c-ok">cargo</span> <span class="c-ink">test </span><span style="background:var(--p-sel);color:var(--p-ink);border-bottom:1px solid var(--p-info);">--workspace --locked</span>\n\n' +
+            '<span class="c-muted">Mode: </span><span class="c-info">VISUAL</span><span class="c-muted"> · 20 chars selected · </span><span class="c-sec">d</span><span class="c-muted"> delete · </span><span class="c-sec">c</span><span class="c-muted"> change · </span><span class="c-sec">y</span><span class="c-muted"> yank (OSC 52) · </span><span class="c-sec">Esc</span><span class="c-muted"> Normal</span>';
+        } else {
+          p5.innerHTML = line1 +
+            '<span class="c-focus">▸</span> <span class="c-ok">seam</span> <span class="c-info">--</span><span class="c-focus">▏</span>\n' +
+            '<span class="c-faint">──────────────────────────────────────────────────────────────────────────────────</span>\n' +
+            '<span class="c-row-sel"><span class="c-focus">▸</span> <span class="c-ink">--inline</span>          <span class="c-muted">Render diff/JSON/hex directly to stdout (SGR 39/49)</span>    <span class="c-ok">spec</span></span>\n' +
+            '  <span class="c-sec">--hex</span>             <span class="c-muted">Open file or stdin in O(1) virtual hex inspector</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--json</span>            <span class="c-muted">Emit schema-locked seam.diff.v1 JSON envelope</span>          <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--locate</span>          <span class="c-muted">Print path:line:col on Enter for $EDITOR handoff</span>       <span class="c-ok">spec</span>\n' +
+            '  <span class="c-sec">--pick-hunk</span>       <span class="c-muted">Mark hunks with Space and emit unified patch to stdout</span> <span class="c-ok">spec</span>\n' +
+            '<span class="c-faint">Tab/↓ next · Shift-Tab/↑ prev · Enter accept · Esc dismiss · 5 of 12 (Tier 2 spec)</span>';
+        }
       }
       wire('data-p1', 'p1');
       wire('data-p2', 'p2');
       wire('data-p3', 'p3');
       wire('data-p4', 'p4');
+      wire('data-p5', 'p5');
 
       applyPalette();
       renderPlates();
