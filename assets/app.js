@@ -207,7 +207,8 @@
 
   renderGauge();
   setInterval(function () {
-    if (!gaugeState.paused && !document.getElementById('panel-gauge').hidden) {
+    var pg = document.getElementById('panel-gauge');
+    if (pg && !gaugeState.paused && !pg.hidden) {
       gaugeState.tick += 1;
       renderGauge();
     }
