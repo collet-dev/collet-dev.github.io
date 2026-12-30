@@ -45,12 +45,13 @@ def main() -> int:
         for kind, ref in inspector.refs:
             if ref.startswith(("http://", "https://", "mailto:")):
                 continue
-            if ref.startswith("#"):
-                anchor = ref[1:]
-                if anchor and anchor not in inspector.ids:
-                    errors.append(f"{html_path.name}: broken anchor #{anchor}")
+            path_part, _, frag = ref.partition("#")
+            if not path_part:
+                if frag and frag not in inspector.ids:
+                    errors.append(f"{html_path.name}: broken anchor #{frag}")
                 continue
-            target = (ROOT / ref.lstrip("/")) if ref.startswith("/") else (html_path.parent / ref)
+            rel_path = path_part.lstrip("/") if path_part.startswith("/") else path_part
+            target = (ROOT / "index.html") if rel_path == "" else ((ROOT / rel_path) if path_part.startswith("/") else (html_path.parent / rel_path))
             if not target.exists():
                 errors.append(f"{html_path.name}: missing {kind} target {ref}")
 

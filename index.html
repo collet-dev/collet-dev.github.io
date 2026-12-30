@@ -27,6 +27,7 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#instruments">Tier 1 Mocks</a>
         <a href="#admission">Admission Bar</a>
+        <a href="/basis.html">Terminal Basis</a>
         <a href="#architecture">Architecture</a>
         <a href="#roadmap">Roadmap</a>
       </nav>
@@ -48,7 +49,8 @@
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#instruments">Explore Tier 1 Mocks ↓</a>
-          <a class="btn btn-secondary" href="https://github.com/collet-dev/collet/blob/main/docs/tier-1-admission.md">Read Admission Charter</a>
+          <a class="btn btn-secondary" href="/basis.html">Formal Terminal Basis (𝓑)</a>
+          <a class="btn btn-secondary" href="https://github.com/collet-dev/collet/blob/main/docs/tier-1-admission.md">Admission Charter</a>
         </div>
 
         <div class="facts-strip">
@@ -447,7 +449,7 @@
 
           <div class="panel-card">
             <h3>Recommended Companion Stack (Borrowed Giants)</h3>
-            <p>Pinned cleanly in <code>gripsack.toml</code> and Alder images. Standing on the shoulders of giants means knowing when to pair Collet's <code>--json</code> output with finished upstream tools instead of rewriting them.</p>
+            <p>Pinned cleanly in <code>gripsack.toml</code> and Alder images. Together with Collet's 3 Tier 1 instruments, this forms a <a href="/basis.html">formally audited 8-domain spanning basis</a>—with zero-scraping <code>--json</code> composition across every plane.</p>
             <div class="item-list">
               <div class="item-row">
                 <div class="item-row-head">
@@ -458,24 +460,31 @@
               </div>
               <div class="item-row">
                 <div class="item-row-head">
-                  <strong class="mono">jq · xh</strong>
+                  <strong class="mono">jq · duckdb · xh</strong>
                   <span class="badge badge-keep">Structured Data &amp; HTTP</span>
                 </div>
-                <p>Pair Collet's schema-locked <code>--json</code> output with <code>jq</code> (or one-shot <code>nu -c</code>) and use <code>xh</code> for crisp HTTP—structured pipelines without breaking Bash.</p>
+                <p>Compose Collet's <code>--json</code> streams with <code>jq</code>, run zero-daemon SQL over <code>.sqlite</code>/<code>.jsonl</code>/<code>.parquet</code> with <code>duckdb</code>, and query APIs with <code>xh</code>—all inside Bash.</p>
               </div>
               <div class="item-row">
                 <div class="item-row-head">
-                  <strong class="mono">eza · bat · dust · yazi</strong>
-                  <span class="badge badge-keep">Files &amp; Disk</span>
+                  <strong class="mono">strop / hx · git · lazygit · gh · worktrunk</strong>
+                  <span class="badge badge-keep">Authoring &amp; Git</span>
                 </div>
-                <p>Fast, mature Rust utilities that already excel at interactive directory listing, file previews, disk trees, and file management.</p>
+                <p>Modal editing (<code>$EDITOR</code>), full Git porcelain, forge CLIs, and worktree orchestration paired cleanly with read-only <code>seam</code>.</p>
               </div>
               <div class="item-row">
                 <div class="item-row-head">
-                  <strong class="mono">tmux · worktrunk · fastfetch · POSIX</strong>
-                  <span class="badge badge-keep">Session &amp; System</span>
+                  <strong class="mono">eza · bat · dust · yazi · hexyl</strong>
+                  <span class="badge badge-keep">Files, Disk &amp; Binary</span>
                 </div>
-                <p>Immortal multiplexer, worktree ergonomics, quick system banner, and standard POSIX coreutils—staying out of these tar pits keeps Collet razor-sharp.</p>
+                <p>Fast native Rust tools for directory trees, file views, disk usage, file management, and hex inspection past <code>seam</code>'s binary guard.</p>
+              </div>
+              <div class="item-row">
+                <div class="item-row-head">
+                  <strong class="mono">watchexec · hyperfine · tmux · gripsack · direnv</strong>
+                  <span class="badge badge-keep">Lifts, Sessions &amp; Envs</span>
+                </div>
+                <p>Reactive gitignore-aware watch loops (<code>Ω_watch</code>), statistical benchmarking (<code>Ω_bench</code>), multiplexing, and pinned per-project environments (plus <code>fastfetch</code> &amp; POSIX coreutils).</p>
               </div>
             </div>
           </div>
