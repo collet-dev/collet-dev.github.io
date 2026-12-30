@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Collet mark">
+  <rect width="32" height="32" rx="7.5" fill="#17232C"/>
+  <g transform="translate(16 16)">
+    <path d="M 1.75 -10.5 A 10.65 10.65 0 0 1 10.5 -1.75 L 5.8 -1.75 A 6.05 6.05 0 0 0 1.75 -5.8 Z" fill="#F6F3EC"/>
+    <path d="M 10.5 1.75 A 10.65 10.65 0 0 1 1.75 10.5 L 1.75 5.8 A 6.05 6.05 0 0 0 5.8 1.75 Z" fill="#F6F3EC" fill-opacity="0.82"/>
+    <path d="M -1.75 10.5 A 10.65 10.65 0 0 1 -10.5 1.75 L -5.8 1.75 A 6.05 6.05 0 0 0 -1.75 5.8 Z" fill="#F6F3EC"/>
+    <path d="M -10.5 -1.75 A 10.65 10.65 0 0 1 -1.75 -10.5 L -1.75 -5.8 A 6.05 6.05 0 0 0 -5.8 -1.75 Z" fill="#F6F3EC" fill-opacity="0.82"/>
+    <circle cx="0" cy="0" r="3.1" fill="#D69438"/>
+  </g>
+</svg>
