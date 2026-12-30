@@ -3,488 +3,271 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Collet — Precision terminal instruments on one true axis</title>
-  <meta name="description" content="A tightly curated, distro-agnostic Rust monorepo of daily terminal instruments for Linux x86_64 and WSL2, verified with Tauten and Lean 4.">
+  <title>Collet — Three precision terminal instruments, cut on one axis</title>
+  <meta name="description" content="Three static Rust terminal instruments for Linux x86_64 and WSL2 — gauge, seam, and stride — unified by Sanzo Wada palettes, schema-locked JSON, and a formally verified core.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/tokens.css">
   <script>
     (function () {
-      var saved = localStorage.getItem('collet-theme');
-      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (saved === 'dark' || (!saved && prefersDark)) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
+      try {
+        var saved = localStorage.getItem('collet-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
     })();
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top">
+      <a class="brand" href="#top" aria-label="Collet home">
         <img src="/assets/collet-mark.svg" alt="" width="28" height="28">
         <span>collet</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#instruments">Tier 1 Mocks</a>
-        <a href="/design.html">Design Language</a>
-        <a href="/basis.html">Terminal Basis</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#roadmap">Roadmap</a>
+        <a href="#showcase">Instruments</a>
+        <a href="#stack">Companion Stack</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/collet-dev/collet/wiki">Wiki</a>
       </nav>
       <div class="header-actions">
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">Theme</button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">Dark</button>
         <a class="icon-btn" href="https://github.com/collet-dev/collet">GitHub ↗</a>
       </div>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
+  <main id="main">
+    <section id="top" class="hero">
       <div class="container">
-        <p class="eyebrow"><span class="eyebrow-dot"></span>Tier 1 Implemented &amp; Verified · Linux x86_64 &amp; WSL2</p>
-        <h1>Precision terminal instruments on one true axis.</h1>
-        <p class="hero-lead">
-          A collet clamps a small set of interchangeable tools dead-center with zero runout.
-          <strong>Collet</strong> is a distro-agnostic Rust monorepo for the daily terminal tools that are still stagnant, bloated, or fragmented—verified with <a href="https://tauten-dev.github.io/">Tauten</a> architectural boundaries and Lean 4 proofs, and built for Linux workstations, WSL2, and <a href="https://alderlinux.github.io/">Alder Linux</a>.
-        </p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#instruments">Explore Tier 1 Mocks ↓</a>
-          <a class="btn btn-secondary" href="/design.html">Design Language &amp; Plates</a>
-          <a class="btn btn-secondary" href="/basis.html">Formal Terminal Basis (𝓑)</a>
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Linux x86_64 &amp; WSL2 · Static Rust</p>
+            <h1>Three precision terminal instruments, <em>cut on one axis.</em></h1>
+            <p class="hero-lead">
+              <strong>gauge</strong> monitors processes, cgroups v2, Podman groves, and ports.
+              <strong>seam</strong> reviews diffs, binary hex, JSONL streams, and inline tables.
+              <strong>stride</strong> pairs a sub-2 ms Bash prompt with local SQLite fuzzy history, 2D multiline Vi, and zero-fork ghost completions—built for Linux workstations, WSL2, and <a href="https://alderlinux.github.io/">Alder Linux</a>.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#showcase">Inspect Live Plates ↓</a>
+              <a class="btn btn-secondary" href="#install">Install &amp; Quick Start</a>
+              <a class="btn btn-secondary" href="https://github.com/collet-dev/collet/releases">Releases ↗</a>
+            </div>
+          </div>
+
+          <div class="hero-quickstart">
+            <div class="code-head">
+              <strong>gripsack.toml · quick start</strong>
+              <button type="button" class="copy-btn" data-copy-target="hero-gripsack-code" data-copy-label="Copy">Copy</button>
+            </div>
+            <pre class="code-pre" id="hero-gripsack-code"><span class="c-dim"># Pin Collet in gripsack.toml (Linux x86_64 / WSL2)</span>
+[<span class="c-acc">tools.collet</span>]
+github = <span class="c-ok">"collet-dev/collet"</span>
+bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <span class="c-ok">"stride"</span>]
+
+<span class="c-dim"># Enable sub-2 ms prompt, Ctrl-R WAL &amp; Wada palette</span>
+<span class="c-info">eval</span> <span class="c-ok">"$(stride init bash)"</span>
+<span class="c-info">eval</span> <span class="c-ok">"$(stride theme env strop-copper)"</span></pre>
+            <div class="hero-quickstart-foot">
+              <span>Static musl binaries + Bash 5.x libstride.so</span>
+              <span>Zero daemon · Zero GUI deps</span>
+            </div>
+          </div>
         </div>
 
-        <div class="facts-strip">
-          <div class="fact-cell">
-            <span class="fact-label">Formal Proofs</span>
-            <span class="fact-value">100 Lean 4 Theorems</span>
+        <div class="highlights-strip">
+          <div class="highlight-card">
+            <span class="highlight-kicker">01 · Portable</span>
+            <h2>Linux &amp; WSL2 Static musl</h2>
+            <p>Drop-in standalone binaries for Ubuntu, Fedora, Arch, WSL2, and Alder Linux—plus an ABI-pinned <code>libstride.so</code> Bash builtin.</p>
           </div>
-          <div class="fact-cell">
-            <span class="fact-label">Tauten v2.2.0</span>
-            <span class="fact-value">0 Errors · 0 Ratchets</span>
+          <div class="highlight-card">
+            <span class="highlight-kicker">02 · Cohesive</span>
+            <h2>Sanzo Wada Palettes</h2>
+            <p>Grounded in Sanzo Wada Plates 263, 268, and 343. Shared with <a href="https://strop.dev/">strop</a> and bridged to your CLI stack via <code>stride theme</code>.</p>
           </div>
-          <div class="fact-cell">
-            <span class="fact-label">Machine Contract</span>
-            <span class="fact-value">TTY + Schema <code>--json</code></span>
+          <div class="highlight-card">
+            <span class="highlight-kicker">03 · Composable</span>
+            <h2>Schema-Locked <code>--json</code></h2>
+            <p>Every instrument speaks both quiet TTY and integer-unit <code>--json</code> / <code>--jsonl</code> so scripts and coding agents never scrape prose.</p>
           </div>
-          <div class="fact-cell">
-            <span class="fact-label">Scope Discipline</span>
-            <span class="fact-value">3 Tier 1 Instruments</span>
+          <div class="highlight-card">
+            <span class="highlight-kicker">04 · Verified</span>
+            <h2>Formally Verified Core</h2>
+            <p>Pure reducers locked with <a href="https://tauten-dev.github.io/">Tauten</a> boundaries and 118 Lean 4 proofs. <a href="https://github.com/collet-dev/collet/wiki">Read the Wiki →</a></p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="instruments" class="section">
+    <section id="showcase" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Interactive Contract Mocks</p>
-            <h2>Tier 1 Instruments</h2>
+            <p class="eyebrow">True Character-Cell Renderings</p>
+            <h2>Every plate, rendered on a real terminal cell grid.</h2>
             <p class="section-sub">
-              Each mock below is an interactive contract study—what the tool should feel like before a single production crate lands. Every candidate passes a dedicated architecture, algorithm, and proof-obligation review before entering the monorepo.
+              No hand-styled CSS mockups. Every preview below is drawn cell-by-cell on an integer <code>(col, row)</code> grid matching Collet’s Rust renderer—switch instruments, views, and Sanzo Wada palettes live.
             </p>
           </div>
         </div>
 
-        <div class="tool-tabs" role="tablist" aria-label="Tier 1 instruments">
-          <button class="tool-tab" role="tab" id="tab-gauge" aria-selected="true" aria-controls="panel-gauge" data-tool="gauge" type="button">
-            <div class="tool-tab-top">
-              <span class="tool-tab-name"><span class="tool-dot" style="background: var(--brass-bright);"></span>01 · gauge</span>
-              <span class="tool-tab-replaces">replaces htop</span>
+        <div class="instrument-tabs" role="tablist" aria-label="Collet instruments">
+          <button type="button" class="inst-tab" role="tab" id="tab-gauge" data-inst-tab="gauge" aria-selected="true" aria-controls="showcase-stage">
+            <div class="inst-tab-head">
+              <span class="inst-tab-name"><span class="inst-num">01</span> gauge</span>
+              <span class="inst-tag">replaces htop</span>
             </div>
-            <p class="tool-tab-desc">Dense Linux process &amp; system monitor with cgroups v2, PSI, Podman groves, and one-shot summary.</p>
+            <p>System &amp; Podman grove observatory with cgroups v2, PSI, F6 listening ports, and race-free <code>pidfd</code> signaling.</p>
           </button>
 
-          <button class="tool-tab" role="tab" id="tab-seam" aria-selected="false" aria-controls="panel-seam" data-tool="seam" type="button">
-            <div class="tool-tab-top">
-              <span class="tool-tab-name"><span class="tool-dot" style="background: var(--teal);"></span>02 · seam</span>
-              <span class="tool-tab-replaces">replaces hunk</span>
+          <button type="button" class="inst-tab" role="tab" id="tab-seam" data-inst-tab="seam" aria-selected="false" aria-controls="showcase-stage">
+            <div class="inst-tab-head">
+              <span class="inst-tab-name"><span class="inst-num">02</span> seam</span>
+              <span class="inst-tag">diff &amp; universal sink</span>
             </div>
-            <p class="tool-tab-desc">Native Rust git diff reviewer and terminal pager. Split &amp; unified hunks, zero TypeScript/Zig bloat.</p>
+            <p>Sub-10 ms split/unified git diff reviewer, multi-hunk staging, binary <code>--hex</code> inspector, JSONL tree, and inline auto-tables.</p>
           </button>
 
-          <button class="tool-tab" role="tab" id="tab-stride" aria-selected="false" aria-controls="panel-stride" data-tool="stride" type="button">
-            <div class="tool-tab-top">
-              <span class="tool-tab-name"><span class="tool-dot" style="background: var(--steel);"></span>03 · stride</span>
-              <span class="tool-tab-replaces">starship + atuin + flyline</span>
+          <button type="button" class="inst-tab" role="tab" id="tab-stride" data-inst-tab="stride" aria-selected="false" aria-controls="showcase-stage">
+            <div class="inst-tab-head">
+              <span class="inst-tab-name"><span class="inst-num">03</span> stride</span>
+              <span class="inst-tag">prompt + history + vi</span>
             </div>
-            <p class="tool-tab-desc">Sub-2 ms prompt, local SQLite WAL fuzzy history, and zero-fork bash fish-like ghost-text completion.</p>
+            <p>Sub-2 ms prompt, local SQLite WAL <code>Ctrl-R</code> fuzzy drawer, <code>stride pick</code>, 2D multiline Vi, and zero-fork Tab/ghost completions.</p>
           </button>
         </div>
 
-        <!-- PANEL 1: GAUGE -->
-        <div id="panel-gauge" class="mock-panel" role="tabpanel" aria-labelledby="tab-gauge">
-          <div class="terminal-frame">
-            <div class="term-chrome">
-              <div class="term-chrome-left">
-                <span class="term-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                <span class="term-title"><strong>gauge</strong> — linux 6.12 · wsl2 / alder · 1.0s sample</span>
-              </div>
-              <div class="term-controls">
-                <input id="gauge-filter" class="term-input" type="search" placeholder="/ filter proc or grove" aria-label="Filter processes">
-                <button id="gauge-tree-btn" class="term-btn active" type="button">F5 Tree</button>
-                <button id="gauge-summary-btn" class="term-btn" type="button">--summary</button>
-                <button id="gauge-pause-btn" class="term-btn" type="button">Pause</button>
-              </div>
+        <div id="showcase-stage" role="tabpanel" aria-label="Interactive CellGrid showcase">
+          <div class="showcase-toolbar">
+            <div class="palette-group" role="group" aria-label="Sanzo Wada terminal palette">
+              <span class="toolbar-label">Palette</span>
+              <button type="button" class="palette-btn" data-plate-palette="strop-copper" aria-pressed="true" title="Sanzo Wada Plate 263">
+                <span class="swatch" style="background:#E8985F"></span>
+                <span>Strop Copper</span>
+              </button>
+              <button type="button" class="palette-btn" data-plate-palette="alder-olive" aria-pressed="false" title="Sanzo Wada Plate 268">
+                <span class="swatch" style="background:#E29A52"></span>
+                <span>Alder Olive</span>
+              </button>
+              <button type="button" class="palette-btn" data-plate-palette="alder-dark" aria-pressed="false" title="Alder Warm Charcoal">
+                <span class="swatch" style="background:#EDA06E"></span>
+                <span>Alder Dark</span>
+              </button>
+              <button type="button" class="palette-btn" data-plate-palette="collet-dark" aria-pressed="false" title="Collet Deep Slate">
+                <span class="swatch" style="background:#E3A54B"></span>
+                <span>Collet Dark</span>
+              </button>
+              <button type="button" class="palette-btn" data-plate-palette="alder-light" aria-pressed="false" title="Sanzo Wada Plate 343">
+                <span class="swatch" style="background:#8D3F16"></span>
+                <span>Alder Light</span>
+              </button>
             </div>
 
-            <div class="term-body">
-              <div id="gauge-live-view">
-                <div id="gauge-meters" class="gauge-meters"></div>
-                <div class="proc-table-wrap">
-                  <table class="proc-table">
-                    <thead>
-                      <tr>
-                        <th class="num" data-sort="pid">PID</th>
-                        <th>USER</th>
-                        <th>GROVE / CGROUP</th>
-                        <th class="num" data-sort="cpu">CPU% ▼</th>
-                        <th class="num" data-sort="mem">MEM</th>
-                        <th class="num">IO/s</th>
-                        <th>COMMAND</th>
-                      </tr>
-                    </thead>
-                    <tbody id="gauge-tbody"></tbody>
-                  </table>
-                </div>
-              </div>
-              <div id="gauge-summary-view" hidden>
-                <div id="gauge-summary-box" class="summary-box"></div>
-              </div>
-            </div>
-
-            <div class="term-status">
-              <div class="term-keys">
-                <span><kbd>/</kbd> filter</span>
-                <span><kbd>F5</kbd> tree</span>
-                <span><kbd>P</kbd> cpu</span>
-                <span><kbd>M</kbd> mem</span>
-                <span><kbd>Space</kbd> freeze</span>
-                <span><kbd>--summary</kbd> one-shot</span>
-              </div>
-              <span id="gauge-meta">148 tasks · 4 groves · PSI cpu 0.4% · 0.6 ms/frame</span>
+            <div class="toolbar-right">
+              <button type="button" id="grid-toggle-btn" class="grid-toggle-btn" aria-pressed="false" title="Overlay 1×1 terminal character cells (Shortcut: g)">
+                Cell Grid 1×1
+              </button>
             </div>
           </div>
 
-          <div class="spec-grid">
-            <div class="spec-card">
-              <h4>Why Replace htop</h4>
-              <p><code>htop</code> is aging C (requiring conda-forge packaging in minimal prefixes) while Rust monitors trade dense muscle memory for dashboard widgets. Unifies <code>htop</code>, <code>bottom</code>, and <code>procs</code> with signals, grove grouping, and <code>--json</code>.</p>
-            </div>
-            <div class="spec-card">
-              <h4>Shoulders of Giants</h4>
-              <p>Direct Linux <code>/proc</code>, cgroups v2 hierarchy, Pressure Stall Information (<code>/proc/pressure/*</code>), and optional shared telemetry core with Alder Monitor.</p>
-            </div>
-            <div class="spec-card">
-              <h4>Tauten Boundaries</h4>
-              <p>Pure reducer &amp; parsers locked at <code>effects = []</code>. Zero <code>unwrap</code>; vanishing PIDs mid-scan degrade cleanly without dropping frames.</p>
-            </div>
-            <div class="spec-card">
-              <h4>Lean 4 Obligations</h4>
-              <ul>
-                <li>Monotonic, clamped CPU/IO tick deltas (no overflow or &gt;100% wrap)</li>
-                <li>Acyclic process tree projection under recycled PIDs</li>
-              </ul>
+          <div class="plate-subbar">
+            <div id="plate-pills" class="plate-pills" role="group" aria-label="Plate view"></div>
+            <span id="plate-dims" class="plate-dims"></span>
+          </div>
+
+          <div class="plate-stage">
+            <div id="plate-viewport" class="plate-viewport" tabindex="0" aria-label="Terminal CellGrid SVG preview"></div>
+            <div class="plate-caption-bar">
+              <span class="plate-caption-text"><strong id="plate-title"></strong> — <span id="plate-caption"></span></span>
+              <span id="plate-wada-ref" class="plate-wada-ref"></span>
             </div>
           </div>
         </div>
 
-        <!-- PANEL 2: SEAM -->
-        <div id="panel-seam" class="mock-panel" role="tabpanel" aria-labelledby="tab-seam" hidden>
-          <div class="terminal-frame">
-            <div class="term-chrome">
-              <div class="term-chrome-left">
-                <span class="term-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                <span class="term-title"><strong>seam</strong> — <span id="seam-mode-label">git diff HEAD~1</span></span>
-              </div>
-              <div class="term-controls">
-                <button id="seam-split-btn" class="term-btn active" type="button">Split</button>
-                <button id="seam-unified-btn" class="term-btn" type="button">Unified</button>
-                <button id="seam-tree-btn" class="term-btn active" type="button">Files</button>
-                <button id="seam-prev-btn" class="term-btn" type="button">p Prev Hunk</button>
-                <button id="seam-next-btn" class="term-btn" type="button">n Next Hunk</button>
-              </div>
-            </div>
-
-            <div id="seam-layout" class="seam-layout">
-              <aside id="seam-sidebar" class="seam-sidebar" aria-label="Changed files">
-                <div class="seam-sidebar-title">Changed Files (3)</div>
-                <div id="seam-file-list"></div>
-              </aside>
-              <div id="seam-diff-pane" class="seam-diff-pane"></div>
-            </div>
-
-            <div class="term-status">
-              <div class="term-keys">
-                <span><kbd>n</kbd>/<kbd>p</kbd> hunk</span>
-                <span><kbd>s</kbd> split/unified</span>
-                <span><kbd>b</kbd> files</span>
-                <span><kbd>j</kbd>/<kbd>k</kbd> scroll</span>
-                <span><kbd>q</kbd> quit</span>
-              </div>
-              <span id="seam-meta">3 files · +46 −18 · Histogram diff · 5.4 ms cold start</span>
-            </div>
-          </div>
-
-          <div class="spec-grid">
-            <div class="spec-card">
-              <h4>Why Replace hunk</h4>
-              <p>Reviewing diffs in the terminal should not ship a TypeScript + Zig runtime. <code>seam</code> opens in under 10 ms, emits <code>--json</code> hunk stats, and doubles as a crisp stdin/code pager (with future JSON/JSONL log paging).</p>
-            </div>
-            <div class="spec-card">
-              <h4>Shoulders of Giants</h4>
-              <p>Histogram / Patience line diffing (inspired by <code>imara-diff</code>) + word-level Myers intraline alignment + incremental viewport virtualization.</p>
-            </div>
-            <div class="spec-card">
-              <h4>Tauten Boundaries</h4>
-              <p>Pure diff/layout engine with <code>effects = []</code>, bounded line-width truncation, and grapheme-accurate column math (no broken split dividers).</p>
-            </div>
-            <div class="spec-card">
-              <h4>Lean 4 Obligations</h4>
-              <ul>
-                <li>Diff patch round-trip soundness: applying edit script to old yields new</li>
-                <li>Hunk cursor &amp; scroll viewport bounds invariants</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- PANEL 3: STRIDE -->
-        <div id="panel-stride" class="mock-panel" role="tabpanel" aria-labelledby="tab-stride" hidden>
-          <div class="terminal-frame">
-            <div class="term-chrome">
-              <div class="term-chrome-left">
-                <span class="term-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                <span class="term-title"><strong>stride</strong> — bash 5.2 · gripsack + grove aware</span>
-              </div>
-              <div class="term-controls">
-                <button class="term-btn active" data-stride-mode="ghost" type="button">Prompt + Ghost-Text</button>
-                <button class="term-btn" data-stride-mode="history" type="button">Ctrl-R Fuzzy History</button>
-                <button class="term-btn" data-stride-mode="budget" type="button">Latency Budget</button>
-              </div>
-            </div>
-
-            <div class="term-body">
-              <!-- Mode A: Prompt + Ghost-text -->
-              <div id="stride-view-ghost">
-                <div class="stride-prompt-line">
-                  <span class="sp-path">~/workspace/collet</span>
-                  <span class="sp-git">main ✓</span>
-                  <span class="sp-env">gripsack:rust-1.98</span>
-                  <span class="sp-grove">grove:alder-dev</span>
-                  <span class="sp-time">prompt 1.4 ms</span>
-                </div>
-
-                <div class="stride-editor-box">
-                  <span class="stride-caret">❯</span>
-                  <div class="stride-input-stack">
-                    <div id="stride-mirror" class="stride-mirror" aria-hidden="true"></div>
-                    <input id="stride-input" class="stride-real-input" type="text" value="cargo t" spellcheck="false" autocomplete="off" aria-label="Try typing a bash command">
-                  </div>
-                  <button id="stride-accept-btn" class="term-btn" type="button">→ Accept</button>
-                </div>
-
-                <div class="stride-chips">
-                  <span style="color: var(--term-dim); font-size: 0.72rem;">Try typing or click:</span>
-                  <button class="stride-chip" data-sample="cargo t" type="button">cargo t</button>
-                  <button class="stride-chip" data-sample="git d" type="button">git d</button>
-                  <button class="stride-chip" data-sample="grip " type="button">grip </button>
-                  <button class="stride-chip" data-sample="gauge " type="button">gauge </button>
-                  <button class="stride-chip" data-sample="boguscmd --flag" type="button">unknown cmd</button>
-                </div>
-
-                <div id="stride-explain" style="color: var(--term-muted); font-size: 0.76rem;">
-                  Prefix match served from in-memory frecency + cwd index. Zero subprocess forks, zero WSL DrvFS <code>stat()</code> calls on keypress.
-                </div>
-
-                <div class="stride-telemetry">
-                  <div class="stride-stat">
-                    <span class="stride-stat-k">Suggestion Lookup</span>
-                    <span class="stride-stat-v" id="stride-lookup-us">14 µs (in-memory)</span>
-                  </div>
-                  <div class="stride-stat">
-                    <span class="stride-stat-k">Keystroke Forks / Stat</span>
-                    <span class="stride-stat-v" style="color: var(--term-teal);">0 forks · 0 stats</span>
-                  </div>
-                  <div class="stride-stat">
-                    <span class="stride-stat-k">Command Token Status</span>
-                    <span class="stride-stat-v" id="stride-cmd-status">cargo · in $PATH cache</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Mode B: Ctrl-R Fuzzy History -->
-              <div id="stride-view-history" hidden>
-                <div class="stride-editor-box" style="margin-bottom: 0.6rem;">
-                  <span class="stride-caret">Ctrl-R</span>
-                  <input id="stride-hist-query" class="term-input" style="flex: 1; width: auto; border: none; background: transparent; font-size: 0.82rem;" type="search" placeholder="fuzzy filter history (e.g. tauten, git, cargo, alder)" aria-label="Search command history">
-                  <button id="stride-scope-btn" class="term-btn active" type="button">Scope: CWD + Global</button>
-                  <button id="stride-ok-btn" class="term-btn" type="button">Exit 0 Only</button>
-                </div>
-                <div id="stride-hist-list" class="hist-list"></div>
-              </div>
-
-              <!-- Mode C: Latency Budget -->
-              <div id="stride-view-budget" hidden>
-                <p style="margin: 0 0 1rem; color: var(--term-muted); font-size: 0.77rem;">
-                  Why unifying prompt, history, and bash line-editing matters on WSL2: removing per-keystroke subprocesses and triple hook chains.
-                </p>
-                <div class="budget-bars">
-                  <div>
-                    <div class="budget-row-top">
-                      <span>Traditional stack: starship + atuin hooks + flyline (WSL2 typical)</span>
-                      <span style="color: var(--term-red);">140 – 380 ms / Enter · laggy keypresses</span>
-                    </div>
-                    <div class="budget-track">
-                      <div class="budget-fill" style="width: 92%; background: var(--term-red);"></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div class="budget-row-top">
-                      <span><strong>stride</strong> prompt draw (direct .git read + gripsack/grove env)</span>
-                      <span style="color: var(--term-teal);">&lt; 2.0 ms budget</span>
-                    </div>
-                    <div class="budget-track">
-                      <div class="budget-fill" style="width: 4%; background: var(--term-teal);"></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div class="budget-row-top">
-                      <span><strong>stride</strong> ghost-text suggestion (in-memory frecency prefix index)</span>
-                      <span style="color: var(--term-brass);">&lt; 20 µs (0.02 ms) · 0 forks</span>
-                    </div>
-                    <div class="budget-track">
-                      <div class="budget-fill" style="width: 1.2%; background: var(--term-brass);"></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div class="budget-row-top">
-                      <span><strong>stride</strong> SQLite WAL history commit + Ctrl-R fuzzy score (50k rows)</span>
-                      <span style="color: var(--term-blue);">&lt; 4.0 ms synchronous WAL</span>
-                    </div>
-                    <div class="budget-track">
-                      <div class="budget-fill" style="width: 6%; background: var(--term-blue);"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="term-status">
-              <div class="term-keys">
-                <span><kbd>→</kbd> accept ghost</span>
-                <span><kbd>Tab</kbd> lazy complete</span>
-                <span><kbd>Ctrl-R</kbd> inline fuzzy</span>
-                <span><kbd>Ctrl-C</kbd> clear</span>
-              </div>
-              <span>SQLite WAL · 0 cloud daemon · pinned gripsack bash ABI</span>
-            </div>
-          </div>
-
-          <div class="spec-grid">
-            <div class="spec-card">
-              <h4>Why Unify Three Tools</h4>
-              <p><code>starship</code>, <code>atuin</code>, and <code>flyline</code> fight over bash hooks, repeat git/history work, and turn WSL typing sluggish. One cohesive binary (with <code>--json</code> history and optional frecency <code>z</code> jump) fixes all of them.</p>
-            </div>
-            <div class="spec-card">
-              <h4>Shoulders of Giants</h4>
-              <p>Smith-Waterman / Nucleo-style fuzzy scoring, synchronous SQLite WAL (local-only, no sync server), direct <code>.git</code> HEAD/index read, minimal bash loadable builtin (<code>.so</code>).</p>
-            </div>
-            <div class="spec-card">
-              <h4>Tauten Boundaries</h4>
-              <p>Persisted schema lock (<code>TAU-P001</code>) for history DB, secret-redaction filter before write, zero-I/O pure prompt &amp; fuzzy-ranking modules.</p>
-            </div>
-            <div class="spec-card">
-              <h4>Lean 4 Obligations</h4>
-              <ul>
-                <li>Exact ANSI-stripped prompt display width (bash cursor never corrupts)</li>
-                <li>Deterministic frecency &amp; secret-redaction preservation laws</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+        <div id="inst-details" class="inst-details"></div>
       </div>
     </section>
 
-    <section id="admission" class="section">
+    <section id="stack" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Scope Discipline</p>
-            <h2>What enters the Collet—and what stays out</h2>
+            <p class="eyebrow">One Cohesive Terminal</p>
+            <h2><code>stride theme</code> &amp; the companion stack.</h2>
             <p class="section-sub">
-              Restraint is what keeps a personal tool suite fast, verified, and maintainable. Collet is not a POSIX coreutils rewrite and never competes with engines already executed at world-class depth.
+              Collet never rewrites world-class native tools. It clamps <code>gauge</code>, <code>seam</code>, and <code>stride</code> alongside your vetted daily binaries—and lets <code>stride theme</code> unify every tool’s palette once at shell startup with <strong>0 ms</strong> runtime cost.
             </p>
           </div>
         </div>
 
-        <div class="admission-grid">
-          <div class="panel-card">
-            <h3>Admitted to Tier 1 Design</h3>
-            <p>Tools must meet at least two criteria: real upstream stagnation/bloat, deep synergy with our Linux/WSL/Alder stack, and a bounded verifiable core.</p>
-            <div class="item-list">
-              <div class="item-row">
-                <div class="item-row-head">
-                  <strong class="mono">gauge</strong>
-                  <span class="badge badge-in">Tier 1 Candidate</span>
+        <div class="stack-layout">
+          <div class="stack-card">
+            <h3>Vetted Companion Stack</h3>
+            <p>Pinned cleanly in <code>gripsack.toml</code> and Alder images. Every tool stays focused on what it does fastest.</p>
+            <div class="companion-rows">
+              <div class="companion-row">
+                <div class="companion-row-top">
+                  <span class="companion-tools">rg · fd · sd</span>
+                  <span class="companion-role">Search &amp; Replace</span>
                 </div>
-                <p>Replaces C <code>htop</code>. Adds cgroups v2, PSI, Podman grove awareness, and <code>--summary</code> without dashboard clutter.</p>
+                <p>SIMD literal search, gitignore-aware file walking, and clean regex replacement. Pipe straight into <code>stride pick</code> or <code>seam</code>.</p>
               </div>
-              <div class="item-row">
-                <div class="item-row-head">
-                  <strong class="mono">seam</strong>
-                  <span class="badge badge-in">Tier 1 Candidate</span>
+              <div class="companion-row">
+                <div class="companion-row-top">
+                  <span class="companion-tools">jq · duckdb · xh</span>
+                  <span class="companion-role">Structured Data &amp; HTTP</span>
                 </div>
-                <p>Replaces <code>hunk</code> &amp; heavy diff viewers. Pure Rust Histogram/Myers diff, split/unified TUI, and fast stdin pager.</p>
+                <p>Filter Collet’s <code>--json</code> streams with <code>jq</code>, run local SQL over <code>.sqlite</code>/<code>.jsonl</code>/<code>.parquet</code> with <code>duckdb</code>, and query APIs with <code>xh</code>.</p>
               </div>
-              <div class="item-row">
-                <div class="item-row-head">
-                  <strong class="mono">stride</strong>
-                  <span class="badge badge-in">Tier 1 Candidate</span>
+              <div class="companion-row">
+                <div class="companion-row-top">
+                  <span class="companion-tools">eza · bat · dust · yazi</span>
+                  <span class="companion-role">Files &amp; Disk</span>
                 </div>
-                <p>Replaces <code>starship</code> + <code>atuin</code> + <code>flyline</code>. Sub-2 ms prompt, local SQLite WAL fuzzy finder, and zero-fork bash ghost-text.</p>
+                <p>Fast directory listings, syntax previews, disk trees, and interactive file management—all harmonized by <code>LS_COLORS</code> and <code>BAT_THEME</code>.</p>
+              </div>
+              <div class="companion-row">
+                <div class="companion-row-top">
+                  <span class="companion-tools">watchexec · hyperfine · tmux · strop / hx</span>
+                  <span class="companion-role">Loops, Bench &amp; Editing</span>
+                </div>
+                <p>Reactive test watches, statistical benchmarks (<code>hyperfine --export-json - ... | seam --inline</code>), multiplexing, and modal editing on matching Sanzo Wada palettes.</p>
               </div>
             </div>
           </div>
 
-          <div class="panel-card">
-            <h3>Recommended Companion Stack (Borrowed Giants)</h3>
-            <p>Pinned cleanly in <code>gripsack.toml</code> and Alder images. Together with Collet's 3 Tier 1 instruments, this forms a <a href="/basis.html">formally audited 8-domain spanning basis</a>—with zero-scraping <code>--json</code> composition across every plane.</p>
-            <div class="item-list">
-              <div class="item-row">
-                <div class="item-row-head">
-                  <strong class="mono">ripgrep · fd · sd</strong>
-                  <span class="badge badge-keep">Search &amp; Replace</span>
-                </div>
-                <p>Unmatched SIMD literal search, gitignore traversal, and ergonomic regex replace. No reason to rewrite or invent a new <code>sed</code>/<code>awk</code> DSL.</p>
+          <div class="stack-right">
+            <div class="code-panel">
+              <div class="code-head">
+                <strong>One palette across every tool · 0 ms runtime cost</strong>
+                <button type="button" class="copy-btn" data-copy-target="theme-bridge-code" data-copy-label="Copy">Copy</button>
               </div>
-              <div class="item-row">
-                <div class="item-row-head">
-                  <strong class="mono">jq · duckdb · xh</strong>
-                  <span class="badge badge-keep">Structured Data &amp; HTTP</span>
-                </div>
-                <p>Compose Collet's <code>--json</code> streams with <code>jq</code>, run zero-daemon SQL over <code>.sqlite</code>/<code>.jsonl</code>/<code>.parquet</code> with <code>duckdb</code>, and query APIs with <code>xh</code>—all inside Bash.</p>
+              <pre class="code-pre" id="theme-bridge-code"><span class="c-dim"># Export Wada 263 tokens to collet, eza, fd, rg, bat &amp; jq</span>
+<span class="c-info">eval</span> <span class="c-ok">"$(stride theme env strop-copper)"</span>
+
+<span class="c-dim"># Optional: write static config files + terminal OSC 4/10/11</span>
+stride theme apply strop-copper
+stride theme osc strop-copper</pre>
+              <div class="code-panel-note">
+                Emits calibrated <code>COLLET_THEME</code>, <code>LS_COLORS</code>, <code>JQ_COLORS</code>, <code>BAT_THEME</code>, and ANSI-16 slots with integer WCAG contrast—zero background daemons, zero per-command wrappers.
               </div>
-              <div class="item-row">
-                <div class="item-row-head">
-                  <strong class="mono">strop / hx · git · lazygit · gh · worktrunk</strong>
-                  <span class="badge badge-keep">Authoring &amp; Git</span>
-                </div>
-                <p>Modal editing (<code>$EDITOR</code>), full Git porcelain, forge CLIs, and worktree orchestration paired cleanly with read-only <code>seam</code>.</p>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-head">
+                <strong>AGENTS.md · 2-line coding agent snippet</strong>
+                <button type="button" class="copy-btn" data-copy-target="agents-snippet-code" data-copy-label="Copy">Copy</button>
               </div>
-              <div class="item-row">
-                <div class="item-row-head">
-                  <strong class="mono">eza · bat · dust · yazi · hexyl</strong>
-                  <span class="badge badge-keep">Files, Disk &amp; Binary</span>
-                </div>
-                <p>Fast native Rust tools for directory trees, file views, disk usage, file management, and hex inspection past <code>seam</code>'s binary guard.</p>
-              </div>
-              <div class="item-row">
-                <div class="item-row-head">
-                  <strong class="mono">watchexec · hyperfine · tmux · gripsack · direnv</strong>
-                  <span class="badge badge-keep">Lifts, Sessions &amp; Envs</span>
-                </div>
-                <p>Reactive gitignore-aware watch loops (<code>Ω_watch</code>), statistical benchmarking (<code>Ω_bench</code>), multiplexing, and pinned per-project environments (plus <code>fastfetch</code> &amp; POSIX coreutils).</p>
+              <pre class="code-pre" id="agents-snippet-code">- Prefer the workstation's vetted CLI basis over prose scraping: `rg`/`fd`/`sd` for search/replace, `jq`/`duckdb` for JSON/JSONL/SQLite/Parquet, `xh` for HTTP, `watchexec`/`hyperfine` for watch/bench, and Collet's `--json` outputs (`gauge --json`, `gauge --ports --json`, `seam --json`, `stride history --json`) whenever installed.
+- Never parse `ps aux`, `ss`, or colorized diff output with regex when the corresponding `--json` mode is available.</pre>
+              <div class="code-panel-note">
+                Drop this into your global <code>AGENTS.md</code>, <code>GEMINI.md</code>, or <code>CLAUDE.md</code> so coding agents use Collet’s schema-locked JSON automatically.
               </div>
             </div>
           </div>
@@ -492,116 +275,58 @@
       </div>
     </section>
 
-    <section id="architecture" class="section">
+    <section id="install" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">One Axis · Shared Pure Core</p>
-            <h2>Monorepo Architecture &amp; Formalization</h2>
+            <p class="eyebrow">Install &amp; Quick Start</p>
+            <h2>One manifest, or standalone tarballs.</h2>
             <p class="section-sub">
-              One Cargo workspace, one Tauten architectural boundary policy, and one Lean 4 proof harness—so terminal rendering, grapheme width math, SQLite durability, and pure reducers are built and proven once.
+              Built exclusively for <strong>Linux x86_64</strong> and <strong>WSL2</strong>. Zero desktop, GTK, or runtime dependencies.
             </p>
           </div>
         </div>
 
-        <div class="arch-card">
-          <svg viewBox="0 0 960 286" width="100%" role="img" aria-label="Collet monorepo crate boundary diagram" style="display:block; max-width:960px; margin:0 auto;">
-            <!-- Top Layer: Binaries -->
-            <rect x="16" y="14" width="290" height="72" rx="8" fill="var(--paper-sunken)" stroke="var(--hairline-strong)"/>
-            <text x="34" y="42" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--ink)">bin/gauge</text>
-            <text x="290" y="42" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--brass-text)">Linux &amp; WSL2</text>
-            <text x="34" y="65" font-family="var(--font-sans)" font-size="12" fill="var(--ink-2)">Edge I/O: /proc, cgroups v2, PSI, signals</text>
+        <div class="install-grid">
+          <div class="code-panel">
+            <div class="code-head">
+              <strong>gripsack.toml + ~/.bashrc</strong>
+              <button type="button" class="copy-btn" data-copy-target="install-gripsack-code" data-copy-label="Copy">Copy</button>
+            </div>
+            <pre class="code-pre" id="install-gripsack-code"><span class="c-dim"># 1. Pin in gripsack.toml</span>
+[<span class="c-acc">tools.collet</span>]
+github = <span class="c-ok">"collet-dev/collet"</span>
+bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <span class="c-ok">"stride"</span>]
 
-            <rect x="335" y="14" width="290" height="72" rx="8" fill="var(--paper-sunken)" stroke="var(--hairline-strong)"/>
-            <text x="353" y="42" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--ink)">bin/seam</text>
-            <text x="609" y="42" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--teal)">Linux &amp; WSL2</text>
-            <text x="353" y="65" font-family="var(--font-sans)" font-size="12" fill="var(--ink-2)">Edge I/O: git plumbing, stdin pager, TTY</text>
-
-            <rect x="654" y="14" width="290" height="72" rx="8" fill="var(--paper-sunken)" stroke="var(--hairline-strong)"/>
-            <text x="672" y="42" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--ink)">bin/stride + libstride.so</text>
-            <text x="928" y="42" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--steel)">Bash 5.x ABI</text>
-            <text x="672" y="65" font-family="var(--font-sans)" font-size="12" fill="var(--ink-2)">Edge I/O: prompt, SQLite WAL, bash builtin</text>
-
-            <!-- Connectors -->
-            <line x1="161" y1="86" x2="161" y2="114" stroke="var(--hairline-strong)" stroke-width="1.5"/>
-            <line x1="480" y1="86" x2="480" y2="114" stroke="var(--hairline-strong)" stroke-width="1.5"/>
-            <line x1="799" y1="86" x2="799" y2="114" stroke="var(--hairline-strong)" stroke-width="1.5"/>
-
-            <!-- Middle Layer: Pure Shared Crates (effects = []) -->
-            <rect x="16" y="114" width="928" height="82" rx="10" fill="var(--term-bg)" stroke="var(--term-border)"/>
-            <text x="36" y="139" font-family="var(--font-mono)" font-size="11" font-weight="700" letter-spacing="0.07em" fill="var(--term-brass)">PURE SHARED CRATES · TAUTEN effects = [] · #![forbid(unsafe_code)]</text>
-            <rect x="36" y="152" width="166" height="30" rx="5" fill="var(--term-bg-3)" stroke="var(--term-border)"/>
-            <text x="119" y="171" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--term-ink)">collet-term</text>
-
-            <rect x="216" y="152" width="166" height="30" rx="5" fill="var(--term-bg-3)" stroke="var(--term-border)"/>
-            <text x="299" y="171" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--term-ink)">collet-tui</text>
-
-            <rect x="396" y="152" width="166" height="30" rx="5" fill="var(--term-bg-3)" stroke="var(--term-border)"/>
-            <text x="479" y="171" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--term-ink)">collet-proc</text>
-
-            <rect x="576" y="152" width="166" height="30" rx="5" fill="var(--term-bg-3)" stroke="var(--term-border)"/>
-            <text x="659" y="171" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--term-ink)">collet-diff</text>
-
-            <rect x="756" y="152" width="168" height="30" rx="5" fill="var(--term-bg-3)" stroke="var(--term-border)"/>
-            <text x="840" y="171" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--term-ink)">collet-index</text>
-
-            <!-- Bottom Layer: Proof & Differential Oracle -->
-            <line x1="480" y1="196" x2="480" y2="218" stroke="var(--brass)" stroke-width="1.5"/>
-            <rect x="16" y="218" width="928" height="54" rx="8" fill="var(--brass-soft)" stroke="var(--brass)"/>
-            <text x="36" y="241" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--brass-text)">FORMAL VERIFICATION &amp; DIFFERENTIAL EXECUTION</text>
-            <text x="36" y="260" font-family="var(--font-mono)" font-size="11.5" fill="var(--ink-2)">Lean 4 laws (zero sorry, axiom-audited)  ·  Rust-vs-Lean differential tests  ·  Tauten persisted schema &amp; structure ratchets</text>
-          </svg>
-        </div>
-
-        <div class="arch-pillars">
-          <div class="pillar-card">
-            <h3>Pure Reducers, Synchronous Edge I/O</h3>
-            <p>All parsing, diffing, scoring, layout, and TUI state transitions stay pure and panic-free. Filesystem, <code>/proc</code>, SQLite WAL, and TTY calls live strictly at thin edges.</p>
+<span class="c-dim"># 2. Wire into ~/.bashrc</span>
+<span class="c-info">eval</span> <span class="c-ok">"$(stride init bash)"</span>
+<span class="c-info">eval</span> <span class="c-ok">"$(stride theme env strop-copper)"</span>
+<span class="c-info">export</span> PAGER=<span class="c-ok">"seam"</span>
+<span class="c-info">export</span> GIT_PAGER=<span class="c-ok">"seam"</span></pre>
+            <div class="code-panel-note">
+              Prefer the unstamped hairline prompt? Add <code>export STRIDE_STYLE=hairline</code> before <code>stride init bash</code>.
+            </div>
           </div>
-          <div class="pillar-card">
-            <h3>Pragmatic Lean 4 Laws</h3>
-            <p>No tautological mirror specs. Formal proofs target genuine bug classes: monotonic telemetry deltas, patch round-trip soundness, ANSI display widths, and viewport invariants.</p>
-          </div>
-          <div class="pillar-card">
-            <h3>Distro-Agnostic &amp; Alder-Ready</h3>
-            <p>Zero GTK, KWin, or desktop dependencies. Ships as static musl binaries for Ubuntu, Fedora, Arch, WSL2, <code>gripsack.toml</code>, and Alder Linux base images.</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section id="roadmap" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Live Status</p>
-            <h2>Built, Proved, and Shipping</h2>
-            <p class="section-sub">
-              <code>M0</code>–<code>M3</code> and <code>RFC-0005</code> are implemented and passing all CI gates on <strong>Tauten v2.2.0</strong> and <strong>Lean 4</strong> (<strong>82 domain + 18 refinement theorems</strong>, <code>32</code> mutation calibration claims, <code>0</code> failures). Measured WSL2 latencies: <code>gauge --summary</code> 5 ms (869 KiB), <code>seam --json</code> 2.3 ms (1.64 MiB), <code>stride prompt</code> 1.43 ms p50 (<code>libstride.so</code> 371 KiB).
-            </p>
-          </div>
-        </div>
-
-        <div class="roadmap-grid">
-          <div class="phase-card">
-            <span class="phase-num">Phase 00 · Done</span>
-            <h3>Charter &amp; Basis</h3>
-            <p>Brand mark, 8-domain Terminal Basis (𝓑), interactive contract mocks, and unified Carbon Canon design plates.</p>
-          </div>
-          <div class="phase-card">
-            <span class="phase-num">Phase 01 · Done</span>
-            <h3>RFC-0001–0005 &amp; M0</h3>
-            <p>12-crate Tier 0–4 Cargo workspace, <code>collet-{term,schema,tui}</code>, <code>io/collet-tty</code>, Tauten v2.2.0 + Lean 4 harness.</p>
-          </div>
-          <div class="phase-card">
-            <span class="phase-num">Phase 02 · Done</span>
-            <h3>Tier 1 Built &amp; Proved</h3>
-            <p><code>gauge</code> (+ F6 Ports &amp; <code>signal</code>), <code>seam</code> (+ Hex, JSONL, <code>--inline</code>, FIFO), and <code>stride</code> (+ <code>libstride.so</code>, <code>pick</code>, <code>theme</code>).</p>
-          </div>
-          <div class="phase-card current">
-            <span class="phase-num">Phase 03 · Active</span>
-            <h3>v0.1.0 &amp; Alder Rollout</h3>
-            <p>Signed static <code>musl</code> + glibc-2.28 <code>libstride.so</code> releases wired into <code>gripsack.toml</code> and Alder Linux adoption.</p>
+          <div class="install-notes">
+            <div class="note-card">
+              <h3>GitHub Releases (Static musl + glibc 2.28 <code>libstride.so</code>)</h3>
+              <p>
+                Download prebuilt static <code>x86_64-unknown-linux-musl</code> archives for <code>gauge</code>, <code>seam</code>, and <code>stride</code>—plus the Bash 5.x loadable builtin <code>libstride.so</code>—directly from <a href="https://github.com/collet-dev/collet/releases">GitHub Releases ↗</a>.
+              </p>
+            </div>
+            <div class="note-card">
+              <h3>Alder Linux &amp; Distro-Agnostic Rollout</h3>
+              <p>
+                Collet ships cleanly in <a href="https://alderlinux.github.io/">Alder Linux</a> base images and runs identically on Ubuntu, Fedora, Arch, Debian, and WSL2 with the same Sanzo Wada palettes as <a href="https://strop.dev/">strop</a>.
+              </p>
+            </div>
+            <div class="note-card">
+              <h3>Architecture, Proofs &amp; Verification</h3>
+              <p>
+                Curious about the formal Terminal Completeness Basis, 118 Lean 4 theorems, Tauten v2.2.0 effect locks, or <code>.plate</code> parity testing? Everything lives in the <a href="https://github.com/collet-dev/collet/wiki">Proofs &amp; Formalization Wiki ↗</a> and <a href="https://github.com/collet-dev/collet/tree/main/docs/rfcs">RFCs ↗</a>.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -612,15 +337,19 @@
     <div class="container footer-inner">
       <span><strong>collet-dev</strong> · Precision terminal instruments for Linux x86_64 &amp; WSL2.</span>
       <div class="footer-links">
-        <a href="https://github.com/collet-dev">Organization</a>
+        <a href="https://github.com/collet-dev">GitHub Org</a>
         <a href="https://github.com/collet-dev/collet">Monorepo</a>
-        <a href="https://github.com/collet-dev/collet/blob/main/docs/tier-1-admission.md">Admission Charter</a>
-        <a href="https://tauten-dev.github.io/">Tauten</a>
-        <a href="https://alderlinux.github.io/">Alder Linux</a>
+        <a href="https://github.com/collet-dev/collet/releases">Releases</a>
+        <a href="https://github.com/collet-dev/collet/tree/main/docs/rfcs">RFCs</a>
+        <a href="https://github.com/collet-dev/collet/wiki">Proofs &amp; Formalization Wiki</a>
       </div>
     </div>
   </footer>
 
-  <script src="/assets/app.js"></script>
+  <script defer src="/assets/plates/cellgrid.js"></script>
+  <script defer src="/assets/plates/plates-gauge.js"></script>
+  <script defer src="/assets/plates/plates-seam.js"></script>
+  <script defer src="/assets/plates/plates-stride.js"></script>
+  <script defer src="/assets/site.js"></script>
 </body>
 </html>

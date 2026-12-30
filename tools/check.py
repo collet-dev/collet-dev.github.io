@@ -28,7 +28,19 @@ class PageInspector(HTMLParser):
 def main() -> int:
     errors: list[str] = []
 
-    required = ["index.html", "404.html", "favicon.svg", ".nojekyll", "assets/tokens.css", "assets/app.js", "assets/collet-mark.svg"]
+    required = [
+        "index.html",
+        "404.html",
+        "favicon.svg",
+        ".nojekyll",
+        "assets/tokens.css",
+        "assets/site.js",
+        "assets/collet-mark.svg",
+        "assets/plates/cellgrid.js",
+        "assets/plates/plates-gauge.js",
+        "assets/plates/plates-seam.js",
+        "assets/plates/plates-stride.js",
+    ]
     for rel in required:
         if not (ROOT / rel).exists():
             errors.append(f"Missing required file: {rel}")
@@ -51,7 +63,11 @@ def main() -> int:
                     errors.append(f"{html_path.name}: broken anchor #{frag}")
                 continue
             rel_path = path_part.lstrip("/") if path_part.startswith("/") else path_part
-            target = (ROOT / "index.html") if rel_path == "" else ((ROOT / rel_path) if path_part.startswith("/") else (html_path.parent / rel_path))
+            target = (
+                (ROOT / "index.html")
+                if rel_path == ""
+                else ((ROOT / rel_path) if path_part.startswith("/") else (html_path.parent / rel_path))
+            )
             if not target.exists():
                 errors.append(f"{html_path.name}: missing {kind} target {ref}")
 
