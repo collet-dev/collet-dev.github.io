@@ -41,7 +41,7 @@
   <main id="top">
     <section class="hero">
       <div class="container">
-        <p class="eyebrow"><span class="eyebrow-dot"></span>Design &amp; Formalization Phase · Linux x86_64 &amp; WSL2</p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Tier 1 Implemented &amp; Verified · Linux x86_64 &amp; WSL2</p>
         <h1>Precision terminal instruments on one true axis.</h1>
         <p class="hero-lead">
           A collet clamps a small set of interchangeable tools dead-center with zero runout.
@@ -55,12 +55,12 @@
 
         <div class="facts-strip">
           <div class="fact-cell">
-            <span class="fact-label">Target Platform</span>
-            <span class="fact-value">Linux x86_64 &amp; WSL2</span>
+            <span class="fact-label">Formal Proofs</span>
+            <span class="fact-value">100 Lean 4 Theorems</span>
           </div>
           <div class="fact-cell">
-            <span class="fact-label">Runtime Footprint</span>
-            <span class="fact-value">Static musl · Zero JS</span>
+            <span class="fact-label">Tauten v2.2.0</span>
+            <span class="fact-value">0 Errors · 0 Ratchets</span>
           </div>
           <div class="fact-cell">
             <span class="fact-label">Machine Contract</span>
@@ -574,34 +574,34 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Honest Status</p>
-            <h2>Design Before Code</h2>
+            <p class="eyebrow">Live Status</p>
+            <h2>Built, Proved, and Shipping</h2>
             <p class="section-sub">
-              There are no published binary releases yet. Collet follows a strict RFC-first discipline: finalize the monorepo boundaries first, then formally admit each Tier 1 instrument one by one.
+              <code>M0</code>–<code>M3</code> and <code>RFC-0005</code> are implemented and passing all CI gates on <strong>Tauten v2.2.0</strong> and <strong>Lean 4</strong> (<strong>82 domain + 18 refinement theorems</strong>, <code>32</code> mutation calibration claims, <code>0</code> failures). Measured WSL2 latencies: <code>gauge --summary</code> 5 ms (869 KiB), <code>seam --json</code> 2.3 ms (1.64 MiB), <code>stride prompt</code> 1.43 ms p50 (<code>libstride.so</code> 371 KiB).
             </p>
           </div>
         </div>
 
         <div class="roadmap-grid">
+          <div class="phase-card">
+            <span class="phase-num">Phase 00 · Done</span>
+            <h3>Charter &amp; Basis</h3>
+            <p>Brand mark, 8-domain Terminal Basis (𝓑), interactive contract mocks, and unified Carbon Canon design plates.</p>
+          </div>
+          <div class="phase-card">
+            <span class="phase-num">Phase 01 · Done</span>
+            <h3>RFC-0001–0005 &amp; M0</h3>
+            <p>12-crate Tier 0–4 Cargo workspace, <code>collet-{term,schema,tui}</code>, <code>io/collet-tty</code>, Tauten v2.2.0 + Lean 4 harness.</p>
+          </div>
+          <div class="phase-card">
+            <span class="phase-num">Phase 02 · Done</span>
+            <h3>Tier 1 Built &amp; Proved</h3>
+            <p><code>gauge</code> (+ F6 Ports &amp; <code>signal</code>), <code>seam</code> (+ Hex, JSONL, <code>--inline</code>, FIFO), and <code>stride</code> (+ <code>libstride.so</code>, <code>pick</code>, <code>theme</code>).</p>
+          </div>
           <div class="phase-card current">
-            <span class="phase-num">Phase 00 · Active</span>
-            <h3>Charter &amp; Mocks</h3>
-            <p>Brand identity, admission bar, interactive Tier 1 contract mocks, and Linux/WSL2 platform target.</p>
-          </div>
-          <div class="phase-card">
-            <span class="phase-num">Phase 01 · Next</span>
-            <h3>Monorepo Layout RFC</h3>
-            <p>Dedicated architecture design for Cargo workspace boundaries, shared pure crates, Tauten policy, and Lean 4 harness.</p>
-          </div>
-          <div class="phase-card">
-            <span class="phase-num">Phase 02 · Per Tool</span>
-            <h3>Tier 1 Admission RFCs</h3>
-            <p>Separate design &amp; formalization review for <code>gauge</code>, <code>seam</code>, and <code>stride</code>—algorithms, budgets, and proof obligations first.</p>
-          </div>
-          <div class="phase-card">
-            <span class="phase-num">Phase 03 · Ship</span>
-            <h3>Static musl &amp; Alder</h3>
-            <p>Signed static x86_64 musl releases wired directly into <code>gripsack.toml</code> and Alder Linux images.</p>
+            <span class="phase-num">Phase 03 · Active</span>
+            <h3>v0.1.0 &amp; Alder Rollout</h3>
+            <p>Signed static <code>musl</code> + glibc-2.28 <code>libstride.so</code> releases wired into <code>gripsack.toml</code> and Alder Linux adoption.</p>
           </div>
         </div>
       </div>
