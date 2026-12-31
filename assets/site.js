@@ -112,7 +112,7 @@
         {
           id: 'g1-wide-32c',
           label: 'G1 32-Core Wide',
-          title: 'G1 32-Core Three-Folio Broadsheet (v0.2.1)',
+          title: 'G1 32-Core Three-Folio Broadsheet',
           caption: 'At ≥ 156 columns, Broadsheet breathes into three balanced folios (Compute · Memory & Swap · Groves/Disk/PSI) with a native 4×8 32-core equalizer.',
           draw: () => G.drawGaugeG1Wide32(),
         },
@@ -288,28 +288,28 @@
         {
           id: 'l1-diff-runs',
           label: 'L1 Zero-Re-Run Diff',
-          title: 'L1 Zero-Re-Run Diff — seam <(reel out -2) <(reel out -1) · RFC-0013 (M9)',
+          title: 'L1 Zero-Re-Run Diff — seam <(reel out -2) <(reel out -1)',
           caption: 'Diff your last two cargo test runs directly from the bounded tmpfs transcript ring without re-executing the suite—zero tmux scraping.',
           draw: () => L.drawReelL1DiffRuns(),
         },
         {
           id: 'l2-locs-pick',
           label: 'L2 Last Output → Locations',
-          title: 'L2 Last Output → Locations → $EDITOR — reel locs | stride pick · RFC-0013 (M9)',
+          title: 'L2 Last Output → Locations → $EDITOR — reel locs | stride pick',
           caption: 'Project compiler and Lean 4 diagnostics from the previous command straight into stride pick (collet.loc.v1) and jump into $EDITOR with zero retyping.',
           draw: () => L.drawReelL2LocsPick(),
         },
         {
           id: 'l3-ring-browse',
           label: 'L3 Session Transcript Ring',
-          title: 'L3 Session Transcript Ring — reel list --jsonl | stride pick | seam · RFC-0013 (M9)',
+          title: 'L3 Session Transcript Ring — reel list --jsonl | stride pick | seam',
           caption: 'Browse every non-alt-screen command block in the 0700 tmpfs ring, inspect [alt] exclusions, and pipe any past output straight into seam.',
           draw: () => L.drawReelL3RingBrowse(),
         },
       ],
       details: [
         {
-          title: 'Zero-Emulation OSC 133 Relay (RFC-0013 · M9)',
+          title: 'Zero-Emulation OSC 133 Relay (v0.5.0)',
           body: 'Sits Above your shell as a byte-transparent PTY relay—no virtual screen buffer, no tmux requirement, and zero TUI of its own.',
         },
         {

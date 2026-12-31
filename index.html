@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Collet — Four precision terminal instruments, cut on one axis</title>
-  <meta name="description" content="Four static Rust terminal instruments for Linux x86_64 and WSL2 — gauge, seam, stride, and reel (RFC-0013 · M9) — forming a multiplexer-free terminal basis unified by Sanzo Wada palettes, schema-locked JSON, and a formally verified core.">
+  <meta name="description" content="Four static Rust terminal instruments for Linux x86_64 and WSL2 — gauge, seam, stride, and reel — forming a multiplexer-agnostic terminal basis unified by Sanzo Wada palettes, schema-locked JSON, and a formally verified core.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/tokens.css">
   <script>
@@ -52,7 +52,7 @@
               <strong>gauge</strong> monitors processes, cgroups v2, Podman groves, and ports.
               <strong>seam</strong> projects diffs, binary hex, JSONL streams, manpages, and inline tables.
               <strong>stride</strong> pairs a sub-2 ms Bash prompt with local SQLite WAL history, 2D multiline Vi, and record-preserving <code>stride pick</code>.
-              <strong>reel</strong> <em>(RFC-0013 Accepted · M9)</em> adds a zero-emulation <code>OSC 133</code> transcript relay with zero TUI of its own—built for Linux workstations, WSL2, and <a href="https://alderlinux.github.io/">Alder Linux</a>.
+              <strong>reel</strong> adds a zero-emulation <code>OSC 133</code> transcript relay with zero TUI of its own—built for Linux workstations, WSL2, and <a href="https://alderlinux.github.io/">Alder Linux</a>.
             </p>
             <div class="hero-cta">
               <a class="btn btn-primary" href="#showcase">Inspect Live Plates ↓</a>
@@ -66,10 +66,10 @@
               <strong>gripsack.toml · quick start</strong>
               <button type="button" class="copy-btn" data-copy-target="hero-gripsack-code" data-copy-label="Copy">Copy</button>
             </div>
-            <pre class="code-pre" id="hero-gripsack-code"><span class="c-dim"># Pin Collet in gripsack.toml (v0.2.1 · reel arrives in M9)</span>
+            <pre class="code-pre" id="hero-gripsack-code"><span class="c-dim"># Pin Collet v0.5.0 in gripsack.toml (Linux x86_64 / WSL2)</span>
 [<span class="c-acc">tools.collet</span>]
 github = <span class="c-ok">"collet-dev/collet"</span>
-bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <span class="c-ok">"stride"</span>]
+bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <span class="c-ok">"stride"</span>, <span class="c-ok">"reel"</span>]
 
 <span class="c-dim"># Enable sub-2 ms prompt, Ctrl-R WAL &amp; Wada palette</span>
 <span class="c-info">eval</span> <span class="c-ok">"$(stride init bash)"</span>
@@ -100,7 +100,7 @@ bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <
           <div class="highlight-card">
             <span class="highlight-kicker">04 · Verified</span>
             <h2>Formally Verified Core</h2>
-            <p>Pure reducers locked with <a href="https://tauten-dev.github.io/">Tauten</a> boundaries and 118 Lean 4 proofs. <a href="https://github.com/collet-dev/collet/wiki">Read the Wiki →</a></p>
+            <p>Pure reducers locked with <a href="https://tauten-dev.github.io/">Tauten v2.11.1</a> boundaries and 140 Lean 4 proofs. <a href="https://github.com/collet-dev/collet/wiki">Read the Wiki →</a></p>
           </div>
         </div>
       </div>
@@ -122,7 +122,7 @@ bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <
           <button type="button" class="inst-tab" role="tab" id="tab-gauge" data-inst-tab="gauge" aria-selected="true" aria-controls="showcase-stage">
             <div class="inst-tab-head">
               <span class="inst-tab-name"><span class="inst-num">01</span> gauge</span>
-              <span class="inst-tag">Below · v0.2.1</span>
+              <span class="inst-tag">Below · v0.5.0</span>
             </div>
             <p>Live kernel runtime observatory: <code>/proc</code>, cgroups v2, PSI, Podman groves, F6 ports, and race-free <code>pidfd</code> signaling.</p>
           </button>
@@ -130,7 +130,7 @@ bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <
           <button type="button" class="inst-tab" role="tab" id="tab-seam" data-inst-tab="seam" aria-selected="false" aria-controls="showcase-stage">
             <div class="inst-tab-head">
               <span class="inst-tab-name"><span class="inst-num">02</span> seam</span>
-              <span class="inst-tag">Below · v0.2.1</span>
+              <span class="inst-tag">Below · v0.5.0</span>
             </div>
             <p>Read-only diff, binary <code>--hex</code>, JSONL tree, inline tables, and universal SGR/<code>man</code>/locations projector.</p>
           </button>
@@ -138,7 +138,7 @@ bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <
           <button type="button" class="inst-tab" role="tab" id="tab-stride" data-inst-tab="stride" aria-selected="false" aria-controls="showcase-stage">
             <div class="inst-tab-head">
               <span class="inst-tab-name"><span class="inst-num">03</span> stride</span>
-              <span class="inst-tag">Inside · v0.2.1</span>
+              <span class="inst-tag">Inside · v0.5.0</span>
             </div>
             <p>Sub-2 ms Bash prompt, local SQLite WAL <code>Ctrl-R</code>, 2D multiline Vi, Tab popup, and record-preserving <code>stride pick</code>.</p>
           </button>
@@ -146,7 +146,7 @@ bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <
           <button type="button" class="inst-tab" role="tab" id="tab-reel" data-inst-tab="reel" aria-selected="false" aria-controls="showcase-stage">
             <div class="inst-tab-head">
               <span class="inst-tab-name"><span class="inst-num">04</span> reel</span>
-              <span class="inst-tag inst-tag-pill">RFC-0013 · M9</span>
+              <span class="inst-tag inst-tag-pill">Above · v0.5.0</span>
             </div>
             <p>Zero-emulation <code>OSC 133</code> PTY transcript relay &amp; <code>0700 tmpfs</code> ring—zero TUI of its own, pure Unix pipes into <code>seam</code> &amp; <code>stride pick</code>.</p>
           </button>
@@ -209,10 +209,10 @@ bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <
           <pre class="code-pre" id="composition-ribbon-code"><span class="c-dim"># 1. Pick a live listening socket and send a race-free pidfd signal (no ss/ps scraping)</span>
 <span class="c-ok">gauge</span> <span class="c-info">--ports --jsonl</span> | <span class="c-ok">stride</span> pick <span class="c-info">--jsonl --show</span> port,comm,grove | <span class="c-ok">gauge</span> signal <span class="c-info">--stdin-jsonl</span>
 
-<span class="c-dim"># 2. Diff your last two test runs directly from the tmpfs ring (0 re-runs · M9)</span>
+<span class="c-dim"># 2. Diff your last two test runs directly from the tmpfs ring (0 re-runs)</span>
 <span class="c-ok">seam</span> &lt;(<span class="c-ok">reel</span> out -2) &lt;(<span class="c-ok">reel</span> out -1)
 
-<span class="c-dim"># 3. Jump from compiler or Lean 4 diagnostics straight into $EDITOR (0 retyping · M9)</span>
+<span class="c-dim"># 3. Jump from compiler or Lean 4 diagnostics straight into $EDITOR (0 retyping)</span>
 <span class="c-ok">reel</span> locs | <span class="c-ok">stride</span> pick <span class="c-info">--jsonl --show</span> path,line,text | <span class="c-ok">xargs</span> $EDITOR
 
 <span class="c-dim"># 4. Project hyperfine benchmarks as a scrollback-native Wada table with fractional bars</span>
@@ -240,7 +240,7 @@ bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <
           <div class="owned-card">
             <div class="owned-card-top">
               <span class="owned-name">gauge</span>
-              <span class="owned-plane">Below · v0.2.1</span>
+              <span class="owned-plane">Below · v0.5.0</span>
             </div>
             <p>Live kernel runtime: <code>/proc</code>, cgroups v2, PSI, Podman groves, listening ports, and race-free <code>pidfd</code> signaling.</p>
             <div class="owned-replaces">Replaces htop · btm</div>
@@ -249,7 +249,7 @@ bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <
           <div class="owned-card">
             <div class="owned-card-top">
               <span class="owned-name">seam</span>
-              <span class="owned-plane">Below · v0.2.1</span>
+              <span class="owned-plane">Below · v0.5.0</span>
             </div>
             <p>Read-only diff, <code>--pick-hunk</code>, binary <code>--hex</code>, JSONL tree, inline tables, and SGR/<code>man</code>/locations projection.</p>
             <div class="owned-replaces">Replaces delta · hunk · hexyl · less</div>
@@ -258,7 +258,7 @@ bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <
           <div class="owned-card">
             <div class="owned-card-top">
               <span class="owned-name">stride</span>
-              <span class="owned-plane">Inside+Below · v0.2.1</span>
+              <span class="owned-plane">Inside+Below · v0.5.0</span>
             </div>
             <p>Sub-2 ms Bash prompt, SQLite WAL <code>Ctrl-R</code>, 2D multiline Vi, Tab popup, frecency <code>z</code>, and <code>stride pick</code>.</p>
             <div class="owned-replaces">Replaces starship · atuin · zoxide · fzf · flyline</div>
@@ -267,7 +267,7 @@ bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <
           <div class="owned-card">
             <div class="owned-card-top">
               <span class="owned-name">reel</span>
-              <span class="owned-plane">Above · RFC-0013 M9</span>
+              <span class="owned-plane">Above · v0.5.0</span>
             </div>
             <p>Zero-emulation <code>OSC 133</code> PTY transcript relay &amp; <code>0700 tmpfs</code> ring—zero TUI, pipes into <code>seam</code> &amp; <code>stride pick</code>.</p>
             <div class="owned-replaces">Replaces tmux capture-pane hacks</div>
@@ -336,7 +336,7 @@ stride theme osc strop-copper</pre>
                 <strong>AGENTS.md · 2-line coding agent snippet</strong>
                 <button type="button" class="copy-btn" data-copy-target="agents-snippet-code" data-copy-label="Copy">Copy</button>
               </div>
-              <pre class="code-pre" id="agents-snippet-code">- Prefer the workstation's vetted CLI basis over prose scraping: `rg`/`fd`/`sd` for search/replace, `jq`/`duckdb` for JSON/JSONL/SQLite/Parquet, `xh` for HTTP, `watchexec`/`hyperfine` for watch/bench, and Collet's `--json`/`--jsonl` outputs (`gauge --json`, `gauge --ports --jsonl`, `seam --json`, `stride history --json`, and `reel list --jsonl` in M9) whenever installed.
+              <pre class="code-pre" id="agents-snippet-code">- Prefer the workstation's vetted CLI basis over prose scraping: `rg`/`fd`/`sd` for search/replace, `jq`/`duckdb` for JSON/JSONL/SQLite/Parquet, `xh` for HTTP, `watchexec`/`hyperfine` for watch/bench, and Collet's `--json`/`--jsonl` outputs (`gauge --json`, `gauge --ports --jsonl`, `seam --json`, `stride history --json`, `reel list --jsonl`, `reel locs --jsonl`) whenever installed.
 - Never parse `ps aux`, `ss`, or colorized diff output with regex when the corresponding `--json` mode is available.</pre>
               <div class="code-panel-note">
                 Drop this into your global <code>AGENTS.md</code>, <code>GEMINI.md</code>, or <code>CLAUDE.md</code> so coding agents use Collet’s schema-locked JSON automatically.
@@ -368,14 +368,14 @@ stride theme osc strop-copper</pre>
             <pre class="code-pre" id="install-gripsack-code"><span class="c-dim"># 1. Pin in gripsack.toml</span>
 [<span class="c-acc">tools.collet</span>]
 github = <span class="c-ok">"collet-dev/collet"</span>
-bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <span class="c-ok">"stride"</span>]
+bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <span class="c-ok">"stride"</span>, <span class="c-ok">"reel"</span>]
 
 <span class="c-dim"># 2. Wire into ~/.bashrc</span>
-<span class="c-info">eval</span> <span class="c-ok">"$(stride init bash)"</span>
+<span class="c-info">eval</span> <span class="c-ok">"$(stride init bash --verbs)"</span>
 <span class="c-info">eval</span> <span class="c-ok">"$(stride theme env strop-copper)"</span>
-<span class="c-info">export</span> PAGER=<span class="c-ok">"seam"</span>
-<span class="c-info">export</span> GIT_PAGER=<span class="c-ok">"seam"</span>
-<span class="c-info">export</span> MANPAGER=<span class="c-ok">"seam"</span></pre>
+<span class="c-info">export</span> PAGER=<span class="c-ok">"seam -F"</span>
+<span class="c-info">export</span> GIT_PAGER=<span class="c-ok">"seam -F"</span>
+<span class="c-info">export</span> MANPAGER=<span class="c-ok">"seam --man"</span></pre>
             <div class="code-panel-note">
               Prefer the unstamped hairline prompt? Add <code>export STRIDE_STYLE=hairline</code> before <code>stride init bash</code>.
             </div>
@@ -397,7 +397,7 @@ bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <
             <div class="note-card">
               <h3>Architecture, Proofs &amp; Verification</h3>
               <p>
-                Curious about the formal Terminal Completeness Basis, 118 Lean 4 theorems, Tauten v2.2.0 effect locks, or <code>.plate</code> parity testing? Everything lives in the <a href="https://github.com/collet-dev/collet/wiki">Proofs &amp; Formalization Wiki ↗</a> and <a href="https://github.com/collet-dev/collet/tree/main/docs/rfcs">RFCs ↗</a>.
+                Curious about the formal Terminal Completeness Basis (26/26 shipped tasks), 140 Lean 4 theorems, Tauten v2.11.1 effect locks, or <code>.plate</code> parity testing? Everything lives in the <a href="https://github.com/collet-dev/collet/wiki">Proofs &amp; Formalization Wiki ↗</a> and <a href="https://github.com/collet-dev/collet/tree/main/docs/rfcs">RFCs ↗</a>.
               </p>
             </div>
           </div>
