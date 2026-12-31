@@ -701,10 +701,160 @@
     return g;
   }
 
+  // Study G1 Wide — 32-Core 3-Folio Broadsheet (v0.2.1, 180×30)
+  function drawGaugeG1Wide32() {
+    const cols = 180;
+    const rows = 30;
+    const g = new TerminalGrid(cols, rows, 'ground', 'ink');
+    const cores32 = [
+      0.54, 0.88, 0.46, 0.28, 0.76, 0.62, 0.84, 0.55,
+      0.68, 0.42, 0.31, 0.74, 0.52, 0.18, 0.64, 0.49,
+      0.22, 0.15, 0.38, 0.44, 0.19, 0.12, 0.27, 0.33,
+      0.14, 0.09, 0.18, 0.24, 0.11, 0.08, 0.16, 0.21,
+    ];
+    const hist = '▂▃▃▄▅▆▇▇▆▆▅▆▇█▇▆▅▆▇▇▆▅▅▆▇▆▅▆▇▆▅▆▆▅▄▅▆▇▆▅▆▇▆▅▅▆▅▆▇▆▅▄▅▆';
+
+    // Row 0: Uniform masthead
+    g.fillRow(0, 'surface');
+    g.put(0, 0, ' GAUGE ', { fg: 'onFocus', bg: 'focus', bold: true });
+    g.put(9, 0, 'alder-workstation', { fg: 'ink', bg: 'surface', bold: true });
+    g.put(28, 0, '·  up 1d 14h  ·  load 1.42 1.18 0.96  ·  32c', { fg: 'muted', bg: 'surface' });
+    g.putRight(cols - 2, 0, '● 1.0s', { fg: 'ok', bg: 'surface' });
+    let tx = cols - 2 - 6 - 3 - 33;
+    for (const [idx, lbl] of ['Procs', 'Tree', 'Groves', 'Ports'].entries()) {
+      if (idx > 0) tx += 1;
+      const active = idx === 0;
+      g.put(tx, 0, ` ${lbl} `, {
+        fg: active ? 'focus' : 'muted',
+        bg: active ? 'raised' : 'surface',
+        bold: active,
+      });
+      tx += lbl.length + 2;
+    }
+
+    // Rows 1..8: 3-folio Broadsheet with top/bottom breathing rows
+    g.fillRect(0, 1, cols, 8, 'surface');
+    g.put(0, 1, '─'.repeat(cols), { fg: 'border', bg: 'surface' });
+    const d1 = 67;
+    const d2 = 129;
+    for (let r = 3; r <= 7; r++) {
+      g.put(d1, r, '│', { fg: 'border', bg: 'surface' });
+      g.put(d2, r, '│', { fg: 'border', bg: 'surface' });
+    }
+
+    // Folio 1: COMPUTE + 4×8 32-core equalizer
+    const f1L = 3, f1R = d1 - 3, f1W = f1R - f1L;
+    g.put(f1L, 3, 'COMPUTE', { fg: 'muted', bg: 'surface', bold: true });
+    g.put(f1L + 9, 3, '38.4%', { fg: 'ink', bg: 'surface', bold: true });
+    g.put(f1L + 16, 3, 'alder-dev · 11/32 busy', { fg: 'secondary', bg: 'surface' });
+    g.putRight(f1R, 3, '54°C · 4.8GHz', { fg: 'muted', bg: 'surface' });
+    g.stackedBar(f1L, 4, f1W, [
+      { ratio: 0.31, fg: 'ok' },
+      { ratio: 0.06, fg: 'info' },
+      { ratio: 0.014, fg: 'warn' },
+    ], { bg: 'surface', trackFg: 'border' });
+    g.put(f1L, 5, '▪', { fg: 'ok', bg: 'surface' });
+    g.put(f1L + 2, 5, 'usr 31%', { fg: 'secondary', bg: 'surface' });
+    g.put(f1L + 12, 5, '▪', { fg: 'info', bg: 'surface' });
+    g.put(f1L + 14, 5, 'sys 6%', { fg: 'secondary', bg: 'surface' });
+    g.put(f1L + 23, 5, '▪', { fg: 'warn', bg: 'surface' });
+    g.put(f1L + 25, 5, 'io 1%', { fg: 'secondary', bg: 'surface' });
+    g.putRight(f1R, 5, 'Ryzen 9 · 32 threads', { fg: 'muted', bg: 'surface' });
+    g.put(f1L, 6, 'CORES', { fg: 'muted', bg: 'surface' });
+    let ex = f1L + 7;
+    for (let i = 0; i < 32; i++) {
+      if (i > 0 && i % 8 === 0) ex += 1;
+      const v = cores32[i];
+      const fg = v >= 0.8 ? 'focus' : v >= 0.62 ? 'warn' : 'ok';
+      g.put(ex, 6, sparkFor(v), { fg, bg: 'surface' });
+      ex += 1;
+    }
+    g.putRight(f1R, 6, 'peak c01 88%', { fg: 'focus', bg: 'surface' });
+    g.put(f1L, 7, '1-MIN', { fg: 'muted', bg: 'surface' });
+    g.put(f1L + 7, 7, hist, { fg: 'ok', bg: 'surface', maxWidth: f1R - (f1L + 7) });
+
+    // Folio 2: MEMORY & SWAP
+    const f2L = d1 + 4, f2R = d2 - 3, f2W = f2R - f2L;
+    g.put(f2L, 3, 'MEMORY', { fg: 'muted', bg: 'surface', bold: true });
+    g.put(f2L + 8, 3, '16.4 / 47.0 GiB', { fg: 'ink', bg: 'surface', bold: true });
+    g.put(f2L + 25, 3, '·', { fg: 'border', bg: 'surface' });
+    g.put(f2L + 27, 3, '34.9%', { fg: 'info', bg: 'surface', bold: true });
+    g.putRight(f2R, 3, 'zram 3.1:1', { fg: 'muted', bg: 'surface' });
+    g.stackedBar(f2L, 4, f2W, [
+      { ratio: 0.11, fg: 'ok' },
+      { ratio: 0.24, fg: 'info' },
+      { ratio: 0.30, fg: 'synString' },
+    ], { bg: 'surface', trackFg: 'border' });
+    g.put(f2L, 5, '▪', { fg: 'ok', bg: 'surface' });
+    g.put(f2L + 2, 5, 'groves 5.0G', { fg: 'secondary', bg: 'surface' });
+    g.put(f2L + 16, 5, '▪', { fg: 'info', bg: 'surface' });
+    g.put(f2L + 18, 5, 'apps 11.4G', { fg: 'secondary', bg: 'surface' });
+    g.put(f2L + 31, 5, '▪', { fg: 'synString', bg: 'surface' });
+    g.put(f2L + 33, 5, 'cache 14.2G', { fg: 'secondary', bg: 'surface' });
+    g.put(f2L, 6, 'SWAP', { fg: 'muted', bg: 'surface' });
+    g.fracBar(f2L + 8, 6, 22, 1.8 / 12.0, 'warn', { bg: 'surface', trackFg: 'border' });
+    g.put(f2L + 32, 6, '1.8 / 12.0 GiB', { fg: 'secondary', bg: 'surface' });
+    g.putRight(f2R, 6, '15.0%', { fg: 'muted', bg: 'surface' });
+    g.put(f2L, 7, 'AVAIL', { fg: 'muted', bg: 'surface' });
+    g.put(f2L + 8, 7, '30.6 GiB free + reclaimable', { fg: 'secondary', bg: 'surface' });
+    g.putRight(f2R, 7, 'dirty 14M', { fg: 'muted', bg: 'surface' });
+
+    // Folio 3: GROVES · DISK · PSI
+    const f3L = d2 + 4, f3R = cols - 3;
+    g.put(f3L, 3, 'GROVES', { fg: 'muted', bg: 'surface', bold: true });
+    g.put(f3L + 8, 3, '2 active', { fg: 'ok', bg: 'surface', bold: true });
+    g.putRight(f3R, 3, '9p · 5.0 GiB', { fg: 'muted', bg: 'surface' });
+    g.put(f3L, 4, '● alder-dev', { fg: 'ok', bg: 'surface', bold: true });
+    g.put(f3L + 12, 4, '6p · 4.5G', { fg: 'muted', bg: 'surface' });
+    g.put(f3L + 24, 4, '● cadence', { fg: 'info', bg: 'surface', bold: true });
+    g.put(f3L + 34, 4, '3p · 426M', { fg: 'muted', bg: 'surface' });
+    g.put(f3L, 5, 'DISK', { fg: 'muted', bg: 'surface' });
+    g.fracBar(f3L + 6, 5, 16, 0.36, 'secondary', { bg: 'surface', trackFg: 'border' });
+    g.put(f3L + 24, 5, '/ 184 / 512G', { fg: 'secondary', bg: 'surface' });
+    g.putRight(f3R, 5, '36%', { fg: 'muted', bg: 'surface' });
+    g.put(f3L, 6, 'I/O', { fg: 'muted', bg: 'surface' });
+    g.put(f3L + 6, 6, 'R 18.0M/s  ·  W 6.0M/s', { fg: 'secondary', bg: 'surface' });
+    g.putRight(f3R, 6, 'nvme0n1', { fg: 'muted', bg: 'surface' });
+    g.put(f3L, 7, 'PSI', { fg: 'muted', bg: 'surface' });
+    g.put(f3L + 6, 7, 'cpu 0.4%  ·  mem 0.0%  ·  io 0.1%', { fg: 'secondary', bg: 'surface' });
+
+    // Row 9: Ground rule + table header
+    g.put(0, 9, '─'.repeat(cols), { fg: 'border', bg: 'ground' });
+    g.put(2, 10, '    PID  USER      GROVE               CPU%▼  LOAD      MEM     I/O   COMMAND', { fg: 'muted', bg: 'ground', bold: true });
+    g.put(0, 11, '─'.repeat(cols), { fg: 'border', bg: 'ground' });
+
+    const tableRows = PROCS.slice(0, 16);
+    tableRows.forEach((p, idx) => {
+      const y = 12 + idx;
+      if (y >= rows - 1) return;
+      const sel = idx === 0;
+      const bg = sel ? 'selection' : 'ground';
+      if (sel) {
+        g.fillRow(y, bg);
+        g.put(0, y, '▌', { fg: 'focus', bg });
+      }
+      g.putRight(9, y, String(p.pid), { fg: sel ? 'ink' : 'secondary', bg, bold: sel });
+      g.put(11, y, p.user, { fg: sel ? 'ink' : 'muted', bg });
+      g.put(21, y, p.grove, { fg: p.grove === 'alder-dev' ? 'ok' : p.grove === 'cadence' ? 'info' : 'muted', bg, bold: p.grove === 'alder-dev' || p.grove === 'cadence' });
+      g.putRight(46, y, p.cpu.toFixed(1), { fg: p.cpu >= 80 ? 'focus' : p.cpu >= 25 ? 'warn' : 'secondary', bg, bold: p.cpu >= 80 });
+      g.fracBar(48, y, 8, Math.min(1, p.cpu / 160), p.cpu >= 80 ? 'focus' : p.cpu >= 25 ? 'warn' : 'ok', { bg, trackFg: 'border' });
+      g.putRight(63, y, p.mem, { fg: sel ? 'ink' : 'secondary', bg });
+      g.putRight(71, y, p.io, { fg: 'muted', bg });
+      g.put(74, y, p.cmd, { fg: sel ? 'ink' : 'secondary', bg, bold: sel, maxWidth: cols - 76 });
+    });
+
+    g.keycapBar(rows - 1, [
+      ['/', 'filter'], ['F5', 'tree'], ['F6', 'ports'], ['G', 'groves'],
+      ['k', 'signal'], ['↵', 'dossier'], ['␣', 'freeze'], ['q', 'quit'],
+    ], '15 tasks · 2 groves · 0.3 ms');
+    return g;
+  }
+
   window.COLLET_PLATES = window.COLLET_PLATES || {};
   window.COLLET_PLATES.gauge = {
     drawGaugeV010,
     drawGaugeG1,
+    drawGaugeG1Wide32,
     drawGaugeG2,
     drawGaugeG3Groves,
     drawGaugeG3Ports,

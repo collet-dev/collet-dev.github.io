@@ -109,6 +109,13 @@
           draw: () => G.drawGaugeG1('default'),
         },
         {
+          id: 'g1-wide-32c',
+          label: 'G1 32-Core Wide',
+          title: 'G1 32-Core Three-Folio Broadsheet (v0.2.1)',
+          caption: 'At ≥ 156 columns, Broadsheet breathes into three balanced folios (Compute · Memory & Swap · Groves/Disk/PSI) with a native 4×8 32-core equalizer.',
+          draw: () => G.drawGaugeG1Wide32(),
+        },
+        {
           id: 'g2-dossier',
           label: 'G2 Split Dossier',
           title: 'G2 Split Atelier & Process Dossier',

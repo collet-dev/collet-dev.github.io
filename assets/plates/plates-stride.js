@@ -99,15 +99,17 @@
       const bg = c.sel ? 'selection' : 'surface';
       if (c.sel) {
         g.fillRect(boxX + 1, y, boxW - 2, 1, bg);
-        g.put(boxX + 1, y, '▌', { fg: 'focus', bg });
+        g.put(boxX + 2, y, '▌', { fg: 'focus', bg });
       }
-      g.put(boxX + 3, y, c.flag.slice(0, 2), { fg: 'focus', bg, bold: true });
-      g.put(boxX + 5, y, c.flag.slice(2), { fg: c.sel ? 'ink' : 'secondary', bg, bold: c.sel });
-      g.put(boxX + 22, y, c.kind, { fg: c.kind.trim() === 'opt' ? 'warn' : 'info', bg });
-      g.put(boxX + 29, y, c.desc, { fg: c.sel ? 'ink' : 'muted', bg, maxWidth: boxW - 32 });
+      g.put(boxX + 4, y, c.flag.slice(0, 2), { fg: 'focus', bg, bold: true });
+      g.put(boxX + 6, y, c.flag.slice(2), { fg: c.sel ? 'ink' : 'secondary', bg, bold: c.sel });
+      g.put(boxX + 23, y, c.kind, { fg: c.kind.trim() === 'opt' ? 'warn' : 'info', bg });
+      g.put(boxX + 30, y, c.desc, { fg: c.sel ? 'ink' : 'muted', bg, maxWidth: boxW - 33 });
     });
 
     // Subtle divider & keycap footer inside card
+    const divY = boxY + boxH - 3;
+    g.put(boxX, divY, '├' + '─'.repeat(boxW - 2) + '┤', { fg: 'border', bg: 'surface' });
     const footY = boxY + boxH - 2;
     g.put(boxX + 2, footY, ' Tab ', { fg: 'focus', bg: 'raised', bold: true });
     g.put(boxX + 8, footY, 'cycle', { fg: 'muted', bg: 'surface' });

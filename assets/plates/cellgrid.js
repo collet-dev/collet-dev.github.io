@@ -624,6 +624,22 @@ class TerminalGrid {
         glyphLayer.append(svgEl('path', attrs({ ...lineBase, d: `M${cx.toFixed(2)} ${y.toFixed(2)}V${(y + cellH).toFixed(2)}M${cx.toFixed(2)} ${cy.toFixed(2)}H${(x + cellW).toFixed(2)}` })));
         return true;
       }
+      if (ch === '┤') {
+        glyphLayer.append(svgEl('path', attrs({ ...lineBase, d: `M${cx.toFixed(2)} ${y.toFixed(2)}V${(y + cellH).toFixed(2)}M${x.toFixed(2)} ${cy.toFixed(2)}H${cx.toFixed(2)}` })));
+        return true;
+      }
+      if (ch === '┬') {
+        glyphLayer.append(svgEl('path', attrs({ ...lineBase, d: `M${x.toFixed(2)} ${cy.toFixed(2)}H${(x + cellW).toFixed(2)}M${cx.toFixed(2)} ${cy.toFixed(2)}V${(y + cellH).toFixed(2)}` })));
+        return true;
+      }
+      if (ch === '┴') {
+        glyphLayer.append(svgEl('path', attrs({ ...lineBase, d: `M${x.toFixed(2)} ${cy.toFixed(2)}H${(x + cellW).toFixed(2)}M${cx.toFixed(2)} ${y.toFixed(2)}V${cy.toFixed(2)}` })));
+        return true;
+      }
+      if (ch === '┼') {
+        glyphLayer.append(svgEl('path', attrs({ ...lineBase, d: `M${x.toFixed(2)} ${cy.toFixed(2)}H${(x + cellW).toFixed(2)}M${cx.toFixed(2)} ${y.toFixed(2)}V${(y + cellH).toFixed(2)}` })));
+        return true;
+      }
       if (ch === '└') {
         glyphLayer.append(svgEl('path', attrs({ ...lineBase, d: `M${cx.toFixed(2)} ${y.toFixed(2)}V${cy.toFixed(2)}H${(x + cellW).toFixed(2)}` })));
         return true;
@@ -651,7 +667,8 @@ class TerminalGrid {
       FRAC_WEIGHTS[ch] !== undefined ||
       SPARK_WEIGHTS[ch] !== undefined ||
       ch === '░' || ch === '─' || ch === '━' || ch === '│' || ch === '┃' || ch === '┆' ||
-      ch === '├' || ch === '└' || ch === '╭' || ch === '╮' || ch === '╰' || ch === '╯'
+      ch === '├' || ch === '┤' || ch === '┬' || ch === '┴' || ch === '┼' ||
+      ch === '└' || ch === '╭' || ch === '╮' || ch === '╰' || ch === '╯'
     );
 
     for (let r = 0; r < this.rows; r++) {
