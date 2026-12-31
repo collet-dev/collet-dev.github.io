@@ -252,14 +252,15 @@
       g.keycapBar(
         30,
         [
-          ['/', 'filter'],
+          ['/', 'find'],
+          ['↵', 'info'],
+          ['␣', 'mark'],
+          ['q', 'quit'],
           ['F5', 'tree'],
           ['F6', 'ports'],
-          ['G', 'groves'],
-          ['k', 'signal'],
-          ['↵', 'dossier'],
-          ['␣', 'freeze'],
-          ['q', 'quit'],
+          ['F', 'grv'],
+          ['x', 'sig'],
+          ['Z', 'frz'],
         ],
         '184 tasks · 2 groves · 0.3 ms',
       );
@@ -416,21 +417,20 @@
       g.put(ix + 1, 28, 'verified start_ticks 948120 · zero PID reuse', { fg: 'secondary', bg: 'raised' });
       g.put(ix + 1, 29, '↵ confirm · ←/→ signal · c cgroup.kill', { fg: 'muted', bg: 'raised' });
     } else {
-      g.ruledHeading(ix, 27, iw, 'SAFE SIGNAL (pidfd)', 'k / F9', { bg: 'surface', metaFg: 'focus' });
+      g.ruledHeading(ix, 27, iw, 'SAFE SIGNAL (pidfd)', 'x / F9', { bg: 'surface', metaFg: 'focus' });
       g.put(ix, 28, 'Target bound to (1842, start 948120).', { fg: 'muted', bg: 'surface' });
-      g.put(ix, 29, 'k SIGTERM · p PGID 1840 · c cgroup.kill', { fg: 'secondary', bg: 'surface' });
+      g.put(ix, 29, 'x signal · p PGID 1840 · c cgroup.kill', { fg: 'secondary', bg: 'surface' });
     }
 
     g.keycapBar(
       30,
       [
-        ['↑/↓', 'select'],
-        ['↵', 'toggle dossier'],
-        ['k', 'pidfd signal'],
-        ['c', 'cgroup.kill'],
-        ['F5', 'flat'],
+        ['j/k', 'select'],
         ['/', 'filter'],
+        ['↵', 'toggle dossier'],
         ['q', 'quit'],
+        ['F5', 'flat'],
+        ['x', 'pidfd signal'],
       ],
       'pinned PID 1842 · 0.3 ms',
     );
@@ -555,13 +555,12 @@
     g.keycapBar(
       30,
       [
-        ['↵', 'expand/fold'],
-        ['g', 'my-grove'],
-        ['c', 'cgroup.kill'],
-        ['F6', 'ports'],
-        ['G', 'flat'],
         ['/', 'filter'],
+        ['↵', 'expand/fold'],
         ['q', 'quit'],
+        ['F6', 'ports'],
+        ['F', 'flat'],
+        ['f', 'my-grove'],
       ],
       '5 groups · 184 tasks · 0.3 ms',
     );
@@ -631,12 +630,12 @@
     g.keycapBar(
       25,
       [
-        ['k', 'signal owner'],
-        ['↵', 'open dossier'],
-        ['g', 'my-grove'],
-        ['/', 'filter port'],
-        ['F6', 'back to procs'],
+        ['/', 'find'],
+        ['↵', 'info'],
         ['q', 'quit'],
+        ['F6', 'procs'],
+        ['f', 'mine'],
+        ['x', 'sig'],
       ],
       '9 sockets · 4 in groves · 4 wildcard',
     );
@@ -844,8 +843,8 @@
     });
 
     g.keycapBar(rows - 1, [
-      ['/', 'filter'], ['F5', 'tree'], ['F6', 'ports'], ['G', 'groves'],
-      ['k', 'signal'], ['↵', 'dossier'], ['␣', 'freeze'], ['q', 'quit'],
+      ['/', 'filter'], ['↵', 'dossier'], ['␣', 'mark'], ['q', 'quit'],
+      ['F5', 'tree'], ['F6', 'ports'], ['F', 'groves'], ['x', 'signal'], ['Z', 'freeze'],
     ], '15 tasks · 2 groves · 0.3 ms');
     return g;
   }

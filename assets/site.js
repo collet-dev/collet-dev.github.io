@@ -126,7 +126,7 @@
         {
           id: 'g3a-groves',
           label: 'G3a Groves',
-          title: 'G3a Grove Observatory (G)',
+          title: 'G3a Grove Observatory (F)',
           caption: 'Collapsible Podman grove folios with live memory and core budget bars rolled up directly from cgroups v2.',
           draw: () => G.drawGaugeG3Groves(),
         },
@@ -147,7 +147,7 @@
         {
           id: 'g1-signal',
           label: 'G1 Signal Bar',
-          title: 'G1 Safe pidfd Signal Bar (k)',
+          title: 'G1 Safe pidfd Signal Bar (x)',
           caption: 'Three-step signal confirmation anchored to (pid, start_ticks) via Linux pidfd so recycled PIDs can never be hit by mistake.',
           draw: () => G.drawGaugeG1('signal'),
         },
@@ -159,7 +159,7 @@
         },
         {
           title: 'Race-free pidfd & F6 Ports',
-          body: 'Inspect listening ports, trace them to their owning grove, and send SIGTERM/SIGKILL safely without parsing ss or ps.',
+          body: 'Trace listening ports to their owning grove, signal processes safely, and copy a PID (y) or its full command (Y) without parsing ss or ps.',
         },
         {
           title: 'TTY + --summary + --json',
@@ -212,6 +212,13 @@
           caption: 'Turns hyperfine benchmarks and DuckDB JSON into crisp scrollback-native tables with relative fractional bars.',
           draw: () => S.drawSeamS3Table(),
         },
+        {
+          id: 's4-cursor',
+          label: 'S4 Vim Cursor',
+          title: 'S4 Read-Only Cursor & Visual Selection (v)',
+          caption: 'A real cursor with Vim motions, counts, and text objects in every view: v or V to select, yiw or yi" to copy, gf to open $EDITOR at path:line:col.',
+          draw: () => S.drawSeamS1('visual'),
+        },
       ],
       details: [
         {
@@ -223,8 +230,8 @@
           body: 'Pipe git diff, source files, binary blobs (--hex), JSONL logs, or hyperfine/duckdb tables straight into seam.',
         },
         {
-          title: 'Curate Hunks & Handoff Cleanly',
-          body: 'Select hunks with --pick-hunk, yank paths over OSC 52, or jump straight to your editor at path:line:col with --locate.',
+          title: 'Vim Motions, Read-Only',
+          body: 'Move with w, f, % and counts, copy text objects over OSC 52, click to place the cursor, stage hunks with --pick-hunk, or press gf to open your editor right there.',
         },
       ],
     },

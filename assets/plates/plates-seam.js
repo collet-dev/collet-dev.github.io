@@ -80,6 +80,7 @@
 
   // Study S1 — Press Split (Strop-Grade Split Diff + Quiet Grouped File Rail)
   function drawSeamS1(variant = 'default') {
+    const visual = variant === 'visual';
     const g = new TerminalGrid(120, 31, 'ground', 'ink');
     const sbFocused = variant === 'sidebar';
 
@@ -267,10 +268,28 @@
       paintHalf(rightX, y, sr.r);
     });
 
+    // Study S4: a characterwise `v` selection crossing three rows of the new-side pane.
+    if (visual) {
+      const spans = [
+        { i: 4, from: 4, to: null },
+        { i: 5, from: 0, to: null },
+        { i: 6, from: 0, to: 9 },
+      ];
+      for (const { i, from, to } of spans) {
+        const y = 3 + i;
+        const item = splitRows[i].r;
+        const end = to === null ? item.text.length : to;
+        paintRustTokens(g, rightX + 7, y, item.text, halfW - 8, 'ground', [[from, end]], 'selection');
+      }
+      const curY = 3 + 6;
+      g.put(rightX, curY, '▎', { fg: 'focus', bg: 'ground' });
+      g.put(rightX + 7 + 8, curY, 'k', { fg: 'onFocus', bg: 'focus', bold: true });
+    }
+
     // Collapsed gap row
     const gapY = 26;
     g.fillRect(paneX, gapY, paneW, 1, 'surface');
-    g.put(paneX + 26, gapY, '···  38 unchanged lines  ·  z to unfold  ···', { fg: 'muted', bg: 'surface' });
+    g.put(paneX + 26, gapY, '···  38 unchanged lines  ·  za to expand  ···', { fg: 'muted', bg: 'surface' });
 
     // Second hunk preview
     g.fillRect(paneX, 27, paneW, 1, 'hunkBg');
@@ -283,16 +302,18 @@
     // Bottom Strop keycap rail
     g.keycapBar(
       30,
-      [
-        ['n/p', 'hunk'],
-        ['s', 'unified'],
-        ['b', 'files'],
-        ['Tab', 'focus rail'],
-        ['/', 'find'],
-        ['y', 'yank'],
-        ['q', 'quit'],
-      ],
-      'hunk 1/3 · view.rs · +31 −12',
+      visual
+        ? [['n/N', 'hunk'], ['/', 'find'], ['Tab', 'rail'], ['yh', 'yank'], ['q', 'quit'], ['gb', 'files'], ['s', 'uni']]
+        : [
+            ['n/N', 'hunk'],
+            ['/', 'find'],
+            ['Tab', 'focus rail'],
+            ['yh', 'yank hunk'],
+            ['q', 'quit'],
+            ['gb', 'files'],
+            ['s', 'unified'],
+          ],
+      visual ? 'VISUAL · 3 lines · y copy · Esc cancel' : 'hunk 1/3 · view.rs',
     );
     return g;
   }
@@ -349,7 +370,7 @@
 
     // Collapsed unchanged context band
     g.fillRow(14, 'surface');
-    g.put(36, 14, '···  42 unchanged lines (lines 39–80)  ·  z to expand  ···', { fg: 'muted', bg: 'surface' });
+    g.put(36, 14, '···  42 unchanged lines (lines 39–80)  ·  za to expand  ···', { fg: 'muted', bg: 'surface' });
 
     // Hunk 2 (marked ●)
     g.fillRow(16, 'hunkBg');
@@ -367,7 +388,7 @@
     uRows2.forEach((r, i) => paintUnified(17 + i, r));
 
     g.fillRow(22, 'surface');
-    g.put(36, 22, '···  29 unchanged lines (lines 88–116)  ·  z to expand  ···', { fg: 'muted', bg: 'surface' });
+    g.put(36, 22, '···  29 unchanged lines (lines 88–116)  ·  za to expand  ···', { fg: 'muted', bg: 'surface' });
 
     // Hunk 3 (unmarked ○)
     g.fillRow(24, 'hunkBg');
@@ -391,13 +412,13 @@
       g.keycapBar(
         30,
         [
-          ['Space', 'mark hunk'],
-          ['n/p', 'next/prev'],
-          ['z', 'expand gap'],
-          ['/', 'search'],
-          ['Enter', 'emit marked patch'],
+          ['Space', 'mark'],
+          ['n/N', 'hunk'],
+          ['/', 'find'],
+          ['za', 'gap'],
+          ['Enter', 'emit'],
+          ['q', 'quit'],
           ['s', 'split'],
-          ['q', 'cancel'],
         ],
         '2/3 marked · stdout patch ready',
       );
@@ -432,7 +453,7 @@
       { off: 0x00000010, bytes: [0x03, 0x00, 0x3e, 0x00, 0x01, 0x00, 0x00, 0x00, 0x40, 0x8a, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00], note: 'ET_DYN · EM_X86_64' },
       { off: 0x00000020, bytes: [0x40, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x88, 0x42, 0x11, 0x00, 0x00, 0x00, 0x00, 0x00], note: 'phoff=0x40 shoff=0x114288' },
       { off: 0x00000030, bytes: [0x00, 0x00, 0x00, 0x00, 0x40, 0x00, 0x38, 0x00, 0x0b, 0x00, 0x40, 0x00, 0x1e, 0x00, 0x1d, 0x00], note: '11 phdrs · 30 shdrs' },
-      { gap: '···  240 zero bytes collapsed (0x00000040 .. 0x0000012f)  ·  z to unfold  ···' },
+      { gap: '···  240 zero bytes collapsed (0x00000040 .. 0x0000012f)  ·  za to expand  ···' },
       { off: 0x00000130, bytes: [0x2f, 0x6c, 0x69, 0x62, 0x36, 0x34, 0x2f, 0x6c, 0x64, 0x2d, 0x6c, 0x69, 0x6e, 0x75, 0x78, 0x2d], note: 'PT_INTERP string' },
       { off: 0x00000140, bytes: [0x78, 0x38, 0x36, 0x2d, 0x36, 0x34, 0x2e, 0x73, 0x6f, 0x2e, 0x32, 0x00, 0x00, 0x00, 0x00, 0x00], note: 'dynamic loader' },
       { off: 0x00000150, bytes: [0x04, 0x00, 0x00, 0x00, 0x14, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x47, 0x4e, 0x55, 0x00], note: 'NT_GNU_BUILD_ID' },
@@ -500,15 +521,15 @@
     g.put(2, 26, 'DECODE @ 0x00000000', { fg: 'focus', bg: 'surface', bold: true });
     g.put(24, 26, 'u8: 127 (0x7f)   u16le: 0x457f   u32le: 0x464c457f ("\\x7fELF")   match: /7f 45 4c 46', { fg: 'secondary', bg: 'surface' });
     g.put(2, 27, 'ZERO-RUN FOLDING', { fg: 'muted', bg: 'surface' });
-    g.put(24, 27, '0x00 bytes dimmed to faint · contiguous ≥32-byte zero spans fold automatically (z toggle)', { fg: 'faint', bg: 'surface' });
+    g.put(24, 27, '0x00 bytes dimmed to faint · contiguous ≥32-byte zero spans fold automatically (za toggle)', { fg: 'faint', bg: 'surface' });
 
     g.keycapBar(
       28,
       [
+        ['gg', 'top'],
         ['/', 'hex / ascii find'],
-        ['z', 'fold zero-runs'],
-        ['g', 'goto offset'],
-        ['y', 'yank row'],
+        ['za', 'fold zero-runs'],
+        ['yy', 'yank row'],
         ['q', 'quit'],
       ],
       '1,148,928 B · 71,808 rows · O(1) slice',
@@ -553,7 +574,7 @@
       { d: 5, g: '·', k: 'swap_bytes', v: '0', kind: 'num' },
       { d: 3, g: '▸', k: '[1]', v: '{pid: 1891, comm: "rustc", grove: "alder-dev", cpu: 96.2%}', kind: 'fold' },
       { d: 3, g: '▸', k: '[2]', v: '{pid: 1840, comm: "cargo", grove: "alder-dev", cpu: 28.6%}', kind: 'fold' },
-      { d: 3, g: '▸', k: '[3..183]', v: '181 more processes · z to expand', kind: 'fold' },
+      { d: 3, g: '▸', k: '[3..183]', v: '181 more processes · za to expand', kind: 'fold' },
     ];
 
     nodes.forEach((n, idx) => {
@@ -586,11 +607,11 @@
     g.keycapBar(
       28,
       [
-        ['z/↵', 'fold/unfold'],
-        ['t', 'auto-table'],
         ['/', 'filter key'],
-        ['y', 'yank path'],
+        ['za/↵', 'fold/unfold'],
+        ['yh', 'yank path'],
         ['q', 'quit'],
+        ['gt', 'auto-table'],
       ],
       'row 17/23 · JSONL stream · 0.2 ms',
     );

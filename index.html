@@ -66,7 +66,7 @@
               <strong>gripsack.toml · quick start</strong>
               <button type="button" class="copy-btn" data-copy-target="hero-gripsack-code" data-copy-label="Copy">Copy</button>
             </div>
-            <pre class="code-pre" id="hero-gripsack-code"><span class="c-dim"># Pin Collet v0.5.0 in gripsack.toml (Linux x86_64 / WSL2)</span>
+            <pre class="code-pre" id="hero-gripsack-code"><span class="c-dim"># Pin Collet v0.6.0 in gripsack.toml (Linux x86_64 / WSL2)</span>
 [<span class="c-acc">tools.collet</span>]
 github = <span class="c-ok">"collet-dev/collet"</span>
 bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <span class="c-ok">"stride"</span>, <span class="c-ok">"reel"</span>]
@@ -100,7 +100,7 @@ bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <
           <div class="highlight-card">
             <span class="highlight-kicker">04 · Verified</span>
             <h2>Formally Verified Core</h2>
-            <p>Pure reducers locked with <a href="https://tauten-dev.github.io/">Tauten v2.11.1</a> boundaries and 140 Lean 4 proofs. <a href="https://github.com/collet-dev/collet/wiki">Read the Wiki →</a></p>
+            <p>Pure reducers locked with <a href="https://tauten-dev.github.io/">Tauten v2.11.1</a> boundaries and 151 Lean 4 proofs. <a href="https://github.com/collet-dev/collet/wiki">Read the Wiki →</a></p>
           </div>
         </div>
       </div>
@@ -122,7 +122,7 @@ bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <
           <button type="button" class="inst-tab" role="tab" id="tab-gauge" data-inst-tab="gauge" aria-selected="true" aria-controls="showcase-stage">
             <div class="inst-tab-head">
               <span class="inst-tab-name"><span class="inst-num">01</span> gauge</span>
-              <span class="inst-tag">Below · v0.5.0</span>
+              <span class="inst-tag">Below · v0.6.0</span>
             </div>
             <p>Live kernel runtime observatory: <code>/proc</code>, cgroups v2, PSI, Podman groves, F6 ports, and race-free <code>pidfd</code> signaling.</p>
           </button>
@@ -130,15 +130,15 @@ bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <
           <button type="button" class="inst-tab" role="tab" id="tab-seam" data-inst-tab="seam" aria-selected="false" aria-controls="showcase-stage">
             <div class="inst-tab-head">
               <span class="inst-tab-name"><span class="inst-num">02</span> seam</span>
-              <span class="inst-tag">Below · v0.5.0</span>
+              <span class="inst-tag">Below · v0.6.0</span>
             </div>
-            <p>Read-only diff, binary <code>--hex</code>, JSONL tree, inline tables, and universal SGR/<code>man</code>/locations projector.</p>
+            <p>Read-only diff, binary <code>--hex</code>, JSONL tree, inline tables, and <code>man</code>/locations pager with a Vim cursor and text objects.</p>
           </button>
 
           <button type="button" class="inst-tab" role="tab" id="tab-stride" data-inst-tab="stride" aria-selected="false" aria-controls="showcase-stage">
             <div class="inst-tab-head">
               <span class="inst-tab-name"><span class="inst-num">03</span> stride</span>
-              <span class="inst-tag">Inside · v0.5.0</span>
+              <span class="inst-tag">Inside · v0.6.0</span>
             </div>
             <p>Sub-2 ms Bash prompt, local SQLite WAL <code>Ctrl-R</code>, 2D multiline Vi, Tab popup, and record-preserving <code>stride pick</code>.</p>
           </button>
@@ -146,7 +146,7 @@ bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <
           <button type="button" class="inst-tab" role="tab" id="tab-reel" data-inst-tab="reel" aria-selected="false" aria-controls="showcase-stage">
             <div class="inst-tab-head">
               <span class="inst-tab-name"><span class="inst-num">04</span> reel</span>
-              <span class="inst-tag inst-tag-pill">Above · v0.5.0</span>
+              <span class="inst-tag inst-tag-pill">Above · v0.6.0</span>
             </div>
             <p>Zero-emulation <code>OSC 133</code> PTY transcript relay &amp; <code>0700 tmpfs</code> ring—zero TUI of its own, pure Unix pipes into <code>seam</code> &amp; <code>stride pick</code>.</p>
           </button>
@@ -240,7 +240,7 @@ bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <
           <div class="owned-card">
             <div class="owned-card-top">
               <span class="owned-name">gauge</span>
-              <span class="owned-plane">Below · v0.5.0</span>
+              <span class="owned-plane">Below · v0.6.0</span>
             </div>
             <p>Live kernel runtime: <code>/proc</code>, cgroups v2, PSI, Podman groves, listening ports, and race-free <code>pidfd</code> signaling.</p>
             <div class="owned-replaces">Replaces htop · btm</div>
@@ -249,7 +249,7 @@ bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <
           <div class="owned-card">
             <div class="owned-card-top">
               <span class="owned-name">seam</span>
-              <span class="owned-plane">Below · v0.5.0</span>
+              <span class="owned-plane">Below · v0.6.0</span>
             </div>
             <p>Read-only diff, <code>--pick-hunk</code>, binary <code>--hex</code>, JSONL tree, inline tables, and SGR/<code>man</code>/locations projection.</p>
             <div class="owned-replaces">Replaces delta · hunk · hexyl · less</div>
@@ -258,7 +258,7 @@ bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <
           <div class="owned-card">
             <div class="owned-card-top">
               <span class="owned-name">stride</span>
-              <span class="owned-plane">Inside+Below · v0.5.0</span>
+              <span class="owned-plane">Inside+Below · v0.6.0</span>
             </div>
             <p>Sub-2 ms Bash prompt, SQLite WAL <code>Ctrl-R</code>, 2D multiline Vi, Tab popup, frecency <code>z</code>, and <code>stride pick</code>.</p>
             <div class="owned-replaces">Replaces starship · atuin · zoxide · fzf · flyline</div>
@@ -267,7 +267,7 @@ bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <
           <div class="owned-card">
             <div class="owned-card-top">
               <span class="owned-name">reel</span>
-              <span class="owned-plane">Above · v0.5.0</span>
+              <span class="owned-plane">Above · v0.6.0</span>
             </div>
             <p>Zero-emulation <code>OSC 133</code> PTY transcript relay &amp; <code>0700 tmpfs</code> ring—zero TUI, pipes into <code>seam</code> &amp; <code>stride pick</code>.</p>
             <div class="owned-replaces">Replaces tmux capture-pane hacks</div>
@@ -397,7 +397,7 @@ bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <
             <div class="note-card">
               <h3>Architecture, Proofs &amp; Verification</h3>
               <p>
-                Curious about the formal Terminal Completeness Basis (26/26 shipped tasks), 140 Lean 4 theorems, Tauten v2.11.1 effect locks, or <code>.plate</code> parity testing? Everything lives in the <a href="https://github.com/collet-dev/collet/wiki">Proofs &amp; Formalization Wiki ↗</a> and <a href="https://github.com/collet-dev/collet/tree/main/docs/rfcs">RFCs ↗</a>.
+                Curious about the formal Terminal Completeness Basis (26/26 shipped tasks), 151 Lean 4 theorems, Tauten v2.11.1 effect locks, or <code>.plate</code> parity testing? Everything lives in the <a href="https://github.com/collet-dev/collet/wiki">Proofs &amp; Formalization Wiki ↗</a> and <a href="https://github.com/collet-dev/collet/tree/main/docs/rfcs">RFCs ↗</a>.
               </p>
             </div>
           </div>
