@@ -40,6 +40,7 @@ def main() -> int:
         "assets/plates/plates-gauge.js",
         "assets/plates/plates-seam.js",
         "assets/plates/plates-stride.js",
+        "assets/plates/plates-reel.js",
     ]
     for rel in required:
         if not (ROOT / rel).exists():

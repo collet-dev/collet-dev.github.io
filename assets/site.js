@@ -96,6 +96,7 @@
   const G = window.COLLET_PLATES.gauge;
   const S = window.COLLET_PLATES.seam;
   const R = window.COLLET_PLATES.stride;
+  const L = window.COLLET_PLATES.reel;
 
   const INSTRUMENTS = {
     gauge: {
@@ -281,6 +282,46 @@
         },
       ],
     },
+    reel: {
+      name: 'reel',
+      plates: [
+        {
+          id: 'l1-diff-runs',
+          label: 'L1 Zero-Re-Run Diff',
+          title: 'L1 Zero-Re-Run Diff — seam <(reel out -2) <(reel out -1) · RFC-0013 (M9)',
+          caption: 'Diff your last two cargo test runs directly from the bounded tmpfs transcript ring without re-executing the suite—zero tmux scraping.',
+          draw: () => L.drawReelL1DiffRuns(),
+        },
+        {
+          id: 'l2-locs-pick',
+          label: 'L2 Last Output → Locations',
+          title: 'L2 Last Output → Locations → $EDITOR — reel locs | stride pick · RFC-0013 (M9)',
+          caption: 'Project compiler and Lean 4 diagnostics from the previous command straight into stride pick (collet.loc.v1) and jump into $EDITOR with zero retyping.',
+          draw: () => L.drawReelL2LocsPick(),
+        },
+        {
+          id: 'l3-ring-browse',
+          label: 'L3 Session Transcript Ring',
+          title: 'L3 Session Transcript Ring — reel list --jsonl | stride pick | seam · RFC-0013 (M9)',
+          caption: 'Browse every non-alt-screen command block in the 0700 tmpfs ring, inspect [alt] exclusions, and pipe any past output straight into seam.',
+          draw: () => L.drawReelL3RingBrowse(),
+        },
+      ],
+      details: [
+        {
+          title: 'Zero-Emulation OSC 133 Relay (RFC-0013 · M9)',
+          body: 'Sits Above your shell as a byte-transparent PTY relay—no virtual screen buffer, no tmux requirement, and zero TUI of its own.',
+        },
+        {
+          title: 'Bounded 0700 tmpfs Ring + AltScreen Skip',
+          body: 'Captures raw SGR command blocks strictly inside a per-session 0700 tmpfs ring with FIFO eviction, automatically skipping alt-screen TUIs like gauge and seam.',
+        },
+        {
+          title: 'Pure Unix Pipes into seam, stride & $EDITOR',
+          body: 'Diff runs with seam <(reel out -2) <(reel out -1), extract locations via reel locs | stride pick, or replay any block into seam with 0 re-runs.',
+        },
+      ],
+    },
   };
 
   let activeInst = 'gauge';
@@ -288,6 +329,7 @@
     gauge: 'g1-broadsheet',
     seam: 's1-split',
     stride: 'r1a-tab',
+    reel: 'l1-diff-runs',
   };
   let activePaletteId = 'strop-copper';
   let showGrid = false;
@@ -420,6 +462,9 @@
       renderShowcase();
     } else if (ev.key === '3') {
       activeInst = 'stride';
+      renderShowcase();
+    } else if (ev.key === '4') {
+      activeInst = 'reel';
       renderShowcase();
     } else if (ev.key === 'g') {
       showGrid = !showGrid;

@@ -500,7 +500,7 @@ p code, li code {
 /* Showcase: Instrument Tabs */
 .instrument-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.75rem;
   margin-bottom: 1.15rem;
 }
@@ -552,6 +552,16 @@ p code, li code {
   font-family: var(--font-mono);
   font-size: 0.71rem;
   color: var(--ink-3);
+}
+
+.inst-tag-pill {
+  padding: 0.12rem 0.42rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .inst-tab p {
@@ -786,6 +796,89 @@ p code, li code {
   line-height: 1.54;
 }
 
+/* Flagship Unix Composition Ribbon */
+.pipeline-ribbon {
+  margin-top: 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+/* Owned-by-Collet Plane Matrix & Retired Tools Callout */
+.stack-owned-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.owned-card {
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: var(--paper-raised);
+  border: 1px solid var(--hairline);
+}
+
+.owned-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.owned-name {
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.owned-plane {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  padding: 0.1rem 0.38rem;
+  border-radius: 4px;
+  background: var(--accent-soft);
+}
+
+.owned-card p {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--ink-2);
+  line-height: 1.48;
+}
+
+.owned-replaces {
+  margin-top: 0.45rem;
+  padding-top: 0.42rem;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+.retired-callout {
+  margin-top: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  font-size: 0.82rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.retired-callout strong {
+  color: var(--ink);
+}
+
 /* Companion Stack & stride theme */
 .stack-layout {
   display: grid;
@@ -968,10 +1061,11 @@ p code, li code {
   .install-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .highlights-strip {
+  .highlights-strip,
+  .instrument-tabs,
+  .stack-owned-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .instrument-tabs,
   .inst-details {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -987,7 +1081,9 @@ p code, li code {
   .section {
     padding: 3rem 0;
   }
-  .highlights-strip {
+  .highlights-strip,
+  .instrument-tabs,
+  .stack-owned-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .container {
