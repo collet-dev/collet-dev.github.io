@@ -39,6 +39,7 @@ def main() -> int:
         "assets/site.js",
         "assets/collet-mark.svg",
         "assets/plates/cellgrid.js",
+        "assets/plates/gauge-plates.js",
         "assets/plates/plates-gauge.js",
         "assets/plates/plates-seam.js",
         "assets/plates/plates-stride.js",

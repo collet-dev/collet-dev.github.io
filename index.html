@@ -256,7 +256,7 @@
             </li>
             <li>
               <div class="ledger-name">seam<span class="ledger-job">Reading</span></div>
-              <div><div class="ledger-line"><p>Diffs, files, man pages, hex, JSON and search results, in one read-only viewer. strop changes the repository; seam only shows it.</p><span class="state state-shipped">Shipped</span></div></div>
+              <div><div class="ledger-line"><p>Diffs, highlighted files, man pages, hex, JSON and search results, in one read-only viewer. strop changes the repository; seam only shows it.</p><span class="state state-shipped">Shipped</span></div></div>
             </li>
             <li>
               <div class="ledger-name">gauge<span class="ledger-job">The machine</span></div>
@@ -299,12 +299,8 @@
               <div><p>Used as it is.</p></div>
             </li>
             <li>
-              <div class="ledger-name">bat<span class="ledger-job">Print a file</span></div>
-              <div><p>Overlaps with <code>seam</code>, which gives one file two looks. Which one becomes the front door is undecided.</p></div>
-            </li>
-            <li>
               <div class="ledger-name">hyperfine<span class="ledger-job">Benchmarks</span></div>
-              <div><p>Results show as a table in <code>seam</code>.</p><div class="ledger-line"><p>Collet’s own small runner, working name <code>lap</code>, will replace it.</p><span class="state state-planned">Not built yet</span></div></div>
+              <div><p>Used as it is for now.</p><div class="ledger-line"><p><code>pace</code>, Collet’s own small runner, will replace it.</p><span class="state state-planned">Not built yet</span></div></div>
             </li>
           </ul>
         </div>
@@ -365,38 +361,80 @@
           <h2>The same tools, without the screen</h2>
           <p>Each instrument also prints structured records, so you can chain them, and scripts and coding agents never have to parse text meant for people.</p>
         </div>
-        <div class="two-col">
-          <div>
+        <div class="examples">
             <div class="code-panel">
               <div class="code-head">
-                <span>Three pipelines</span>
-                <button type="button" class="copy-btn" data-copy-target="pipelines-code" data-copy-label="Copy">Copy</button>
+                <h3 class="code-title">Free a port that something is holding</h3>
+                <button type="button" class="copy-btn" data-copy-target="ex-ports" data-copy-label="Copy" aria-label="Copy: Free a port that something is holding">Copy</button>
               </div>
-              <pre class="code-pre" id="pipelines-code" tabindex="0"><span class="c-dim"># Pick a listening port, signal its owner</span>
-gauge --ports --jsonl \
-  | stride pick --jsonl --show port,comm,grove \
-  | gauge signal --stdin-jsonl
+              <pre class="code-pre" id="ex-ports" tabindex="0"><span class="c-cmd">gauge</span> <span class="c-flag">--ports</span> <span class="c-flag">--jsonl</span> <span class="c-op">\</span>
+  <span class="c-op">|</span> <span class="c-cmd">stride</span> pick <span class="c-flag">--jsonl</span> <span class="c-flag">--show</span> local_port,comm,grove <span class="c-op">\</span>
+  <span class="c-op">|</span> <span class="c-cmd">gauge</span> signal <span class="c-flag">--stdin-jsonl</span>
+<span class="c-out"><span class="c-accent">▌</span> pick  <span class="c-accent">❯</span>  8377                                 <span class="c-dim">1 / 14</span>
+<span class="c-accent">▌</span>  <span class="c-head">8377  python3  host</span>
+   <span class="c-dim">↵  select   Esc  close</span>
 
-<span class="c-dim"># Diff your last two test runs without rerunning them</span>
-seam &lt;(reel out -2) &lt;(reel out -1)
-
-<span class="c-dim"># Step through errors from the last command, open one</span>
-reel locs --jsonl | seame</pre>
+pid=1340022 start_ticks=1045221 sig=TERM status=sent</span></pre>
+              <p class="code-note">Type to narrow the list, then press <kbd>Enter</kbd>. If the process has gone and its PID now belongs to another, nothing is sent.</p>
             </div>
-            <p class="caption">The <code>reel</code> lines need a recorded shell, started with <code>reel exec</code>. <code>seame</code> comes from <code>stride init bash --verbs</code>.</p>
-          </div>
-          <div>
             <div class="code-panel">
               <div class="code-head">
-                <span>For your AGENTS.md</span>
-                <button type="button" class="copy-btn" data-copy-target="agents-code" data-copy-label="Copy">Copy</button>
+                <h3 class="code-title">Query a file and read it as a table</h3>
+                <button type="button" class="copy-btn" data-copy-target="ex-sql" data-copy-label="Copy" aria-label="Copy: Query a file and read it as a table">Copy</button>
               </div>
-              <pre class="code-pre code-wrap" id="agents-code">- Search and replace with `rg`, `fd` and `sd`. Query JSON, JSONL, SQLite and Parquet with `jq` and `duckdb`.
-- For system state, diffs, history and past output use `gauge --json`, `gauge --ports --jsonl`, `seam --json`, `stride history --json`, `reel list --jsonl` and `reel locs --jsonl`.
-- Do not parse `ps aux`, `ss` or colored diff output with regex when one of these is available.</pre>
+              <pre class="code-pre" id="ex-sql" tabindex="0"><span class="c-cmd">duckdb</span> <span class="c-flag">-json</span> <span class="c-flag">-c</span> <span class="c-str">"</span>
+<span class="c-str">  SELECT service, count(*) AS requests, sum(ms)::INT AS total_ms</span>
+<span class="c-str">  FROM 'requests.csv' GROUP BY service ORDER BY total_ms DESC"</span> <span class="c-op">\</span>
+  <span class="c-op">|</span> <span class="c-cmd">seam</span> <span class="c-flag">--inline</span>
+<span class="c-out"><span class="c-head">  REQUESTS  SERVICE  TOTAL MS  SHARE</span>
+  <span class="c-rule">─────────────────────────────────────────────────────────────</span>
+         3  api           117  <span class="c-flag">███████████████████▏</span><span class="c-rule">────────</span> 68%
+         2  web            35  <span class="c-flag">█████▊</span><span class="c-rule">──────────────────────</span> 20%
+         2  auth           19  <span class="c-flag">███▏</span><span class="c-rule">────────────────────────</span> 11%</span></pre>
+              <p class="code-note"><code>duckdb</code> reads CSV, JSON, SQLite and Parquet. <code>seam</code> lays out any JSON records this way.</p>
             </div>
-            <p class="caption">Paste it into <code>AGENTS.md</code> or <code>CLAUDE.md</code>.</p>
-          </div>
+            <div class="code-panel">
+              <div class="code-head">
+                <h3 class="code-title">Compare your last two test runs</h3>
+                <button type="button" class="copy-btn" data-copy-target="ex-runs" data-copy-label="Copy" aria-label="Copy: Compare your last two test runs">Copy</button>
+              </div>
+              <pre class="code-pre" id="ex-runs" tabindex="0"><span class="c-cmd">seam</span> <span class="c-op">&lt;(</span><span class="c-cmd">reel</span> out -2<span class="c-op">)</span> <span class="c-op">&lt;(</span><span class="c-cmd">reel</span> out -1<span class="c-op">)</span></pre>
+              <p class="code-note">Nothing runs again: <code>reel</code> kept both outputs. Start a recorded shell with <code>reel exec</code>.</p>
+            </div>
+            <div class="code-panel">
+              <div class="code-head">
+                <h3 class="code-title">Go to the errors from the last command</h3>
+                <button type="button" class="copy-btn" data-copy-target="ex-errors" data-copy-label="Copy" aria-label="Copy: Go to the errors from the last command">Copy</button>
+              </div>
+              <pre class="code-pre" id="ex-errors" tabindex="0"><span class="c-cmd">reel</span> locs <span class="c-flag">--jsonl</span> <span class="c-op">|</span> <span class="c-cmd">seame</span></pre>
+              <p class="code-note">Lists every file and line it printed, and <kbd>Enter</kbd> opens one in your editor. Also needs <code>reel exec</code>.</p>
+            </div>
+            <div class="code-panel">
+              <div class="code-head">
+                <h3 class="code-title">Change the palette</h3>
+                <button type="button" class="copy-btn" data-copy-target="ex-palette" data-copy-label="Copy" aria-label="Copy: Change the palette">Copy</button>
+              </div>
+              <pre class="code-pre" id="ex-palette" tabindex="0"><span class="c-dim"># This shell, and everything you start from it</span>
+<span class="c-key">eval</span> <span class="c-str">"$(stride theme env alder-light)"</span>
+
+<span class="c-dim"># The config file that rg reads</span>
+<span class="c-cmd">stride</span> theme apply alder-light
+
+<span class="c-dim"># The terminal’s own 16 colors</span>
+<span class="c-cmd">stride</span> theme osc alder-light</pre>
+              <p class="code-note"><code>stride theme list</code> names all seven. <code>stride theme check</code> measures the contrast of one.</p>
+            </div>
+            <div class="code-panel">
+              <div class="code-head">
+                <h3 class="code-title">AGENTS.md</h3>
+                <button type="button" class="copy-btn" data-copy-target="ex-agents" data-copy-label="Copy" aria-label="Copy: AGENTS.md">Copy</button>
+              </div>
+              <pre class="code-pre code-wrap" id="ex-agents" tabindex="0"><span class="c-item">- Search and replace with <span class="c-lit">`rg`</span>, <span class="c-lit">`fd`</span> and <span class="c-lit">`sd`</span>. Query JSON, JSONL, SQLite and Parquet with <span class="c-lit">`jq`</span> and <span class="c-lit">`duckdb`</span>.
+</span><span class="c-item">- For system state, diffs, history and past output use <span class="c-lit">`gauge --json`</span>, <span class="c-lit">`gauge --ports --jsonl`</span>, <span class="c-lit">`seam --json`</span>, <span class="c-lit">`stride history --json`</span>, <span class="c-lit">`reel list --jsonl`</span> and <span class="c-lit">`reel locs --jsonl`</span>.
+</span><span class="c-item">- Do not parse <span class="c-lit">`ps aux`</span>, <span class="c-lit">`ss`</span> or colored diff output with regex when one of these is available.
+</span></pre>
+              <p class="code-note">Paste this into <code>AGENTS.md</code> or <code>CLAUDE.md</code> so coding agents ask for records, not screens.</p>
+            </div>
         </div>
       </div>
     </section>
@@ -414,7 +452,7 @@ reel locs --jsonl | seame</pre>
             <dl>
               <div><dt>gauge, seam, stride and reel</dt><dd>Static binaries for Linux x86_64 and WSL2, plus a loadable builtin for Bash 5.x.</dd></div>
               <div><dt>One key table</dt><dd>Footer hints and help are generated from the same table that handles the keys, so they cannot disagree.</dd></div>
-              <div><dt>One set of palettes</dt><dd>Seven, checked for contrast. <code>stride theme env</code> passes them to <code>eza</code>, <code>rg</code>, <code>bat</code> and <code>jq</code>.</dd></div>
+              <div><dt>One set of palettes</dt><dd>Seven, checked for contrast. <code>stride theme env</code> passes them to <code>eza</code>, <code>rg</code> and <code>jq</code>.</dd></div>
               <div><dt>Machine-checked proofs</dt><dd>132 domain and 19 refinement theorems in Lean 4. <a href="https://github.com/collet-dev/collet/wiki/Lean-4-Calculi-and-Proofs">What they cover</a></dd></div>
               <div><dt>strop, released separately</dt><dd>Editing, and the git and folder views marked as shipped above.</dd></div>
             </dl>
@@ -425,7 +463,7 @@ reel locs --jsonl | seame</pre>
             <dl>
               <div><dt>The ownership charter in the code</dt><dd>v0.7.0 still generates themes for tools that have left the set and a key bridge for <code>tmux</code>. Both go. <a href="https://github.com/collet-dev/collet/blob/main/docs/rfcs/0015-loop-cut-ownership-charter.md">RFC-0015</a></dd></div>
               <div><dt>One design source</dt><dd>Palettes, color roles, glyphs and key meanings as one versioned package that strop uses too. Today strop keeps its own copy of the accent. <a href="https://github.com/collet-dev/collet/blob/main/docs/rfcs/0016-design-source-and-first-party-conformance.md">RFC-0016</a></dd></div>
-              <div><dt>A benchmark runner</dt><dd>Working name <code>lap</code>. It will warn when the machine was busy during a run. <a href="https://github.com/collet-dev/collet/blob/main/docs/rfcs/0017-lap-benchmark-runner.md">RFC-0017</a></dd></div>
+              <div><dt><code>pace</code>, a benchmark runner</dt><dd>It will warn when the machine was busy during a run. <a href="https://github.com/collet-dev/collet/blob/main/docs/rfcs/0017-pace-benchmark-runner.md">RFC-0017</a></dd></div>
               <div><dt>Complete git and file management in strop</dt><dd>The unbuilt parts listed under Loops, plus a way to open git status straight from the shell.</dd></div>
             </dl>
           </div>
@@ -445,40 +483,63 @@ reel locs --jsonl | seame</pre>
               <h3>1. Get the binaries</h3>
               <p>Download them from <a href="https://github.com/collet-dev/collet/releases/tag/v0.7.0">the v0.7.0 release</a>, or pin them with <a href="https://gripsack.dev">Gripsack</a>:</p>
               <div class="code-panel">
-                <div class="code-head"><span>gripsack.toml</span><button type="button" class="copy-btn" data-copy-target="gripsack-code" data-copy-label="Copy">Copy</button></div>
-                <pre class="code-pre" id="gripsack-code" tabindex="0">[tools.collet]
-github  = <span class="c-ok">"collet-dev/collet"</span>
-version = <span class="c-ok">"v0.7.0"</span>
-asset   = <span class="c-ok">"collet-*-x86_64-unknown-linux-musl.tar.gz"</span>
-bin     = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <span class="c-ok">"stride"</span>, <span class="c-ok">"reel"</span>]</pre>
+                <div class="code-head">
+                  <span class="code-title">gripsack.toml</span>
+                  <button type="button" class="copy-btn" data-copy-target="gripsack-code" data-copy-label="Copy" aria-label="Copy: gripsack.toml">Copy</button>
+                </div>
+                <pre class="code-pre" id="gripsack-code" tabindex="0"><span class="c-key">[tools.collet]</span>
+github  = <span class="c-str">"collet-dev/collet"</span>
+version = <span class="c-str">"v0.7.0"</span>
+asset   = <span class="c-str">"collet-*-x86_64-unknown-linux-musl.tar.gz"</span>
+bin     = [<span class="c-str">"gauge"</span>, <span class="c-str">"seam"</span>, <span class="c-str">"stride"</span>, <span class="c-str">"reel"</span>]</pre>
+                <p class="code-note">The release also has <code>libstride.so</code>, an optional Bash 5.x builtin. Put it in <code>~/.local/lib/bash/</code> and <code>stride</code> will find it.</p>
               </div>
-              <p class="caption">The release also has <code>libstride.so</code>, an optional Bash 5.x builtin. Put it in <code>~/.local/lib/bash/</code> and <code>stride</code> will find it.</p>
             </li>
             <li>
               <h3>2. Add the editor</h3>
               <p>strop has its own installer and releases. See <a href="https://strop.dev/start.html">its first ten minutes</a>.</p>
               <div class="code-panel">
-                <div class="code-head"><span>Shell</span><button type="button" class="copy-btn" data-copy-target="strop-code" data-copy-label="Copy">Copy</button></div>
-                <pre class="code-pre" id="strop-code" tabindex="0">curl -fsSL https://strop.dev/install.sh | sh</pre>
+                <div class="code-head">
+                  <span class="code-title">Terminal</span>
+                  <button type="button" class="copy-btn" data-copy-target="strop-code" data-copy-label="Copy" aria-label="Copy: Terminal">Copy</button>
+                </div>
+                <pre class="code-pre" id="strop-code" tabindex="0"><span class="c-cmd">curl</span> <span class="c-flag">-fsSL</span> https://strop.dev/install.sh <span class="c-op">|</span> <span class="c-cmd">sh</span></pre>
               </div>
             </li>
           </ol>
           <ol class="steps" start="3">
             <li>
               <h3>3. Turn it on in Bash</h3>
-              <p>This adds the prompt, history and picker, sets the palette, and makes <code>seam</code> the pager for git and man pages.</p>
+              <p>Add these lines. They start <code>stride</code>, set the palette and make <code>seam</code> the pager.</p>
               <div class="code-panel">
-                <div class="code-head"><span>~/.bashrc</span><button type="button" class="copy-btn" data-copy-target="bashrc-code" data-copy-label="Copy">Copy</button></div>
-                <pre class="code-pre" id="bashrc-code" tabindex="0">eval <span class="c-ok">"$(stride init bash --verbs)"</span>
-eval <span class="c-ok">"$(stride theme env strop-copper)"</span>
-export EDITOR=strop
-export GIT_PAGER=<span class="c-ok">"seam -F"</span></pre>
+                <div class="code-head">
+                  <span class="code-title">~/.bashrc</span>
+                  <button type="button" class="copy-btn" data-copy-target="bashrc-code" data-copy-label="Copy" aria-label="Copy: ~/.bashrc">Copy</button>
+                </div>
+                <pre class="code-pre" id="bashrc-code" tabindex="0"><span class="c-dim"># Prompt, completion, history and the shell verbs</span>
+<span class="c-key">eval</span> <span class="c-str">"$(stride init bash --verbs)"</span>
+
+<span class="c-dim"># One palette, with seam as the pager and man page viewer</span>
+<span class="c-key">eval</span> <span class="c-str">"$(stride theme env strop-copper)"</span>
+
+<span class="c-dim"># strop for editing, seam for git output</span>
+<span class="c-key">export</span> EDITOR=strop
+<span class="c-key">export</span> GIT_PAGER=<span class="c-str">"seam -F"</span></pre>
+                <p class="code-note">Prefer a plain rule above the prompt to the copper stamp? Put <code>export STRIDE_STYLE=hairline</code> first.</p>
               </div>
-              <p class="caption">For a plain rule above the prompt instead of the copper stamp, put <code>export STRIDE_STYLE=hairline</code> first.</p>
             </li>
             <li>
-              <h3>4. Check it</h3>
-              <p><code>stride doctor</code> reports what is set up and what is missing.</p>
+              <h3>4. Write the theme files and check</h3>
+              <p>Open a new shell first. <code>rg</code> takes its colors from one of the files this writes, and complains until it exists.</p>
+              <div class="code-panel">
+                <div class="code-head">
+                  <span class="code-title">Terminal</span>
+                  <button type="button" class="copy-btn" data-copy-target="check-code" data-copy-label="Copy" aria-label="Copy: Terminal">Copy</button>
+                </div>
+                <pre class="code-pre" id="check-code" tabindex="0"><span class="c-cmd">stride</span> theme apply strop-copper
+<span class="c-cmd">stride</span> doctor</pre>
+                <p class="code-note"><code>stride doctor</code> lists what is set up and what is missing, with the command that fixes it.</p>
+              </div>
             </li>
           </ol>
         </div>
@@ -513,6 +574,7 @@ export GIT_PAGER=<span class="c-ok">"seam -F"</span></pre>
   </footer>
 
   <script defer src="/assets/plates/cellgrid.js"></script>
+  <script defer src="/assets/plates/gauge-plates.js"></script>
   <script defer src="/assets/plates/plates-gauge.js"></script>
   <script defer src="/assets/plates/plates-seam.js"></script>
   <script defer src="/assets/plates/plates-stride.js"></script>

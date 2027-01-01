@@ -65,7 +65,10 @@
       const targetId = btn.getAttribute('data-copy-target');
       const src = targetId ? document.getElementById(targetId) : null;
       if (!src) return;
-      const text = src.textContent || '';
+      // Copy what you type, not what it prints.
+      const typed = src.cloneNode(true);
+      for (const out of typed.querySelectorAll('.c-out')) out.remove();
+      const text = typed.textContent.trimEnd();
       const done = () => {
         const orig = btn.getAttribute('data-copy-label') || 'Copy';
         btn.textContent = 'Copied';
@@ -106,50 +109,50 @@
           id: 'g1-broadsheet',
           label: 'Overview',
           title: 'Overview',
-          caption: 'CPU and memory on top, processes below. Bars split user, system and I/O time, and each process shows the container it belongs to.',
-          draw: () => G.drawGaugeG1('default'),
+          caption: 'One column per core, under CPU and memory totals. Cores and processes at 80% or more change color, and each process shows the container it belongs to.',
+          draw: () => G.drawGaugeOverview(),
         },
         {
           id: 'g1-wide-32c',
           label: '32 cores, wide',
           title: '32 cores on a wide window',
-          caption: 'From 156 columns the header opens into three panels: compute, memory and swap, then containers, disk and pressure.',
-          draw: () => G.drawGaugeG1Wide32(),
+          caption: 'Every core keeps its own column and number. The header opens into three panels: compute, memory and swap, then containers, disk and pressure.',
+          draw: () => G.drawGaugeWide(),
         },
         {
           id: 'g2-dossier',
           label: 'Tree and detail',
           title: 'Process tree with a detail panel',
           caption: 'The process tree beside one process in full: a minute of CPU history, its cgroup, its memory and its open files.',
-          draw: () => G.drawGaugeG2('default'),
+          draw: () => G.drawGaugeTree(),
         },
         {
           id: 'g3a-groves',
           label: 'Containers',
           title: 'Containers',
-          caption: 'Processes grouped by Podman container, with memory and CPU measured against each container’s limit.',
-          draw: () => G.drawGaugeG3Groves(),
+          caption: 'Processes grouped by Podman container, with their combined CPU and with memory measured against each container’s limit.',
+          draw: () => G.drawGaugeContainers(),
         },
         {
           id: 'g3b-ports',
           label: 'Ports',
           title: 'Listening ports',
           caption: 'Every listening socket with the process and container that own it. Sockets open to the whole network stand out.',
-          draw: () => G.drawGaugeG3Ports(),
+          draw: () => G.drawGaugePorts(),
         },
         {
           id: 'g3c-summary',
           label: '--summary',
           title: 'gauge --summary',
           caption: 'Six lines printed into the scrollback, for a quick check over SSH or inside a script.',
-          draw: () => G.drawGaugeG3Summary(),
+          draw: () => G.drawGaugeSummary(),
         },
         {
           id: 'g1-signal',
           label: 'Send a signal',
           title: 'Sending a signal',
           caption: 'Asks before it sends, and identifies the process by its start time, so a recycled PID can never be hit by mistake.',
-          draw: () => G.drawGaugeG1('signal'),
+          draw: () => G.drawGaugeSignal(),
         },
       ],
       details: [
@@ -209,7 +212,7 @@
           id: 's3c-inline',
           label: 'Inline table',
           title: 'seam --inline',
-          caption: 'Benchmark and query results printed as a table into the scrollback. Shown here with hyperfine and DuckDB.',
+          caption: 'Benchmark and query results printed as a table into the scrollback. Shown here with hyperfine 1.x and DuckDB.',
           draw: () => S.drawSeamS3Table(),
         },
         {

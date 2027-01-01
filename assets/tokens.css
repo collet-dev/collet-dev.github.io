@@ -34,6 +34,9 @@
   --code-accent: #E8985F;
   --code-ok: #A4D3BD;
   --code-info: #A9C3CF;
+  --code-str: #B9CF9B;
+  --code-out: #D0CABF;
+  --code-note: #BAB3A8;
 
   --stage-shell: #181614;
   --stage-border: rgba(29, 27, 24, 0.18);
@@ -229,7 +232,7 @@ h3 { font-size: 1.02rem; font-weight: 650; line-height: 1.35; letter-spacing: -0
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.9rem 3.5rem;
-  align-items: end;
+  align-items: start;
   margin-bottom: 2.5rem;
 }
 .section-head p { color: var(--ink-2); max-width: 64ch; }
@@ -243,7 +246,7 @@ h3 { font-size: 1.02rem; font-weight: 650; line-height: 1.35; letter-spacing: -0
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 3.5rem;
-  align-items: center;
+  align-items: start;
 }
 
 .hero .lead { margin: 1.5rem 0 2rem; }
@@ -495,6 +498,8 @@ h3 { font-size: 1.02rem; font-weight: 650; line-height: 1.35; letter-spacing: -0
 .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem; align-items: start; }
 
 .code-panel {
+  display: flex;
+  flex-direction: column;
   border-radius: var(--radius-md);
   background: var(--code-bg);
   border: 1px solid var(--code-border);
@@ -509,9 +514,10 @@ h3 { font-size: 1.02rem; font-weight: 650; line-height: 1.35; letter-spacing: -0
   gap: 0.75rem;
   padding: 0.5rem 0.6rem 0.5rem 1.1rem;
   border-bottom: 1px solid var(--code-border);
-  font-size: 0.86rem;
-  color: var(--code-ink);
+  background: var(--code-bg-2);
 }
+
+.code-title { font: 600 0.8rem/1.4 var(--font-mono); letter-spacing: 0; color: var(--code-ink); }
 
 .copy-btn {
   min-height: 30px;
@@ -529,9 +535,10 @@ h3 { font-size: 1.02rem; font-weight: 650; line-height: 1.35; letter-spacing: -0
 .copy-btn.copied { color: var(--code-ok); border-color: var(--code-ok); }
 
 .code-pre {
+  flex: 1;
   margin: 0;
   padding: 1.05rem 1.1rem;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   line-height: 1.65;
   color: var(--code-ink);
   overflow-x: auto;
@@ -540,9 +547,38 @@ h3 { font-size: 1.02rem; font-weight: 650; line-height: 1.35; letter-spacing: -0
   scrollbar-color: var(--code-border) transparent;
 }
 
-.code-wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
-.c-dim { color: var(--code-muted); }
-.c-ok { color: var(--code-ok); }
+.code-wrap { white-space: pre-wrap; }
+.c-dim, .c-op { color: var(--code-muted); }
+.c-cmd { color: var(--code-ok); }
+.c-flag, .c-key, .c-lit { color: var(--code-info); }
+.c-str { color: var(--code-str); }
+.c-lit { white-space: nowrap; }
+.c-item { display: block; padding-left: 2ch; text-indent: -2ch; }
+.c-item + .c-item { margin-top: 0.5rem; }
+
+/* What a command printed, set apart from what you type. Copy leaves it out. */
+.c-out {
+  display: block;
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed var(--code-border);
+  color: var(--code-out);
+}
+.c-accent { color: var(--code-accent); }
+.c-head { font-weight: 600; color: var(--code-ink); }
+.c-rule { color: var(--code-border); }
+
+.code-note {
+  padding: 0.75rem 1.1rem;
+  border-top: 1px solid var(--code-border);
+  background: var(--code-bg-2);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--code-note);
+}
+.code-note code, .code-note kbd { color: var(--code-ink); white-space: nowrap; }
+
+.examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 
 .caption { margin-top: 0.8rem; font-size: 0.92rem; color: var(--ink-2); max-width: 62ch; }
 
@@ -556,8 +592,7 @@ h3 { font-size: 1.02rem; font-weight: 650; line-height: 1.35; letter-spacing: -0
 /* --- Steps and links ---------------------------------------------------- */
 .steps > li + li { margin-top: 2.25rem; }
 .steps h3 { margin-bottom: 0.35rem; }
-.steps p { color: var(--ink-2); margin-bottom: 0.9rem; max-width: 62ch; }
-.steps .caption { margin: 0.8rem 0 0; }
+.steps li > p { color: var(--ink-2); margin-bottom: 0.9rem; max-width: 62ch; }
 
 .links { border-top: 1px solid var(--hairline-strong); }
 .links a { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0.1rem 2rem; padding: 1rem 0; text-decoration: none; }
@@ -605,6 +640,7 @@ h3 { font-size: 1.02rem; font-weight: 650; line-height: 1.35; letter-spacing: -0
 
 /* --- Responsive --------------------------------------------------------- */
 @media (max-width: 1020px) {
+  .examples { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
   .rule { padding-inline: 1.25rem; }
   .section-head { grid-template-columns: minmax(0, 1fr); }
