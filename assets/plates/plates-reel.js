@@ -259,12 +259,12 @@
     g.keycapBar(
       27,
       [
-        ['n/p', 'hunk'],
-        ['s', 'unified'],
+        ['n/N', 'hunk'],
         ['/', 'find'],
-        ['l', 'locations'],
-        ['y', 'yank'],
+        ['yh', 'yank hunk'],
+        ['?', 'all keys'],
         ['q', 'quit'],
+        ['s', 'unified'],
       ],
       'tmpfs ring · /run/user/1000/reel/s-4821',
     );
@@ -272,11 +272,13 @@
     return g;
   }
 
-  // Study L2 — Last Output -> Locations -> $EDITOR: reel locs | stride pick --jsonl --show path,line,text (116x22)
-  function drawReelL2LocsPick() {
-    const g = new TerminalGrid(116, 22, 'ground', 'ink');
+  // Study L2 — Last Output -> Locations -> $EDITOR: reel locs --jsonl | seame (116x24)
+  // Rows 0..8 are the shell; rows 10..23 are the seam Locations screen the command opens,
+  // drawn from seam v0.7.0 output for these records.
+  function drawReelL2Locs() {
+    const g = new TerminalGrid(116, 24, 'ground', 'ink');
 
-    // Scrollback context: compiler + Lean proof diagnostics printed moments ago
+    // Compiler and Lean diagnostics printed by the previous command
     g.put(1, 0, '▸ ', { fg: 'faint' });
     g.put(3, 0, 'cargo check --workspace && lake build', { fg: 'muted' });
     g.put(1, 1, 'error[E0308]', { fg: 'danger', bold: true });
@@ -294,103 +296,54 @@
     g.put(29, 5, 'error', { fg: 'danger', bold: true });
     g.put(34, 5, ': unsolved goals (ring_bound_holds)', { fg: 'muted' });
 
-    // Kiln-stamp prompt after non-zero exit 101
     paintPromptLine1Kiln(g, 7, { exitCode: 101, duration: '0.9s', clock: '18:46', reelTag: 'reel:#41' });
-
-    // Command line piping reel locs -> stride pick -> $EDITOR
     g.put(1, 8, '▸ ', { fg: 'focus', bold: true });
     let x = 3;
     x = g.put(x, 8, 'reel ', { fg: 'ok' });
     x = g.put(x, 8, 'locs ', { fg: 'ink' });
+    x = g.put(x, 8, '--jsonl ', { fg: 'info' });
     x = g.put(x, 8, '| ', { fg: 'synOp' });
-    x = g.put(x, 8, 'stride ', { fg: 'ok' });
-    x = g.put(x, 8, 'pick ', { fg: 'ink' });
-    x = g.put(x, 8, '--jsonl --show ', { fg: 'info' });
-    x = g.put(x, 8, 'path,line,text ', { fg: 'synConst' });
-    x = g.put(x, 8, '| ', { fg: 'synOp' });
-    x = g.put(x, 8, 'xargs ', { fg: 'ok' });
-    g.put(x, 8, '$EDITOR', { fg: 'warn' });
+    g.put(x, 8, 'seame', { fg: 'ok' });
 
-    // Rounded non-alt-screen InlineDrawer card (cols 2..113, width 112, rows 10..21)
-    const bx = 2;
-    const bw = 112;
-    const by = 10;
-    const bh = 12;
-    g.fillRect(bx, by, bw, bh, 'surface');
-
-    // Top border with title
-    g.put(bx, by, '╭─ ', { fg: 'border', bg: 'surface' });
-    const tEnd = g.put(bx + 3, by, 'stride pick', { fg: 'ink', bg: 'surface', bold: true });
-    const sEnd = g.put(tEnd, by, ' · reel locs (seq #41) ', { fg: 'muted', bg: 'surface' });
-    const cntTxt = ' 1 / 5 ';
-    const rLen = bx + bw - 1 - sEnd - cntTxt.length;
-    g.put(sEnd, by, '─'.repeat(Math.max(0, rLen)), { fg: 'border', bg: 'surface' });
-    g.put(sEnd + rLen, by, cntTxt, { fg: 'secondary', bg: 'surface' });
-    g.put(bx + bw - 1, by, '╮', { fg: 'border', bg: 'surface' });
-
-    for (let r = by + 1; r < by + bh - 1; r++) {
-      g.put(bx, r, '│', { fg: 'border', bg: 'surface' });
-      g.put(bx + bw - 1, r, '│', { fg: 'border', bg: 'surface' });
-    }
-
-    // Filter row inside card (row 11)
-    g.put(bx + 2, by + 1, '❯ ', { fg: 'focus', bg: 'surface', bold: true });
-    g.put(bx + 4, by + 1, '▏', { fg: 'focus', bg: 'surface' });
-    g.put(bx + 6, by + 1, 'filter path · line · diagnostic', { fg: 'faint', bg: 'surface', italic: true });
-    g.putRight(bx + bw - 3, by + 1, ' collet.loc.v1 · 0.2 ms ', { fg: 'ok', bg: 'raised', bold: true });
-
-    // Divider (row 12)
-    g.put(bx, by + 2, '├' + '─'.repeat(bw - 2) + '┤', { fg: 'border', bg: 'surface' });
+    // seam masthead
+    const top = 10;
+    g.fillRow(top, 'surface');
+    g.put(0, top, ' SEAM ', { fg: 'onFocus', bg: 'focus', bold: true });
+    g.put(8, top, 'locations · collet.loc.v1', { fg: 'ink', bg: 'surface', bold: true });
+    g.put(84, top, ' Locations ', { fg: 'focus', bg: 'raised', bold: true });
+    g.putRight(114, top, '3 locs · 3 files', { fg: 'secondary', bg: 'surface' });
+    g.put(0, top + 1, '─'.repeat(116), { fg: 'border' });
 
     const locs = [
-      { path: 'crates/collet-term/src/ansi.rs', lc: '142:9', sev: 'error[E0308]', sevFg: 'danger', msg: 'mismatched types: expected SgrAttr', sel: true },
-      { path: 'crates/collet-term/src/ansi.rs', lc: '198:21', sev: 'note        ', sevFg: 'info', msg: 'expected enum `SgrAttr`, found `u8`' },
-      { path: 'crates/collet-reel/src/ring.rs', lc: '88:13', sev: 'warning     ', sevFg: 'warn', msg: 'unused variable: `osc_end`' },
-      { path: 'lean/Collet/Reel.lean', lc: '64:4', sev: 'error       ', sevFg: 'danger', msg: 'unsolved goals (ring_bound_holds)' },
-      { path: 'crates/collet-reel/src/osc133.rs', lc: '47:5', sev: 'warning     ', sevFg: 'warn', msg: 'dead code: fn flush_alt_marker' },
+      { sev: 'ERR', sevFg: 'danger', at: 'crates/collet-term/src/ansi.rs:142:9', msg: '[E0308] mismatched types: expected SgrAttr', sel: true },
+      { sev: 'WRN', sevFg: 'warn', at: 'crates/collet-reel/src/ring.rs:88:13', msg: 'unused variable: `osc_end`' },
+      { sev: 'ERR', sevFg: 'danger', at: 'lean/Collet/Reel.lean:64:4', msg: 'unsolved goals (ring_bound_holds)' },
     ];
-
     locs.forEach((loc, idx) => {
-      const y = by + 3 + idx;
-      const bg = loc.sel ? 'selection' : 'surface';
+      const y = top + 2 + idx;
+      const bg = loc.sel ? 'cursorline' : 'ground';
       if (loc.sel) {
-        g.fillRect(bx + 1, y, bw - 2, 1, bg);
-        g.put(bx + 2, y, '▌', { fg: 'focus', bg });
+        g.fillRow(y, bg);
+        g.put(0, y, '▌', { fg: 'focus', bg });
       }
-      g.putPath(bx + 4, y, loc.path, {
-        bg,
-        dirFg: loc.sel ? 'secondary' : 'muted',
-        baseFg: loc.sel ? 'ink' : 'secondary',
-        bold: Boolean(loc.sel),
-      });
-      g.putRight(bx + 46, y, `:${loc.lc}`, { fg: loc.sel ? 'info' : 'muted', bg, bold: loc.sel });
-      g.put(bx + 49, y, loc.sev, { fg: loc.sevFg, bg, bold: loc.sel || loc.sevFg === 'danger' });
-      g.put(bx + 63, y, loc.msg, { fg: loc.sel ? 'ink' : 'muted', bg, maxWidth: bw - 65 });
+      g.put(2, y, loc.sev, { fg: loc.sevFg, bg, bold: true });
+      g.put(7, y, loc.at, { fg: 'info', bg, bold: Boolean(loc.sel) });
+      if (loc.sel) g.put(7, y, loc.at[0], { fg: 'onFocus', bg: 'focus' });
+      g.put(46, y, loc.msg, { fg: 'ink', bg, bold: Boolean(loc.sel) });
     });
 
-    // Divider (row 18)
-    g.put(bx, by + 8, '├' + '─'.repeat(bw - 2) + '┤', { fg: 'border', bg: 'surface' });
-
-    // Direct $EDITOR handoff line (row 19)
-    g.put(bx + 2, by + 9, 'exec → ', { fg: 'muted', bg: 'surface' });
-    g.put(bx + 9, by + 9, '$EDITOR +142:9 crates/collet-term/src/ansi.rs', { fg: 'ok', bg: 'surface', bold: true });
-    g.putRight(bx + bw - 3, by + 9, 'zero retyping · OSC 133 #41', { fg: 'faint', bg: 'surface' });
-
-    // Keycap footer (row 20)
-    const fy = by + 10;
-    let fx = bx + 2;
-    const keys = [['↵', 'open in $EDITOR'], ['Tab', 'multi-pick'], ['^Y', 'yank path:line'], ['Esc', 'cancel']];
-    for (const [k, lbl] of keys) {
-      g.put(fx, fy, ` ${k} `, { fg: 'focus', bg: 'raised', bold: true });
-      fx += Array.from(k).length + 2;
-      g.put(fx, fy, ` ${lbl}`, { fg: 'muted', bg: 'surface' });
-      fx += Array.from(lbl).length + 3;
-    }
-    g.putRight(bx + bw - 3, fy, '5 locs · stdin JSONL', { fg: 'faint', bg: 'surface' });
-
-    // Bottom border (row 21)
-    g.put(bx, by + bh - 1, '╰' + '─'.repeat(bw - 2) + '╯', { fg: 'border', bg: 'surface' });
-
+    g.keycapBar(
+      23,
+      [
+        ['j/k', 'move'],
+        ['/', 'search'],
+        ['yy', 'yank'],
+        ['?', 'all keys'],
+        ['q', 'quit'],
+        ['e/↵', 'edit'],
+      ],
+      'loc 1/3, Col 1 · collet.loc.v1',
+    );
     return g;
   }
 
@@ -510,7 +463,7 @@
     // Row 22: Raised keycap footer with exact tmpfs/fork telemetry
     g.fillRect(dx, 22, dw, 1, 'raised');
     let fx = dx + 2;
-    const keys = [['↵', 'pipe → seam'], ['^D', 'diff vs -1'], ['^L', 'locs'], ['Tab', 'multi'], ['Esc', 'cancel']];
+    const keys = [['↵', 'select'], ['Esc', 'close']];
     for (const [k, lbl] of keys) {
       g.put(fx, 22, ` ${k} `, { fg: 'focus', bg: 'surface', bold: true });
       fx += Array.from(k).length + 2;
@@ -525,7 +478,7 @@
   window.COLLET_PLATES = window.COLLET_PLATES || {};
   window.COLLET_PLATES.reel = {
     drawReelL1DiffRuns,
-    drawReelL2LocsPick,
+    drawReelL2Locs,
     drawReelL3RingBrowse,
   };
 })();

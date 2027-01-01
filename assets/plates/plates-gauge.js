@@ -92,6 +92,23 @@
     return g;
   }
 
+  // View tabs as shipped in v0.7.0 (ADR-0005): each tab carries its key, and the
+  // open one is underlined on the rule below. Call after the row 1 rule is drawn.
+  function viewTabs(g, active) {
+    const tabs = [['p', 'Procs'], ['t', 'Tree'], ['F', 'Groves'], ['o', 'Ports']];
+    const width = tabs.reduce((sum, [, name]) => sum + name.length + 5, -1);
+    let x = g.cols - 2 - 6 - 3 - width;
+    for (const [key, name] of tabs) {
+      const w = name.length + 4;
+      const open = name === active;
+      const bg = open ? 'raised' : 'surface';
+      g.put(x, 0, ` ${key} `, { fg: open ? 'focus' : 'ink', bg, bold: true });
+      g.put(x + 3, 0, `${name} `, { fg: open ? 'focus' : 'muted', bg, bold: open });
+      if (open) g.put(x, 1, '━'.repeat(w), { fg: 'focus', bg: active === 'Ports' ? 'ground' : 'surface' });
+      x += w + 1;
+    }
+  }
+
   // Study G1 — Broadsheet Editorial Instrument (Sanzo Wada Plate 263 craft, NOT htop)
   function drawGaugeG1(variant = 'default') {
     const g = new TerminalGrid(120, 31, 'ground', 'ink');
@@ -101,15 +118,12 @@
     g.put(0, 0, ' GAUGE ', { fg: 'onFocus', bg: 'focus', bold: true });
     g.put(9, 0, 'workstation', { fg: 'ink', bg: 'surface', bold: true });
     g.put(21, 0, '· up 1d 14h · load 1.42 1.18 0.96', { fg: 'muted', bg: 'surface' });
-    g.put(78, 0, ' Procs ', { fg: 'focus', bg: 'raised', bold: true });
-    g.put(86, 0, 'Tree', { fg: 'muted', bg: 'surface' });
-    g.put(92, 0, 'Groves', { fg: 'muted', bg: 'surface' });
-    g.put(100, 0, 'Ports', { fg: 'muted', bg: 'surface' });
     g.putRight(118, 0, '● 1.0s', { fg: 'ok', bg: 'surface' });
 
     // Rows 1..6: Recessed 2-folio telemetry horizon on surface plane
     g.fillRect(0, 1, 120, 6, 'surface');
     g.put(0, 1, '─'.repeat(120), { fg: 'border', bg: 'surface' });
+    viewTabs(g, 'Procs');
 
     // Left Folio — Compute: editorial verdict + stacked usr/sys/io bar + 8-core equalizer
     g.put(2, 2, 'COMPUTE', { fg: 'muted', bg: 'surface', bold: true });
@@ -252,15 +266,12 @@
       g.keycapBar(
         30,
         [
-          ['/', 'find'],
-          ['↵', 'info'],
-          ['␣', 'mark'],
+          ['/', 'filter'],
+          ['↵', 'dossier'],
+          ['Tab', 'next view'],
+          ['?', 'all keys'],
           ['q', 'quit'],
-          ['F5', 'tree'],
-          ['F6', 'ports'],
-          ['F', 'grv'],
-          ['x', 'sig'],
-          ['Z', 'frz'],
+          ['x', 'signal'],
         ],
         '184 tasks · 2 groves · 0.3 ms',
       );
@@ -276,15 +287,12 @@
     g.put(0, 0, ' GAUGE ', { fg: 'onFocus', bg: 'focus', bold: true });
     g.put(9, 0, 'workstation', { fg: 'ink', bg: 'surface', bold: true });
     g.put(21, 0, '· 16 cores · up 1d 14h · load 1.42', { fg: 'muted', bg: 'surface' });
-    g.put(78, 0, 'Procs', { fg: 'muted', bg: 'surface' });
-    g.put(85, 0, ' Tree ', { fg: 'focus', bg: 'raised', bold: true });
-    g.put(92, 0, 'Groves', { fg: 'muted', bg: 'surface' });
-    g.put(100, 0, 'Ports', { fg: 'muted', bg: 'surface' });
     g.putRight(118, 0, '● 1.0s', { fg: 'ok', bg: 'surface' });
 
     // Compact 2-row high-core ribbon on surface
     g.fillRect(0, 1, 120, 3, 'surface');
     g.put(0, 1, '─'.repeat(120), { fg: 'border', bg: 'surface' });
+    viewTabs(g, 'Tree');
 
     g.put(2, 2, 'CPU', { fg: 'muted', bg: 'surface', bold: true });
     g.put(6, 2, '61.8%', { fg: 'ink', bg: 'surface', bold: true });
@@ -319,7 +327,7 @@
     g.putRight(8, 5, 'PID', { fg: 'muted', bold: true });
     g.putRight(16, 5, 'CPU% ↓', { fg: 'focus', bold: true });
     g.putRight(23, 5, 'MEM', { fg: 'muted', bold: true });
-    g.put(25, 5, 'GENEALOGY (F5)', { fg: 'muted', bold: true });
+    g.put(25, 5, 'PROCESS TREE', { fg: 'muted', bold: true });
     g.put(0, 6, '─'.repeat(divX), { fg: 'border', bg: 'ground' });
 
     const treeRows = [
@@ -419,17 +427,17 @@
     } else {
       g.ruledHeading(ix, 27, iw, 'SAFE SIGNAL (pidfd)', 'x / F9', { bg: 'surface', metaFg: 'focus' });
       g.put(ix, 28, 'Target bound to (1842, start 948120).', { fg: 'muted', bg: 'surface' });
-      g.put(ix, 29, 'x signal · p PGID 1840 · c cgroup.kill', { fg: 'secondary', bg: 'surface' });
+      g.put(ix, 29, 'x, then p PGID 1840 · c cgroup.kill', { fg: 'secondary', bg: 'surface' });
     }
 
     g.keycapBar(
       30,
       [
+        ['Esc', 'close dossier'],
         ['j/k', 'select'],
         ['/', 'filter'],
-        ['↵', 'toggle dossier'],
+        ['?', 'all keys'],
         ['q', 'quit'],
-        ['F5', 'flat'],
         ['x', 'pidfd signal'],
       ],
       'pinned PID 1842 · 0.3 ms',
@@ -444,14 +452,11 @@
     g.put(0, 0, ' GAUGE ', { fg: 'onFocus', bg: 'focus', bold: true });
     g.put(9, 0, 'workstation', { fg: 'ink', bg: 'surface', bold: true });
     g.put(21, 0, '· grove observatory · cgroup v2 attribution', { fg: 'muted', bg: 'surface' });
-    g.put(78, 0, 'Procs', { fg: 'muted', bg: 'surface' });
-    g.put(85, 0, 'Tree', { fg: 'muted', bg: 'surface' });
-    g.put(91, 0, ' Groves ', { fg: 'focus', bg: 'raised', bold: true });
-    g.put(100, 0, 'Ports', { fg: 'muted', bg: 'surface' });
     g.putRight(118, 0, '● 1.0s', { fg: 'ok', bg: 'surface' });
 
     g.fillRect(0, 1, 120, 3, 'surface');
     g.put(0, 1, '─'.repeat(120), { fg: 'border', bg: 'surface' });
+    viewTabs(g, 'Groves');
     g.put(2, 2, 'GROVES', { fg: 'muted', bg: 'surface', bold: true });
     g.put(10, 2, '2 active', { fg: 'ok', bg: 'surface', bold: true });
     g.put(20, 2, '· 7 procs · 300.8% CPU · 5.01 GiB RSS · 0 throttled', { fg: 'secondary', bg: 'surface' });
@@ -555,12 +560,13 @@
     g.keycapBar(
       30,
       [
-        ['/', 'filter'],
-        ['↵', 'expand/fold'],
+        ['Esc', 'Procs'],
+        ['/', 'find'],
+        ['↵', 'fold'],
+        ['Tab', 'view'],
+        ['?', 'keys'],
         ['q', 'quit'],
-        ['F6', 'ports'],
-        ['F', 'flat'],
-        ['f', 'my-grove'],
+        ['f', 'mine'],
       ],
       '5 groups · 184 tasks · 0.3 ms',
     );
@@ -574,13 +580,10 @@
     g.put(0, 0, ' GAUGE ', { fg: 'onFocus', bg: 'focus', bold: true });
     g.put(9, 0, 'workstation', { fg: 'ink', bg: 'surface', bold: true });
     g.put(21, 0, '· listening sockets (/proc/net/*)', { fg: 'muted', bg: 'surface' });
-    g.put(78, 0, 'Procs', { fg: 'muted', bg: 'surface' });
-    g.put(85, 0, 'Tree', { fg: 'muted', bg: 'surface' });
-    g.put(91, 0, 'Groves', { fg: 'muted', bg: 'surface' });
-    g.put(99, 0, ' Ports ', { fg: 'focus', bg: 'raised', bold: true });
     g.putRight(118, 0, '● 1.0s', { fg: 'ok', bg: 'surface' });
 
     g.put(0, 1, '─'.repeat(120), { fg: 'border', bg: 'ground' });
+    viewTabs(g, 'Ports');
 
     g.put(2, 2, 'PROTO', { fg: 'muted', bold: true });
     g.putRight(15, 2, 'PORT ↑', { fg: 'focus', bold: true });
@@ -630,14 +633,16 @@
     g.keycapBar(
       25,
       [
+        ['Esc', 'Procs'],
         ['/', 'find'],
         ['↵', 'info'],
+        ['Tab', 'view'],
+        ['?', 'keys'],
         ['q', 'quit'],
-        ['F6', 'procs'],
         ['f', 'mine'],
         ['x', 'sig'],
       ],
-      '9 sockets · 4 in groves · 4 wildcard',
+      '9 sockets · 4 wildcard',
     );
     return g;
   }
@@ -719,21 +724,11 @@
     g.put(9, 0, 'alder-workstation', { fg: 'ink', bg: 'surface', bold: true });
     g.put(28, 0, '·  up 1d 14h  ·  load 1.42 1.18 0.96  ·  32c', { fg: 'muted', bg: 'surface' });
     g.putRight(cols - 2, 0, '● 1.0s', { fg: 'ok', bg: 'surface' });
-    let tx = cols - 2 - 6 - 3 - 33;
-    for (const [idx, lbl] of ['Procs', 'Tree', 'Groves', 'Ports'].entries()) {
-      if (idx > 0) tx += 1;
-      const active = idx === 0;
-      g.put(tx, 0, ` ${lbl} `, {
-        fg: active ? 'focus' : 'muted',
-        bg: active ? 'raised' : 'surface',
-        bold: active,
-      });
-      tx += lbl.length + 2;
-    }
 
     // Rows 1..8: 3-folio Broadsheet with top/bottom breathing rows
     g.fillRect(0, 1, cols, 8, 'surface');
     g.put(0, 1, '─'.repeat(cols), { fg: 'border', bg: 'surface' });
+    viewTabs(g, 'Procs');
     const d1 = 67;
     const d2 = 129;
     for (let r = 3; r <= 7; r++) {
@@ -843,9 +838,13 @@
     });
 
     g.keycapBar(rows - 1, [
-      ['/', 'filter'], ['↵', 'dossier'], ['␣', 'mark'], ['q', 'quit'],
-      ['F5', 'tree'], ['F6', 'ports'], ['F', 'groves'], ['x', 'signal'], ['Z', 'freeze'],
-    ], '15 tasks · 2 groves · 0.3 ms');
+        ['/', 'filter'],
+        ['↵', 'dossier'],
+        ['Tab', 'next view'],
+        ['?', 'all keys'],
+        ['q', 'quit'],
+        ['x', 'signal'],
+      ], '15 tasks · 2 groves · 0.3 ms');
     return g;
   }
 

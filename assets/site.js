@@ -303,8 +303,8 @@
           id: 'l2-locs-pick',
           label: 'Jump to an error',
           title: 'Jump to an error',
-          caption: 'reel locs finds the file and line of every error the last command printed. Pick one with stride pick.',
-          draw: () => L.drawReelL2LocsPick(),
+          caption: 'reel locs --jsonl | seame lists the file and line of every error the last command printed. Press Enter to open your editor there.',
+          draw: () => L.drawReelL2Locs(),
         },
         {
           id: 'l3-ring-browse',
@@ -390,6 +390,13 @@
         if (pressed) pressed.focus({ preventScroll: true });
       });
       pillsEl.append(btn);
+    }
+    // On narrow screens the row scrolls; keep the selected view in sight.
+    const pressed = pillsEl.querySelector('[aria-pressed="true"]');
+    if (pressed) {
+      const row = pillsEl.getBoundingClientRect();
+      const pill = pressed.getBoundingClientRect();
+      pillsEl.scrollLeft += pill.left - row.left - (row.width - pill.width) / 2;
     }
   }
 
