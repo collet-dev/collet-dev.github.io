@@ -6,6 +6,7 @@ Product site for **[Collet](https://collet-dev.github.io/)**: the ownership rule
 | :--- | :--- |
 | `index.html` | Home: the rule, the plates, the set by surface class, status, install |
 | `ownership.html` | The ownership levels, what left the set, and what would change the rule |
+| `assets/plates/gauge-plates.js` | `gauge` reference plates, copied from `tests/plates/gauge/` in the Collet repository |
 | `basis.html` | Redirect to the wiki, for old links |
 
 Versions, counts and shipped status come from the [Collet README](https://github.com/collet-dev/collet/blob/main/README.md). Anything accepted but not built is labelled as such.

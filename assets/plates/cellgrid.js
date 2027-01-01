@@ -543,13 +543,12 @@ class TerminalGrid {
       'font-size': '13.5',
     });
 
-    const drawCustomGlyph = (cell, x, y, fgHex) => {
+    const drawCustomGlyph = (cell, x, y, fgHex, isRail) => {
       const ch = cell.ch;
       const op = cell.dim ? '0.52' : null;
       const attrs = extra => (op ? { ...extra, opacity: op } : extra);
 
       if (FRAC_WEIGHTS[ch] !== undefined) {
-        const isRail = ch === '▌' && !cell.solidBlock;
         if (isRail) {
           glyphLayer.append(svgEl('rect', attrs({
             x: x.toFixed(2),
@@ -574,11 +573,13 @@ class TerminalGrid {
         return true;
       }
       if (SPARK_WEIGHTS[ch] !== undefined) {
-        const sh = Math.max(2, (cellH - 4) * SPARK_WEIGHTS[ch]);
+        const inset = cell.solidBlock ? 0 : 2;
+        const gap = cell.solidBlock ? 0 : 0.8;
+        const sh = Math.max(2, (cellH - inset * 2) * SPARK_WEIGHTS[ch]);
         glyphLayer.append(svgEl('rect', attrs({
-          x: (x + 0.8).toFixed(2),
-          y: (y + cellH - 2 - sh).toFixed(2),
-          width: (cellW - 1.6).toFixed(2),
+          x: (x + gap).toFixed(2),
+          y: (y + cellH - inset - sh).toFixed(2),
+          width: (cellW - gap * 2 + (cell.solidBlock ? 0.15 : 0)).toFixed(2),
           height: sh.toFixed(2),
           fill: fgHex,
           'shape-rendering': 'crispEdges',
@@ -684,7 +685,9 @@ class TerminalGrid {
         }
         const fgHex = colorOf(cell.fg);
         if (isCustom(cell.ch)) {
-          drawCustomGlyph(cell, padX + c * cellW, yTop, fgHex);
+          // A half block on its own marks the selected row. Beside a bar or its track it is part of the bar.
+          const inBar = (c > 0 && row[c - 1].ch === '█') || (c + 1 < this.cols && '─·'.includes(row[c + 1].ch));
+          drawCustomGlyph(cell, padX + c * cellW, yTop, fgHex, cell.ch === '▌' && !cell.solidBlock && !inBar);
           c += 1;
           continue;
         }
