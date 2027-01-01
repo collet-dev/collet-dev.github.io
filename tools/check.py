@@ -30,6 +30,8 @@ def main() -> int:
 
     required = [
         "index.html",
+        "ownership.html",
+        "basis.html",
         "404.html",
         "favicon.svg",
         ".nojekyll",
@@ -52,9 +54,12 @@ def main() -> int:
         except ET.ParseError as exc:
             errors.append(f"Malformed SVG {svg_path.relative_to(ROOT)}: {exc}")
 
+    pages: dict[Path, PageInspector] = {}
     for html_path in sorted(ROOT.glob("*.html")):
-        inspector = PageInspector()
-        inspector.feed(html_path.read_text(encoding="utf-8"))
+        pages[html_path] = PageInspector()
+        pages[html_path].feed(html_path.read_text(encoding="utf-8"))
+
+    for html_path, inspector in pages.items():
         for kind, ref in inspector.refs:
             if ref.startswith(("http://", "https://", "mailto:")):
                 continue
@@ -71,6 +76,8 @@ def main() -> int:
             )
             if not target.exists():
                 errors.append(f"{html_path.name}: missing {kind} target {ref}")
+            elif frag and target in pages and frag not in pages[target].ids:
+                errors.append(f"{html_path.name}: broken anchor {ref}")
 
     if errors:
         for err in errors:

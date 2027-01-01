@@ -1,6 +1,14 @@
 # collet-dev.github.io
 
-Product site and live Sanzo Wada `CellGrid` look-plates for **[Collet](https://collet-dev.github.io/)** (`gauge`, `seam`, `stride`).
+Product site for **[Collet](https://collet-dev.github.io/)**: the ownership rule, the tool set, and live `CellGrid` look-plates for `gauge`, `seam`, `stride` and `reel`.
+
+| File | Holds |
+| :--- | :--- |
+| `index.html` | Home: the rule, the plates, the set by surface class, status, install |
+| `ownership.html` | The ownership levels, what left the set, and what would change the rule |
+| `basis.html` | Redirect to the wiki, for old links |
+
+Versions, counts and shipped status come from the [Collet README](https://github.com/collet-dev/collet/blob/main/README.md). Anything accepted but not built is labelled as such.
 
 Deep formalization, Lean 4 calculi, and Tauten verification docs live in the **[Collet Wiki](https://github.com/collet-dev/collet/wiki)**.
 

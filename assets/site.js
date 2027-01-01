@@ -104,66 +104,66 @@
       plates: [
         {
           id: 'g1-broadsheet',
-          label: 'G1 Broadsheet',
-          title: 'G1 Broadsheet Instrument',
-          caption: 'Two-folio CPU/memory horizon with stacked usr/sys/io bars, an 8-core equalizer, Podman grove tags, and whole-chord keycaps.',
+          label: 'Overview',
+          title: 'Overview',
+          caption: 'CPU and memory on top, processes below. Bars split user, system and I/O time, and each process shows the container it belongs to.',
           draw: () => G.drawGaugeG1('default'),
         },
         {
           id: 'g1-wide-32c',
-          label: 'G1 32-Core Wide',
-          title: 'G1 32-Core Three-Folio Broadsheet',
-          caption: 'At ≥ 156 columns, Broadsheet breathes into three balanced folios (Compute · Memory & Swap · Groves/Disk/PSI) with a native 4×8 32-core equalizer.',
+          label: '32 cores, wide',
+          title: '32 cores on a wide window',
+          caption: 'From 156 columns the header opens into three panels: compute, memory and swap, then containers, disk and pressure.',
           draw: () => G.drawGaugeG1Wide32(),
         },
         {
           id: 'g2-dossier',
-          label: 'G2 Split Dossier',
-          title: 'G2 Split Atelier & Process Dossier',
-          caption: 'F5 process genealogy tree paired with a live docked Dossier showing 60s CPU history, cgroup v2 path, PSS/RSS/Swap, and open FDs.',
+          label: 'Tree and detail',
+          title: 'Process tree with a detail panel',
+          caption: 'The process tree beside one process in full: a minute of CPU history, its cgroup, its memory and its open files.',
           draw: () => G.drawGaugeG2('default'),
         },
         {
           id: 'g3a-groves',
-          label: 'G3a Groves',
-          title: 'G3a Grove Observatory (F)',
-          caption: 'Collapsible Podman grove folios with live memory and core budget bars rolled up directly from cgroups v2.',
+          label: 'Containers',
+          title: 'Containers',
+          caption: 'Processes grouped by Podman container, with memory and CPU measured against each container’s limit.',
           draw: () => G.drawGaugeG3Groves(),
         },
         {
           id: 'g3b-ports',
-          label: 'G3b F6 Ports',
-          title: 'G3b Listening Ports (F6)',
-          caption: 'Every listening TCP/UDP socket mapped straight to its owning grove and PID, highlighting wildcard 0.0.0.0 binds.',
+          label: 'Ports',
+          title: 'Listening ports',
+          caption: 'Every listening socket with the process and container that own it. Sockets open to the whole network stand out.',
           draw: () => G.drawGaugeG3Ports(),
         },
         {
           id: 'g3c-summary',
-          label: 'G3c --summary',
-          title: 'G3c One-Shot --summary',
-          caption: 'Six-line scrollback-native readout for quick checks over SSH, WSL2, or inside scripts—no alt-screen flash.',
+          label: '--summary',
+          title: 'gauge --summary',
+          caption: 'Six lines printed into the scrollback, for a quick check over SSH or inside a script.',
           draw: () => G.drawGaugeG3Summary(),
         },
         {
           id: 'g1-signal',
-          label: 'G1 Signal Bar',
-          title: 'G1 Safe pidfd Signal Bar (x)',
-          caption: 'Three-step signal confirmation anchored to (pid, start_ticks) via Linux pidfd so recycled PIDs can never be hit by mistake.',
+          label: 'Send a signal',
+          title: 'Sending a signal',
+          caption: 'Asks before it sends, and identifies the process by its start time, so a recycled PID can never be hit by mistake.',
           draw: () => G.drawGaugeG1('signal'),
         },
       ],
       details: [
         {
-          title: 'Native /proc, cgroups v2 & PSI',
-          body: 'Reads Linux telemetry directly without polling wrappers. Groups Podman groves, services, and host tasks cleanly under one roof.',
+          title: 'Reads Linux directly',
+          body: 'Processes, cgroups v2, memory pressure and Podman containers, straight from the kernel.',
         },
         {
-          title: 'Race-free pidfd & F6 Ports',
-          body: 'Trace listening ports to their owning grove, signal processes safely, and copy a PID (y) or its full command (Y) without parsing ss or ps.',
+          title: 'From port to process',
+          body: 'See what holds a port, then signal it or copy its PID without parsing ss or ps.',
         },
         {
-          title: 'TTY + --summary + --json',
-          body: 'Use the full TUI interactively, print a 6-line summary in scrollback, or pipe schema-locked --json / --jsonl into jq or seam.',
+          title: 'Screen, summary or JSON',
+          body: 'The same data as a full screen, six printed lines, or --json for scripts.',
         },
       ],
     },
@@ -172,66 +172,66 @@
       plates: [
         {
           id: 's1-split',
-          label: 'S1 Folio Split',
-          title: 'S1 Wada Folio Split Diff',
-          caption: 'Directory-grouped file rail alongside balanced split Histogram/Myers diffs with calm washes and surgical intraline highlights.',
+          label: 'Split diff',
+          title: 'Split diff',
+          caption: 'Changed files on the left, old and new side by side, with the exact words that changed marked.',
           draw: () => S.drawSeamS1('default'),
         },
         {
           id: 's2-pick-hunk',
-          label: 'S2 Pick-Hunk',
-          title: 'S2 Unified & --pick-hunk Review',
-          caption: 'Stage or skip individual hunks with Space (● staged / ○ skipped) and emit a clean unified patch straight to git apply --cached.',
+          label: 'Pick hunks',
+          title: 'Picking hunks',
+          caption: 'Mark hunks with Space. seam prints them as a patch for git apply --cached and does not touch the repository itself.',
           draw: () => S.drawSeamS2('default'),
         },
         {
           id: 's2-search',
-          label: 'S2 Search Hits',
-          title: 'S2 Live Incremental Search (/frac)',
-          caption: 'Instant regex/literal search across virtualized diff viewports with distinct active-cursor flash and passive match washes.',
+          label: 'Search',
+          title: 'Search',
+          caption: 'Matches are highlighted as you type, and the current one is marked differently from the rest.',
           draw: () => S.drawSeamS2('search'),
         },
         {
           id: 's3a-hex',
-          label: 'S3a Hex',
-          title: 'S3a Binary Hex Inspector (--hex)',
-          caption: 'Silences 0x00 runs, collapses contiguous zero spans, and docks a live u8/u16le/u32le byte decoder at the cursor.',
+          label: 'Hex',
+          title: 'seam --hex',
+          caption: 'Zero bytes fade out, long runs of them collapse, and the bytes under the cursor are decoded as numbers.',
           draw: () => S.drawSeamS3Hex(),
         },
         {
           id: 's3b-json',
-          label: 'S3b JSON Tree',
-          title: 'S3b Streaming JSONL Tree (gauge --jsonl | seam)',
-          caption: 'Foldable tree viewer for structured JSON and JSONL streams with live JSONPath breadcrumbs and IEC byte-size hints.',
+          label: 'JSON tree',
+          title: 'JSON tree',
+          caption: 'Structured output, such as gauge --jsonl, as a tree that folds and shows the path to where you are.',
           draw: () => S.drawSeamS3Json(),
         },
         {
           id: 's3c-inline',
-          label: 'S3c Inline Auto-Table',
-          title: 'S3c Inline Auto-Table (--inline)',
-          caption: 'Turns hyperfine benchmarks and DuckDB JSON into crisp scrollback-native tables with relative fractional bars.',
+          label: 'Inline table',
+          title: 'seam --inline',
+          caption: 'Benchmark and query results printed as a table into the scrollback. Shown here with hyperfine and DuckDB.',
           draw: () => S.drawSeamS3Table(),
         },
         {
           id: 's4-cursor',
-          label: 'S4 Vim Cursor',
-          title: 'S4 Read-Only Cursor & Visual Selection (v)',
-          caption: 'A real cursor with Vim motions, counts, and text objects in every view: v or V to select, yiw or yi" to copy, gf to open $EDITOR at path:line:col.',
+          label: 'Cursor',
+          title: 'Read-only cursor',
+          caption: 'Vim motions, counts and text objects in every view. Select with v, copy with y, press gf to open your editor there.',
           draw: () => S.drawSeamS1('visual'),
         },
       ],
       details: [
         {
-          title: 'Sub-10 ms Pure Rust Diffing',
-          body: 'Zero TypeScript or Zig runtime overhead. Opens git diffs, files, and Bash <(...) process substitutions instantaneously.',
+          title: 'Opens in under 10 ms',
+          body: 'Fast enough to be the default pager for git, man and everything else.',
         },
         {
-          title: 'One Universal Inspection Sink',
-          body: 'Pipe git diff, source files, binary blobs (--hex), JSONL logs, or hyperfine/duckdb tables straight into seam.',
+          title: 'One viewer for everything',
+          body: 'Diffs, files, binaries, JSON, search results and tables share the same keys.',
         },
         {
-          title: 'Vim Motions, Read-Only',
-          body: 'Move with w, f, % and counts, copy text objects over OSC 52, click to place the cursor, stage hunks with --pick-hunk, or press gf to open your editor right there.',
+          title: 'It never changes anything',
+          body: 'seam reads and selects. Changing the repository is strop’s job.',
         },
       ],
     },
@@ -240,52 +240,52 @@
       plates: [
         {
           id: 'r1a-tab',
-          label: 'R1a Kiln Stamp + Tab Popup',
-          title: 'R1a Wada Kiln Stamp + Inline Tab Popup',
-          caption: 'Copper hanko prompt stamp, 3-tone repo path, gripsack & grove chips, faint ghost suffix, and a scrollback-preserving Tab completion card.',
+          label: 'Prompt and Tab',
+          title: 'Prompt and completion',
+          caption: 'The prompt with its copper stamp, a suggestion in faint text, and a completion list that leaves the scrollback intact.',
           draw: () => R.drawStrideR1InsertTab(),
         },
         {
           id: 'r1b-vi-normal',
-          label: 'R1b Vi Normal Multiline',
-          title: 'R1b Modal Vi Normal & 2D Multiline Editing',
-          caption: 'Edit multiline commands freely across a quiet ┆ gutter with real Vi motions, block cursor, and zero Bash PS2 > lock-in.',
+          label: 'Multiline editing',
+          title: 'Multiline editing',
+          caption: 'Move and edit across all lines of a long command with Vi keys, instead of being stuck on the last one.',
           draw: () => R.drawStrideR1Normal2D(),
         },
         {
           id: 'r1c-visual',
-          label: 'R1c Visual + 48c',
-          title: 'R1c Vi Visual Selection, Cinnabar 127 & 48-Col Fit',
-          caption: 'Non-zero exit flips the kiln stamp to cinnabar and survives narrow 48-column splits while keeping cursor width exact.',
+          label: 'Errors, narrow window',
+          title: 'Errors, in a narrow window',
+          caption: 'A failed command turns the stamp red. The layout still holds at 48 columns.',
           draw: () => R.drawStrideR1VisualErr(),
         },
         {
           id: 'r1d-drawer',
-          label: 'R1d Ctrl-R Drawer',
-          title: 'R1d Inline Fuzzy History Drawer (Ctrl-R)',
-          caption: 'Local SQLite WAL fuzzy search with cwd/exit-0 scope pills, secret redaction, and sub-4 ms ranking—no cloud daemon.',
+          label: 'History',
+          title: 'History search',
+          caption: 'Ctrl-R searches a local history file, filtered by directory or by success. Secrets are redacted and nothing leaves the machine.',
           draw: () => R.drawStrideR1Drawer(),
         },
         {
           id: 'r2-hairline',
-          label: 'R2 Minimal Hairline',
-          title: 'R2 Minimal Hairline Style (STRIDE_STYLE=hairline)',
-          caption: 'Prefer whisper restraint over a solid stamp? One environment toggle switches every turn to a calm full-width hairline rule.',
+          label: 'Plain prompt',
+          title: 'Plain prompt',
+          caption: 'Set STRIDE_STYLE=hairline for a thin rule in place of the stamp.',
           draw: () => R.drawStrideR2Minimal(),
         },
       ],
       details: [
         {
-          title: 'Sub-2 ms Prompt, Zero Keystroke Forks',
-          body: 'Direct .git HEAD/index reads plus the libstride.so Bash 5.x builtin deliver instant ghost-text completions even on WSL2.',
+          title: 'Under 2 ms per prompt',
+          body: 'Git state is read directly, without starting git for every prompt.',
         },
         {
-          title: 'Local SQLite WAL & stride pick',
-          body: 'Crash-safe history with automatic secret redaction, frecency z jumps, and an inline fuzzy picker (fd | stride pick) on /dev/tty.',
+          title: 'Your history stays local',
+          body: 'A database on your machine, written so that a crash cannot corrupt it.',
         },
         {
-          title: 'Theme Bridge for Your Whole Shell',
-          body: 'Run stride theme env once at shell startup to harmonize Collet, strop, rg, eza, bat, jq, and terminal ANSI slots at 0 ms cost.',
+          title: 'One picker',
+          body: 'stride pick chooses from any list and returns the original record, not the text on screen.',
         },
       ],
     },
@@ -294,38 +294,38 @@
       plates: [
         {
           id: 'l1-diff-runs',
-          label: 'L1 Zero-Re-Run Diff',
-          title: 'L1 Zero-Re-Run Diff — seam <(reel out -2) <(reel out -1)',
-          caption: 'Diff your last two cargo test runs directly from the bounded tmpfs transcript ring without re-executing the suite—zero tmux scraping.',
+          label: 'Diff two runs',
+          title: 'Diff two runs',
+          caption: 'seam <(reel out -2) <(reel out -1) compares the last two test runs without running them again.',
           draw: () => L.drawReelL1DiffRuns(),
         },
         {
           id: 'l2-locs-pick',
-          label: 'L2 Last Output → Locations',
-          title: 'L2 Last Output → Locations → $EDITOR — reel locs | stride pick',
-          caption: 'Project compiler and Lean 4 diagnostics from the previous command straight into stride pick (collet.loc.v1) and jump into $EDITOR with zero retyping.',
-          draw: () => L.drawReelL2LocsPick(),
+          label: 'Jump to an error',
+          title: 'Jump to an error',
+          caption: 'reel locs --jsonl | seame lists the file and line of every error the last command printed. Press Enter to open your editor there.',
+          draw: () => L.drawReelL2Locs(),
         },
         {
           id: 'l3-ring-browse',
-          label: 'L3 Session Transcript Ring',
-          title: 'L3 Session Transcript Ring — reel list --jsonl | stride pick | seam',
-          caption: 'Browse every non-alt-screen command block in the 0700 tmpfs ring, inspect [alt] exclusions, and pipe any past output straight into seam.',
+          label: 'Browse past output',
+          title: 'Browse past output',
+          caption: 'reel list shows recorded commands. Pick one and read its output again. Full-screen programs are skipped.',
           draw: () => L.drawReelL3RingBrowse(),
         },
       ],
       details: [
         {
-          title: 'Zero-Emulation OSC 133 Relay (v0.5.0)',
-          body: 'Sits Above your shell as a byte-transparent PTY relay—no virtual screen buffer, no tmux requirement, and zero TUI of its own.',
+          title: 'No screen of its own',
+          body: 'It passes every byte through untouched, and you read recordings in seam.',
         },
         {
-          title: 'Bounded 0700 tmpfs Ring + AltScreen Skip',
-          body: 'Captures raw SGR command blocks strictly inside a per-session 0700 tmpfs ring with FIFO eviction, automatically skipping alt-screen TUIs like gauge and seam.',
+          title: 'Kept in memory only',
+          body: 'Recordings are private to your user, limited in size, and gone when the session ends.',
         },
         {
-          title: 'Pure Unix Pipes into seam, stride & $EDITOR',
-          body: 'Diff runs with seam <(reel out -2) <(reel out -1), extract locations via reel locs | stride pick, or replay any block into seam with 0 re-runs.',
+          title: 'No multiplexer needed',
+          body: 'It works in a bare terminal, or inside any multiplexer.',
         },
       ],
     },
@@ -357,6 +357,7 @@
   const wadaRefEl = document.getElementById('plate-wada-ref');
   const detailsEl = document.getElementById('inst-details');
   const gridBtn = document.getElementById('grid-toggle-btn');
+  const stageEl = document.getElementById('showcase-stage');
 
   function renderDetails(inst) {
     if (!detailsEl) return;
@@ -385,8 +386,17 @@
       btn.addEventListener('click', () => {
         activePlateByInst[activeInst] = plate.id;
         renderShowcase();
+        const pressed = pillsEl.querySelector('[aria-pressed="true"]');
+        if (pressed) pressed.focus({ preventScroll: true });
       });
       pillsEl.append(btn);
+    }
+    // On narrow screens the row scrolls; keep the selected view in sight.
+    const pressed = pillsEl.querySelector('[aria-pressed="true"]');
+    if (pressed) {
+      const row = pillsEl.getBoundingClientRect();
+      const pill = pressed.getBoundingClientRect();
+      pillsEl.scrollLeft += pill.left - row.left - (row.width - pill.width) / 2;
     }
   }
 
@@ -399,6 +409,8 @@
     for (const tab of document.querySelectorAll('[data-inst-tab]')) {
       const isSelected = tab.getAttribute('data-inst-tab') === activeInst;
       tab.setAttribute('aria-selected', String(isSelected));
+      tab.tabIndex = isSelected ? 0 : -1;
+      if (isSelected && stageEl) stageEl.setAttribute('aria-labelledby', tab.id);
     }
 
     for (const pbtn of document.querySelectorAll('[data-plate-palette]')) {
@@ -420,8 +432,8 @@
     });
     viewportEl.replaceChildren(svg);
 
-    if (dimsEl) dimsEl.textContent = `${grid.cols} × ${grid.rows} cells · ${palette.name}`;
-    if (titleEl) titleEl.textContent = plate.title;
+    if (dimsEl) dimsEl.textContent = `${grid.cols} × ${grid.rows} cells`;
+    if (titleEl) titleEl.textContent = `${plate.title}.`;
     if (captionEl) captionEl.textContent = plate.caption;
     if (wadaRefEl) wadaRefEl.textContent = palette.wadaRef;
   }
@@ -433,6 +445,16 @@
         activeInst = next;
         renderShowcase();
       }
+    });
+    tab.addEventListener('keydown', ev => {
+      const order = Object.keys(INSTRUMENTS);
+      const at = order.indexOf(activeInst);
+      const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: order.length - 1 }[ev.key];
+      if (to === undefined) return;
+      ev.preventDefault();
+      activeInst = order[(to + order.length) % order.length];
+      renderShowcase();
+      document.getElementById(`tab-${activeInst}`).focus({ preventScroll: true });
     });
   }
 
