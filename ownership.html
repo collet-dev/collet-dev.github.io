@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How ownership works in Collet</title>
+  <meta name="description" content="The five levels of ownership in Collet, what left the set and what covers it now, and what would change the rule.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/tokens.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('collet-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Collet home">
+        <img src="/assets/collet-mark.svg" alt="" width="26" height="26">
+        <span>collet</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#instruments">Instruments</a>
+        <a href="/#set">The set</a>
+        <a href="/ownership.html" aria-current="page">Ownership</a>
+        <a href="/#status">Status</a>
+        <a href="/#install">Install</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">Dark</button>
+        <a class="icon-btn" href="https://github.com/collet-dev/collet">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <h1>How ownership works</h1>
+        <p class="lead">
+          If a program holds the terminal and reads your keys, it is first-party or it is not in the set.
+          This page covers the degrees below that line, what the rule removed, and what would change it.
+          The full text is <a href="https://github.com/collet-dev/collet/blob/main/docs/rfcs/0015-loop-cut-ownership-charter.md">RFC-0015</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="ladder" class="section section-sunken">
+      <div class="container">
+        <div class="section-head">
+          <h2>Five levels, from borrowing to owning</h2>
+          <p>Each level makes one more layer first-party. A filled bar means Collet, or strop, provides that layer.</p>
+        </div>
+        <table class="ladder">
+          <thead>
+            <tr><th scope="col">Level</th><th scope="col" class="mark-col">Color</th><th scope="col" class="mark-col">View</th><th scope="col" class="mark-col">Keys</th><th scope="col" class="mark-col">Engine</th><th scope="col">Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Borrow</th><td><span class="mark"></span><span class="sr-only">Upstream</span></td><td><span class="mark"></span><span class="sr-only">Upstream</span></td><td><span class="mark"></span><span class="sr-only">Upstream</span></td><td><span class="mark"></span><span class="sr-only">Upstream</span></td><td><code>jq</code>, used exactly as released.</td></tr>
+            <tr><th scope="row">Bridge</th><td><span class="mark mark-own"></span><span class="sr-only">Collet</span></td><td><span class="mark"></span><span class="sr-only">Upstream</span></td><td><span class="mark"></span><span class="sr-only">Upstream</span></td><td><span class="mark"></span><span class="sr-only">Upstream</span></td><td><code>eza</code>, printing in the shared palette. No longer an option for a program that reads your keys.</td></tr>
+            <tr><th scope="row">Present</th><td><span class="mark mark-own"></span><span class="sr-only">Collet</span></td><td><span class="mark mark-own"></span><span class="sr-only">Collet</span></td><td><span class="mark"></span><span class="sr-only">Upstream</span></td><td><span class="mark"></span><span class="sr-only">Upstream</span></td><td><code>rg</code> results, opened in <code>seam</code>. Read-only, after the command has finished.</td></tr>
+            <tr><th scope="row">Drive<span class="new">New level</span></th><td><span class="mark mark-own"></span><span class="sr-only">Collet</span></td><td><span class="mark mark-own"></span><span class="sr-only">Collet</span></td><td><span class="mark mark-own"></span><span class="sr-only">Collet</span></td><td><span class="mark"></span><span class="sr-only">Upstream</span></td><td>strop’s git views, which run the real <code>git</code> through its documented machine formats.</td></tr>
+            <tr><th scope="row">Own</th><td><span class="mark mark-own"></span><span class="sr-only">Collet</span></td><td><span class="mark mark-own"></span><span class="sr-only">Collet</span></td><td><span class="mark mark-own"></span><span class="sr-only">Collet</span></td><td><span class="mark mark-own"></span><span class="sr-only">Collet</span></td><td><code>gauge</code>, <code>seam</code>, <code>stride</code>, <code>reel</code>, and strop as an editor.</td></tr>
+          </tbody>
+        </table>
+        <p class="caption">
+          Drive is what makes owning git practical: first-party screens and keys over an engine nobody should rewrite.
+          A Drive surface may use only stable, documented interfaces, and must be able to show you the command it ran.
+        </p>
+      </div>
+    </section>
+
+    <section id="replaced" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>What left the set, and what covers it</h2>
+          <p>These are capable programs. They left because they bring their own keys and layout, because something first-party already does the job, or because no task needed them. Collet will stop generating themes and key maps for them.</p>
+        </div>
+        <ul class="ledger">
+            <li>
+              <div class="ledger-name">lazygit gitui<span class="ledger-job">Git</span></div>
+              <div><p>strop’s git views for daily work. The parts not built yet, such as rebase and stash, are plain <code>git</code> in the shell until they are.</p></div>
+            </li>
+            <li>
+              <div class="ledger-name">tuicr<span class="ledger-job">Review</span></div>
+              <div><p><code>seam</code> for reading a diff, strop for acting on it.</p></div>
+            </li>
+            <li>
+              <div class="ledger-name">gh-dash<span class="ledger-job">Pull requests</span></div>
+              <div><p>Nothing first-party. Pull request dashboards are outside the accepted scope.</p></div>
+            </li>
+            <li>
+              <div class="ledger-name">hx nvim<span class="ledger-job">Editing</span></div>
+              <div><p>strop covers it. <code>seam</code> and the shell verbs still open whatever <code>$EDITOR</code> names, so you can keep another editor.</p></div>
+            </li>
+            <li>
+              <div class="ledger-name">yazi<span class="ledger-job">Files</span></div>
+              <div><p>strop’s folder buffers. Image previews and archive browsing are not planned.</p></div>
+            </li>
+            <li>
+              <div class="ledger-name">hexyl<span class="ledger-job">Hex</span></div>
+              <div><p><code>seam --hex</code>.</p></div>
+            </li>
+            <li>
+              <div class="ledger-name">fastfetch<span class="ledger-job">System banner</span></div>
+              <div><p>Nothing. No task depended on it.</p></div>
+            </li>
+            <li>
+              <div class="ledger-name">tmux tuios herdr<span class="ledger-job">Panes, sessions</span></div>
+              <div><p>Nothing first-party. The instruments keep working inside them, but Collet is dropping its themes and key bridge for them. This is a known gap.</p></div>
+            </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="rules" class="section">
+      <div class="container two-col">
+        <div class="prose">
+          <h2>When a command that only prints gets owned</h2>
+          <p style="margin-top: 0.9rem;">Almost never. All three of these must be true:</p>
+          <ul>
+            <li>You watch it run, and that live view cannot be restyled from outside.</li>
+            <li>Its engine is small, without years of special cases behind it.</li>
+            <li>Few other programs depend on its flags.</li>
+          </ul>
+          <p style="margin-top: 1rem;">A benchmark runner passes, which is why <a href="https://github.com/collet-dev/collet/blob/main/docs/rfcs/0017-lap-benchmark-runner.md"><code>lap</code></a> is accepted. It is not built yet. <code>rg</code>, <code>fd</code>, <code>eza</code>, <code>dust</code>, <code>xh</code> and <code>watchexec</code> do not pass and stay as they are.</p>
+        </div>
+        <div class="prose">
+          <h2>What would change the rule</h2>
+          <p style="margin-top: 0.9rem;">The RFC records the evidence that would move the line:</p>
+          <ul>
+            <li><strong>Own less</strong> if <code>gauge</code> or the pickers go unused in daily work, or if the work often happens on machines without Collet.</li>
+            <li><strong>Link search engines directly</strong> if starting a process becomes noticeable in live search.</li>
+            <li><strong>Add a surface</strong> if a two-week trial without the removed tools keeps hitting the same missing task.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="multiplexer" class="section">
+      <div class="container prose">
+        <h2>Why the multiplexer stays unowned</h2>
+        <p style="margin-top: 0.9rem;">
+          By the rule, a multiplexer is a program that reads your keys, so it should be first-party. Collet does not have one and is not building one.
+          Of all such programs you interact with it least, and a fault in it takes down the most. Collet records it as a gap in the system
+          and does not count it as covered.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Collet. MIT licensed, for Linux x86_64 and WSL2.</span>
+      <div class="footer-links">
+        <a href="https://github.com/collet-dev/collet">Repository</a>
+        <a href="https://github.com/collet-dev/collet/releases">Releases</a>
+        <a href="https://github.com/collet-dev/collet/tree/main/docs/rfcs">RFCs</a>
+        <a href="https://github.com/collet-dev/collet/wiki">Engineering wiki</a>
+        <a href="https://strop.dev">strop</a>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="/assets/site.js"></script>
+</body>
+</html>

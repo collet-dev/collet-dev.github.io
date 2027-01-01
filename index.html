@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Collet — Four precision terminal instruments, cut on one axis</title>
-  <meta name="description" content="Four static Rust terminal instruments for Linux x86_64 and WSL2 — gauge, seam, stride, and reel — forming a multiplexer-agnostic terminal basis unified by Sanzo Wada palettes, schema-locked JSON, and a formally verified core.">
+  <title>Collet: one terminal system instead of a pile of tools</title>
+  <meta name="description" content="First-party terminal programs for Linux x86_64 and WSL2. Collet owns every program that takes over your terminal, keeps upstream engines for commands that print and exit, and leaves plumbing alone.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/tokens.css">
   <script>
@@ -24,324 +24,410 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Collet home">
-        <img src="/assets/collet-mark.svg" alt="" width="28" height="28">
+      <a class="brand" href="/" aria-label="Collet home">
+        <img src="/assets/collet-mark.svg" alt="" width="26" height="26">
         <span>collet</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#showcase">Instruments</a>
-        <a href="#stack">Companion Stack</a>
+        <a href="#instruments">Instruments</a>
+        <a href="#set">The set</a>
+        <a href="/ownership.html">Ownership</a>
+        <a href="#status">Status</a>
         <a href="#install">Install</a>
-        <a href="https://github.com/collet-dev/collet/wiki">Wiki</a>
       </nav>
       <div class="header-actions">
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">Dark</button>
-        <a class="icon-btn" href="https://github.com/collet-dev/collet">GitHub ↗</a>
+        <a class="icon-btn" href="https://github.com/collet-dev/collet">GitHub</a>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <section id="top" class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div>
-            <p class="eyebrow">Linux x86_64 &amp; WSL2 · Static Rust · Multiplexer-Free</p>
-            <h1>Four precision terminal instruments, <em>cut on one axis.</em></h1>
-            <p class="hero-lead">
-              <strong>gauge</strong> monitors processes, cgroups v2, Podman groves, and ports.
-              <strong>seam</strong> projects diffs, binary hex, JSONL streams, manpages, and inline tables.
-              <strong>stride</strong> pairs a sub-2 ms Bash prompt with local SQLite WAL history, 2D multiline Vi, and record-preserving <code>stride pick</code>.
-              <strong>reel</strong> adds a zero-emulation <code>OSC 133</code> transcript relay with zero TUI of its own—built for Linux workstations, WSL2, and <a href="https://alderlinux.github.io/">Alder Linux</a>.
-            </p>
-            <div class="hero-cta">
-              <a class="btn btn-primary" href="#showcase">Inspect Live Plates ↓</a>
-              <a class="btn btn-secondary" href="#install">Install &amp; Quick Start</a>
-              <a class="btn btn-secondary" href="https://github.com/collet-dev/collet/releases">Releases ↗</a>
-            </div>
-          </div>
-
-          <div class="hero-quickstart">
-            <div class="code-head">
-              <strong>gripsack.toml · quick start</strong>
-              <button type="button" class="copy-btn" data-copy-target="hero-gripsack-code" data-copy-label="Copy">Copy</button>
-            </div>
-            <pre class="code-pre" id="hero-gripsack-code"><span class="c-dim"># Pin Collet v0.6.0 in gripsack.toml (Linux x86_64 / WSL2)</span>
-[<span class="c-acc">tools.collet</span>]
-github = <span class="c-ok">"collet-dev/collet"</span>
-bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <span class="c-ok">"stride"</span>, <span class="c-ok">"reel"</span>]
-
-<span class="c-dim"># Enable sub-2 ms prompt, Ctrl-R WAL &amp; Wada palette</span>
-<span class="c-info">eval</span> <span class="c-ok">"$(stride init bash)"</span>
-<span class="c-info">eval</span> <span class="c-ok">"$(stride theme env strop-copper)"</span></pre>
-            <div class="hero-quickstart-foot">
-              <span>Static musl binaries + Bash 5.x libstride.so</span>
-              <span>Zero daemon · Zero GUI deps</span>
-            </div>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>One terminal system instead of a pile of tools.</h1>
+          <p class="lead">
+            Good terminal tools rarely look alike, share keys or fail the same way. Collet fixes that by deciding
+            what to own. Programs you sit inside are built here. Commands that print and exit keep their upstream engines.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#install">Install v0.7.0</a>
+            <a class="btn" href="#instruments">See the instruments</a>
           </div>
         </div>
 
-        <div class="highlights-strip">
-          <div class="highlight-card">
-            <span class="highlight-kicker">01 · Portable</span>
-            <h2>Linux &amp; WSL2 Static musl</h2>
-            <p>Drop-in standalone binaries for Ubuntu, Fedora, Arch, WSL2, and Alder Linux—plus an ABI-pinned <code>libstride.so</code> Bash builtin.</p>
+        <div class="rule" role="group" aria-label="The ownership rule">
+          <div class="rule-row rule-first">
+            <p class="rule-if">It takes over the terminal and reads your keys</p>
+            <div>
+              <p class="rule-then">First-party, or not in the set</p>
+              <p class="rule-names">strop stride seam gauge</p>
+            </div>
           </div>
-          <div class="highlight-card">
-            <span class="highlight-kicker">02 · Cohesive</span>
-            <h2>Sanzo Wada Palettes</h2>
-            <p>Grounded in Sanzo Wada Plates 263, 268, and 343. Shared with <a href="https://strop.dev/">strop</a> and bridged to your CLI stack via <code>stride theme</code>.</p>
+          <div class="cut"><span>The cut</span></div>
+          <div class="rule-row">
+            <p class="rule-if">It prints and exits</p>
+            <div>
+              <p class="rule-then">Upstream engine, shared palette</p>
+              <p class="rule-names">rg fd eza dust xh</p>
+            </div>
           </div>
-          <div class="highlight-card">
-            <span class="highlight-kicker">03 · Composable</span>
-            <h2>Schema-Locked <code>--json</code></h2>
-            <p>Every instrument speaks both quiet TTY and integer-unit <code>--json</code> / <code>--jsonl</code> so scripts and coding agents never scrape prose.</p>
-          </div>
-          <div class="highlight-card">
-            <span class="highlight-kicker">04 · Verified</span>
-            <h2>Formally Verified Core</h2>
-            <p>Pure reducers locked with <a href="https://tauten-dev.github.io/">Tauten v2.11.1</a> boundaries and 151 Lean 4 proofs. <a href="https://github.com/collet-dev/collet/wiki">Read the Wiki →</a></p>
+          <div class="rule-row">
+            <p class="rule-if">It feeds another program</p>
+            <div>
+              <p class="rule-then">Left alone</p>
+              <p class="rule-names">git jq sd coreutils</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="showcase" class="section">
+    <section id="instruments" class="section">
       <div class="container">
         <div class="section-head">
-          <div>
-            <p class="eyebrow">True Character-Cell Renderings</p>
-            <h2>Every plate, rendered on a real terminal cell grid.</h2>
-            <p class="section-sub">
-              No hand-styled CSS mockups. Every preview below is drawn cell-by-cell on an integer <code>(col, row)</code> grid matching Collet’s Rust renderer—switch instruments, views, and Sanzo Wada palettes live.
-            </p>
-          </div>
+          <h2>Programs you sit inside should feel like one program</h2>
+          <p>
+            These are design plates, not screenshots: each is drawn cell by cell on a terminal grid, in the palettes Collet ships.
+            Pick an instrument, a view and a palette. Keys <kbd>1</kbd> to <kbd>4</kbd> switch instruments and <kbd>g</kbd> shows the grid.
+          </p>
         </div>
 
         <div class="instrument-tabs" role="tablist" aria-label="Collet instruments">
           <button type="button" class="inst-tab" role="tab" id="tab-gauge" data-inst-tab="gauge" aria-selected="true" aria-controls="showcase-stage">
-            <div class="inst-tab-head">
-              <span class="inst-tab-name"><span class="inst-num">01</span> gauge</span>
-              <span class="inst-tag">Below · v0.6.0</span>
-            </div>
-            <p>Live kernel runtime observatory: <code>/proc</code>, cgroups v2, PSI, Podman groves, F6 ports, and race-free <code>pidfd</code> signaling.</p>
+            <span class="inst-tab-name">gauge</span>
+            <span class="inst-tab-job">Processes, containers, ports</span>
           </button>
-
-          <button type="button" class="inst-tab" role="tab" id="tab-seam" data-inst-tab="seam" aria-selected="false" aria-controls="showcase-stage">
-            <div class="inst-tab-head">
-              <span class="inst-tab-name"><span class="inst-num">02</span> seam</span>
-              <span class="inst-tag">Below · v0.6.0</span>
-            </div>
-            <p>Read-only diff, binary <code>--hex</code>, JSONL tree, inline tables, and <code>man</code>/locations pager with a Vim cursor and text objects.</p>
+          <button type="button" class="inst-tab" role="tab" id="tab-seam" data-inst-tab="seam" aria-selected="false" aria-controls="showcase-stage" tabindex="-1">
+            <span class="inst-tab-name">seam</span>
+            <span class="inst-tab-job">Diffs, pages, hex, JSON</span>
           </button>
-
-          <button type="button" class="inst-tab" role="tab" id="tab-stride" data-inst-tab="stride" aria-selected="false" aria-controls="showcase-stage">
-            <div class="inst-tab-head">
-              <span class="inst-tab-name"><span class="inst-num">03</span> stride</span>
-              <span class="inst-tag">Inside · v0.6.0</span>
-            </div>
-            <p>Sub-2 ms Bash prompt, local SQLite WAL <code>Ctrl-R</code>, 2D multiline Vi, Tab popup, and record-preserving <code>stride pick</code>.</p>
+          <button type="button" class="inst-tab" role="tab" id="tab-stride" data-inst-tab="stride" aria-selected="false" aria-controls="showcase-stage" tabindex="-1">
+            <span class="inst-tab-name">stride</span>
+            <span class="inst-tab-job">Prompt, history, picker</span>
           </button>
-
-          <button type="button" class="inst-tab" role="tab" id="tab-reel" data-inst-tab="reel" aria-selected="false" aria-controls="showcase-stage">
-            <div class="inst-tab-head">
-              <span class="inst-tab-name"><span class="inst-num">04</span> reel</span>
-              <span class="inst-tag inst-tag-pill">Above · v0.6.0</span>
-            </div>
-            <p>Zero-emulation <code>OSC 133</code> PTY transcript relay &amp; <code>0700 tmpfs</code> ring—zero TUI of its own, pure Unix pipes into <code>seam</code> &amp; <code>stride pick</code>.</p>
+          <button type="button" class="inst-tab" role="tab" id="tab-reel" data-inst-tab="reel" aria-selected="false" aria-controls="showcase-stage" tabindex="-1">
+            <span class="inst-tab-name">reel</span>
+            <span class="inst-tab-job">Recall of past output</span>
           </button>
         </div>
 
-        <div id="showcase-stage" role="tabpanel" aria-label="Interactive CellGrid showcase">
-          <div class="showcase-toolbar">
-            <div class="palette-group" role="group" aria-label="Sanzo Wada terminal palette">
-              <span class="toolbar-label">Palette</span>
-              <button type="button" class="palette-btn" data-plate-palette="strop-copper" aria-pressed="true" title="Sanzo Wada Plate 263">
-                <span class="swatch" style="background:#E8985F"></span>
-                <span>Strop Copper</span>
-              </button>
-              <button type="button" class="palette-btn" data-plate-palette="alder-olive" aria-pressed="false" title="Sanzo Wada Plate 268">
-                <span class="swatch" style="background:#E29A52"></span>
-                <span>Alder Olive</span>
-              </button>
-              <button type="button" class="palette-btn" data-plate-palette="alder-dark" aria-pressed="false" title="Alder Warm Charcoal">
-                <span class="swatch" style="background:#EDA06E"></span>
-                <span>Alder Dark</span>
-              </button>
-              <button type="button" class="palette-btn" data-plate-palette="collet-dark" aria-pressed="false" title="Collet Deep Slate">
-                <span class="swatch" style="background:#E3A54B"></span>
-                <span>Collet Dark</span>
-              </button>
-              <button type="button" class="palette-btn" data-plate-palette="alder-light" aria-pressed="false" title="Sanzo Wada Plate 343">
-                <span class="swatch" style="background:#8D3F16"></span>
-                <span>Alder Light</span>
-              </button>
-            </div>
-
-            <div class="toolbar-right">
-              <button type="button" id="grid-toggle-btn" class="grid-toggle-btn" aria-pressed="false" title="Overlay 1×1 terminal character cells (Shortcut: g)">
-                Cell Grid 1×1
-              </button>
-            </div>
-          </div>
-
+        <div id="showcase-stage" role="tabpanel" aria-labelledby="tab-gauge">
           <div class="plate-subbar">
-            <div id="plate-pills" class="plate-pills" role="group" aria-label="Plate view"></div>
-            <span id="plate-dims" class="plate-dims"></span>
+            <div id="plate-pills" class="plate-pills" role="group" aria-label="View"></div>
           </div>
 
           <div class="plate-stage">
-            <div id="plate-viewport" class="plate-viewport" tabindex="0" aria-label="Terminal CellGrid SVG preview"></div>
-            <div class="plate-caption-bar">
-              <span class="plate-caption-text"><strong id="plate-title"></strong> — <span id="plate-caption"></span></span>
-              <span id="plate-wada-ref" class="plate-wada-ref"></span>
+            <div id="plate-viewport" class="plate-viewport" tabindex="0" role="region" aria-label="Terminal plate, scrolls sideways on narrow screens"></div>
+          </div>
+
+          <div class="plate-caption-bar">
+            <p class="plate-caption-text"><strong id="plate-title"></strong> <span id="plate-caption"></span></p>
+            <p class="plate-dims"><span id="plate-dims"></span><br><span id="plate-wada-ref"></span></p>
+          </div>
+
+          <div class="showcase-toolbar" style="margin: 1.1rem 0 0;">
+            <div class="palette-group" role="group" aria-label="Terminal palette">
+              <button type="button" class="palette-btn" data-plate-palette="strop-copper" aria-pressed="true"><span class="swatch" style="background:#E8985F"></span>Strop Copper</button>
+              <button type="button" class="palette-btn" data-plate-palette="alder-olive" aria-pressed="false"><span class="swatch" style="background:#E29A52"></span>Alder Olive</button>
+              <button type="button" class="palette-btn" data-plate-palette="alder-dark" aria-pressed="false"><span class="swatch" style="background:#EDA06E"></span>Alder Dark</button>
+              <button type="button" class="palette-btn" data-plate-palette="collet-dark" aria-pressed="false"><span class="swatch" style="background:#E3A54B"></span>Collet Dark</button>
+              <button type="button" class="palette-btn" data-plate-palette="alder-light" aria-pressed="false"><span class="swatch" style="background:#8D3F16"></span>Alder Light</button>
             </div>
+            <button type="button" id="grid-toggle-btn" class="grid-toggle-btn" aria-pressed="false">Show cell grid</button>
           </div>
         </div>
 
         <div id="inst-details" class="inst-details"></div>
 
-        <div class="pipeline-ribbon" aria-label="Flagship Unix Composition Pipelines">
-          <div class="code-head">
-            <strong>Unix Composition Ribbon · k ≤ 3 zero-scraping, zero-retyping pipelines</strong>
-            <button type="button" class="copy-btn" data-copy-target="composition-ribbon-code" data-copy-label="Copy">Copy</button>
+        <p class="aside">
+          The fifth member is <a href="https://strop.dev">strop</a>, the editor. It is a separate project with its own site,
+          and it owns editing, git and files in this system.
+        </p>
+      </div>
+    </section>
+
+    <section id="why" class="section section-sunken">
+      <div class="container">
+        <div class="section-head">
+          <h2>A theme file reaches the color. It cannot reach the rest.</h2>
+          <p>
+            Ten things make two tools feel different. This table asks of each one: can it be fixed from outside the tool?
+            Every plain “no” belongs to a program that is reading your keys, so that is where ownership starts.
+          </p>
+        </div>
+
+        <table class="carriers">
+          <thead>
+            <tr><th scope="col">What differs</th><th scope="col" class="col-reach">Fixable from outside?</th><th scope="col">How far that gets you</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Color</th>
+              <td><span class="reach reach-yes">Yes</span></td>
+              <td>Terminal palette slots and environment variables. What each tool means by “cyan” stays its own.</td>
+            </tr>
+            <tr>
+              <th scope="row">Paging, picking, opening the editor</th>
+              <td><span class="reach reach-yes">Yes</span></td>
+              <td><code>PAGER</code>, <code>EDITOR</code> and one <code>path:line:col</code> format.</td>
+            </tr>
+            <tr>
+              <th scope="row">Where config and state live</th>
+              <td><span class="reach reach-yes">Yes</span></td>
+              <td>Generated config, checked by <code>stride doctor</code>.</td>
+            </tr>
+            <tr>
+              <th scope="row">Output of a one-shot command</th>
+              <td><span class="reach reach-yes">Yes</span></td>
+              <td>Send its machine output to a viewer Collet owns.</td>
+            </tr>
+            <tr>
+              <th scope="row">Key bindings</th>
+              <td><span class="reach reach-part">Partly</span></td>
+              <td>A keymap file where the tool has one. Modes and prefixes stay.</td>
+            </tr>
+            <tr>
+              <th scope="row">Borders, icons, bars, spinners</th>
+              <td><span class="reach reach-rare">Rarely</span></td>
+              <td>A few switches, if any.</td>
+            </tr>
+            <tr class="cut-row"><td colspan="3"><div class="cut"><span>The cut: below here, only ownership works</span></div></td></tr>
+            <tr>
+              <th scope="row">Layout and density</th>
+              <td><span class="reach reach-no">No</span></td>
+              <td>Nothing to configure.</td>
+            </tr>
+            <tr>
+              <th scope="row">How you focus, mark, cancel and search</th>
+              <td><span class="reach reach-no">No</span></td>
+              <td>Nothing to configure.</td>
+            </tr>
+            <tr>
+              <th scope="row">On-screen hints that match the keys</th>
+              <td><span class="reach reach-no">No</span></td>
+              <td>Nothing to configure.</td>
+            </tr>
+            <tr>
+              <th scope="row">Narrow windows, resizing, <code>NO_COLOR</code></th>
+              <td><span class="reach reach-no">No</span></td>
+              <td>You can only choose a different tool.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="caption">
+          Command-line flags and error text also differ and cannot be changed from outside. Collet leaves them alone on purpose:
+          scripts, agents and documentation depend on them.
+        </p>
+      </div>
+    </section>
+
+    <section id="set" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>The set</h2>
+          <p>Sorted by what a program does to your terminal, because that decides who should own it.</p>
+        </div>
+
+        <div class="class-block">
+          <div class="class-head">
+            <h3>Loops</h3>
+            <p class="verdict">First-party, every one.</p>
+            <p>They hold the terminal and read your keys. One set of keys and one look across all of them is the goal.</p>
           </div>
-          <pre class="code-pre" id="composition-ribbon-code"><span class="c-dim"># 1. Pick a live listening socket and send a race-free pidfd signal (no ss/ps scraping)</span>
-<span class="c-ok">gauge</span> <span class="c-info">--ports --jsonl</span> | <span class="c-ok">stride</span> pick <span class="c-info">--jsonl --show</span> port,comm,grove | <span class="c-ok">gauge</span> signal <span class="c-info">--stdin-jsonl</span>
+          <div>
+            <ul class="ledger">
+            <li>
+              <div class="ledger-name">strop<span class="ledger-job">Editing</span></div>
+              <div><div class="ledger-line"><p>Modal editing with Vim’s keys, project search and replace, language servers.</p><span class="state state-shipped">Shipped</span></div></div>
+            </li>
+            <li>
+              <div class="ledger-name">strop<span class="ledger-job">Git</span></div>
+              <div><div class="ledger-line"><p>Status, staging by file and hunk, commit and amend, branches, commit graph, blame, and conflicts.</p><span class="state state-shipped">Shipped</span></div><div class="ledger-line"><p>Rebase, stash, cherry-pick, fetch and push, tags, worktrees and reflog, so everyday git work stays in one place.</p><span class="state state-planned">Not built yet</span></div></div>
+            </li>
+            <li>
+              <div class="ledger-name">strop<span class="ledger-job">Files</span></div>
+              <div><div class="ledger-line"><p>A folder opens as text. Edit the names to rename, move, copy, create or trash, then review the changes before they apply.</p><span class="state state-shipped">Shipped</span></div><div class="ledger-line"><p>Marks across folders, a chooser other programs can call, and changing the shell’s directory on exit.</p><span class="state state-planned">Not built yet</span></div></div>
+            </li>
+            <li>
+              <div class="ledger-name">stride<span class="ledger-job">Command line</span></div>
+              <div><div class="ledger-line"><p>Bash prompt, completion, <code>Ctrl-R</code> history, directory jumps, and <code>stride pick</code> for choosing from any list.</p><span class="state state-shipped">Shipped</span></div></div>
+            </li>
+            <li>
+              <div class="ledger-name">seam<span class="ledger-job">Reading</span></div>
+              <div><div class="ledger-line"><p>Diffs, files, man pages, hex, JSON and search results, in one read-only viewer. strop changes the repository; seam only shows it.</p><span class="state state-shipped">Shipped</span></div></div>
+            </li>
+            <li>
+              <div class="ledger-name">gauge<span class="ledger-job">The machine</span></div>
+              <div><div class="ledger-line"><p>Processes, cgroups, Podman containers and listening ports, with signals that cannot hit a recycled PID.</p><span class="state state-shipped">Shipped</span></div></div>
+            </li>
+            </ul>
+            <p class="note">
+              <strong>reel</strong> is first-party too, but it is not a loop. It has no screen. It sits between the terminal and the shell,
+              keeps the output of recent commands in memory, and hands it to <code>seam</code> or <code>stride pick</code>.
+              It is opt-in, and it is shipped.
+            </p>
+          </div>
+        </div>
 
-<span class="c-dim"># 2. Diff your last two test runs directly from the tmpfs ring (0 re-runs)</span>
-<span class="c-ok">seam</span> &lt;(<span class="c-ok">reel</span> out -2) &lt;(<span class="c-ok">reel</span> out -1)
+        <div class="class-block">
+          <div class="class-head">
+            <h3>Streams</h3>
+            <p class="verdict">Upstream engines, shared palette.</p>
+            <p>They print and exit. When you need to move around in the result, it opens in a viewer Collet owns.</p>
+          </div>
+          <ul class="ledger">
+            <li>
+              <div class="ledger-name">rg<span class="ledger-job">Search</span></div>
+              <div><p>The <code>rgs</code> verb opens matches in <code>seam</code>, and <kbd>Enter</kbd> opens your editor at the line.</p></div>
+            </li>
+            <li>
+              <div class="ledger-name">fd<span class="ledger-job">Find files</span></div>
+              <div><p>Feeds <code>stride pick</code>, including the <code>Ctrl-T</code> file picker.</p></div>
+            </li>
+            <li>
+              <div class="ledger-name">eza dust<span class="ledger-job">Listings, disk use</span></div>
+              <div><p>Print straight to the terminal in its palette.</p></div>
+            </li>
+            <li>
+              <div class="ledger-name">xh<span class="ledger-job">HTTP</span></div>
+              <div><p>JSON responses open as a tree in <code>seam</code>.</p></div>
+            </li>
+            <li>
+              <div class="ledger-name">watchexec<span class="ledger-job">Rerun on change</span></div>
+              <div><p>Used as it is.</p></div>
+            </li>
+            <li>
+              <div class="ledger-name">bat<span class="ledger-job">Print a file</span></div>
+              <div><p>Overlaps with <code>seam</code>, which gives one file two looks. Which one becomes the front door is undecided.</p></div>
+            </li>
+            <li>
+              <div class="ledger-name">hyperfine<span class="ledger-job">Benchmarks</span></div>
+              <div><p>Results show as a table in <code>seam</code>.</p><div class="ledger-line"><p>Collet’s own small runner, working name <code>lap</code>, will replace it.</p><span class="state state-planned">Not built yet</span></div></div>
+            </li>
+          </ul>
+        </div>
 
-<span class="c-dim"># 3. Jump from compiler or Lean 4 diagnostics straight into $EDITOR (0 retyping)</span>
-<span class="c-ok">reel</span> locs | <span class="c-ok">stride</span> pick <span class="c-info">--jsonl --show</span> path,line,text | <span class="c-ok">xargs</span> $EDITOR
+        <div class="class-block">
+          <div class="class-head">
+            <h3>Plumbing</h3>
+            <p class="verdict">Borrowed, untouched.</p>
+            <p>Another program reads the output, so its look does not matter and its stability does.</p>
+          </div>
+          <ul class="ledger">
+            <li>
+              <div class="ledger-name">git<span class="ledger-job">Version control</span></div>
+              <div><p>The real <code>git</code> binary does the work underneath strop’s git views.</p></div>
+            </li>
+            <li>
+              <div class="ledger-name">jq sd<span class="ledger-job">Filter, replace</span></div>
+              <div><p>JSON filtering and text replacement inside pipelines.</p></div>
+            </li>
+            <li>
+              <div class="ledger-name">duckdb<span class="ledger-job">SQL</span></div>
+              <div><p>Through <code>-json</code>, with results as a table in <code>seam</code>. Its interactive prompt is a loop Collet does not own.</p></div>
+            </li>
+            <li>
+              <div class="ledger-name">coreutils<span class="ledger-job">Everything else</span></div>
+              <div><p>POSIX and GNU tools, unchanged.</p></div>
+            </li>
+          </ul>
+        </div>
 
-<span class="c-dim"># 4. Project hyperfine benchmarks as a scrollback-native Wada table with fractional bars</span>
-<span class="c-ok">hyperfine</span> <span class="c-info">--export-json -</span> <span class="c-acc">'gauge --summary'</span> <span class="c-acc">'ps aux'</span> | <span class="c-ok">seam</span> <span class="c-info">--inline</span></pre>
-          <div class="code-panel-note">
-            Every pipe preserves structured records (<code>--jsonl</code> / <code>collet.loc.v1</code>) end-to-end. Switch instruments above with keys <code>1</code>–<code>4</code> or toggle the 1×1 character grid with <code>g</code>.
+        <div class="class-block">
+          <div class="class-head">
+            <h3>Host</h3>
+            <p class="verdict">Reached through standards.</p>
+            <p>Hosts contain the other programs. Collet has to work inside whichever one you use.</p>
+          </div>
+          <ul class="ledger">
+            <li>
+              <div class="ledger-name">terminal<span class="ledger-job">Emulator</span></div>
+              <div><p>Any that follows the standards. Collet sets its palette and uses shell-integration marks (<code>OSC 133</code>).</p></div>
+            </li>
+            <li>
+              <div class="ledger-name">bash<span class="ledger-job">Shell</span></div>
+              <div><p>Kept. <code>stride</code> adds to it.</p></div>
+            </li>
+            <li>
+              <div class="ledger-name">multiplexer<span class="ledger-job">Panes, sessions</span></div>
+              <div><div class="ledger-line"><p>Collet will not own, recommend or theme one. The instruments behave the same inside any multiplexer or none, but the multiplexer itself will not match them.</p><span class="state state-gap">Known gap</span></div></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipelines" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>The same tools, without the screen</h2>
+          <p>Each instrument also prints structured records, so you can chain them, and scripts and coding agents never have to parse text meant for people.</p>
+        </div>
+        <div class="two-col">
+          <div>
+            <div class="code-panel">
+              <div class="code-head">
+                <span>Three pipelines</span>
+                <button type="button" class="copy-btn" data-copy-target="pipelines-code" data-copy-label="Copy">Copy</button>
+              </div>
+              <pre class="code-pre" id="pipelines-code" tabindex="0"><span class="c-dim"># Pick a listening port, signal its owner</span>
+gauge --ports --jsonl \
+  | stride pick --jsonl --show port,comm,grove \
+  | gauge signal --stdin-jsonl
+
+<span class="c-dim"># Diff your last two test runs without rerunning them</span>
+seam &lt;(reel out -2) &lt;(reel out -1)
+
+<span class="c-dim"># Step through errors from the last command, open one</span>
+reel locs --jsonl | seame</pre>
+            </div>
+            <p class="caption">The <code>reel</code> lines need a recorded shell, started with <code>reel exec</code>. <code>seame</code> comes from <code>stride init bash --verbs</code>.</p>
+          </div>
+          <div>
+            <div class="code-panel">
+              <div class="code-head">
+                <span>For your AGENTS.md</span>
+                <button type="button" class="copy-btn" data-copy-target="agents-code" data-copy-label="Copy">Copy</button>
+              </div>
+              <pre class="code-pre code-wrap" id="agents-code">- Search and replace with `rg`, `fd` and `sd`. Query JSON, JSONL, SQLite and Parquet with `jq` and `duckdb`.
+- For system state, diffs, history and past output use `gauge --json`, `gauge --ports --jsonl`, `seam --json`, `stride history --json`, `reel list --jsonl` and `reel locs --jsonl`.
+- Do not parse `ps aux`, `ss` or colored diff output with regex when one of these is available.</pre>
+            </div>
+            <p class="caption">Paste it into <code>AGENTS.md</code> or <code>CLAUDE.md</code>.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="stack" class="section">
+    <section id="status" class="section section-sunken">
       <div class="container">
         <div class="section-head">
-          <div>
-            <p class="eyebrow">Audited B₂ Minimal Workstation Basis</p>
-            <h2>What you actually need now.</h2>
-            <p class="section-sub">
-              Collet’s formally audited terminal basis (<strong>B₂</strong>, multiplexer-free) owns 4 precision instruments across 3 planes (<strong>Inside</strong>, <strong>Below</strong>, and <strong>Above</strong> your shell) and pairs cleanly with vetted borrowed giants—zero overlap, zero bloat, unified by <code>stride theme</code> at <strong>0 ms</strong> runtime cost.
-            </p>
-          </div>
+          <h2>What exists, and what is only decided</h2>
+          <p>v0.7.0 was released before this ownership rule was adopted. The rule is accepted; the work it asks for has not landed.</p>
         </div>
 
-        <div class="stack-owned-grid" aria-label="Owned by Collet across 3 terminal planes">
-          <div class="owned-card">
-            <div class="owned-card-top">
-              <span class="owned-name">gauge</span>
-              <span class="owned-plane">Below · v0.6.0</span>
-            </div>
-            <p>Live kernel runtime: <code>/proc</code>, cgroups v2, PSI, Podman groves, listening ports, and race-free <code>pidfd</code> signaling.</p>
-            <div class="owned-replaces">Replaces htop · btm</div>
+        <div class="status-grid">
+          <div class="status-col">
+            <span class="state state-shipped">Shipped in v0.7.0</span>
+            <dl>
+              <div><dt>gauge, seam, stride and reel</dt><dd>Static binaries for Linux x86_64 and WSL2, plus a loadable builtin for Bash 5.x.</dd></div>
+              <div><dt>One key table</dt><dd>Footer hints and help are generated from the same table that handles the keys, so they cannot disagree.</dd></div>
+              <div><dt>One set of palettes</dt><dd>Seven, checked for contrast. <code>stride theme env</code> passes them to <code>eza</code>, <code>rg</code>, <code>bat</code> and <code>jq</code>.</dd></div>
+              <div><dt>Machine-checked proofs</dt><dd>132 domain and 19 refinement theorems in Lean 4. <a href="https://github.com/collet-dev/collet/wiki/Lean-4-Calculi-and-Proofs">What they cover</a></dd></div>
+              <div><dt>strop, released separately</dt><dd>Editing, and the git and folder views marked as shipped above.</dd></div>
+            </dl>
           </div>
 
-          <div class="owned-card">
-            <div class="owned-card-top">
-              <span class="owned-name">seam</span>
-              <span class="owned-plane">Below · v0.6.0</span>
-            </div>
-            <p>Read-only diff, <code>--pick-hunk</code>, binary <code>--hex</code>, JSONL tree, inline tables, and SGR/<code>man</code>/locations projection.</p>
-            <div class="owned-replaces">Replaces delta · hunk · hexyl · less</div>
-          </div>
-
-          <div class="owned-card">
-            <div class="owned-card-top">
-              <span class="owned-name">stride</span>
-              <span class="owned-plane">Inside+Below · v0.6.0</span>
-            </div>
-            <p>Sub-2 ms Bash prompt, SQLite WAL <code>Ctrl-R</code>, 2D multiline Vi, Tab popup, frecency <code>z</code>, and <code>stride pick</code>.</p>
-            <div class="owned-replaces">Replaces starship · atuin · zoxide · fzf · flyline</div>
-          </div>
-
-          <div class="owned-card">
-            <div class="owned-card-top">
-              <span class="owned-name">reel</span>
-              <span class="owned-plane">Above · v0.6.0</span>
-            </div>
-            <p>Zero-emulation <code>OSC 133</code> PTY transcript relay &amp; <code>0700 tmpfs</code> ring—zero TUI, pipes into <code>seam</code> &amp; <code>stride pick</code>.</p>
-            <div class="owned-replaces">Replaces tmux capture-pane hacks</div>
-          </div>
-        </div>
-
-        <div class="stack-layout">
-          <div class="stack-card">
-            <h3>Vetted Borrowed Giants (Zero Overlap)</h3>
-            <p>Collet never rewrites world-class native tools. Pin these alongside Collet in <code>gripsack.toml</code> and Alder images for a complete, non-redundant workstation:</p>
-            <div class="companion-rows">
-              <div class="companion-row">
-                <div class="companion-row-top">
-                  <span class="companion-tools">rg · fd · sd · eza · dust · yazi</span>
-                  <span class="companion-role">Search, Files &amp; Replace</span>
-                </div>
-                <p>SIMD literal search (<code>ripgrep</code>), gitignore-aware file walking, regex replacement, fast directory listings, disk trees, and interactive file management—all harmonized by <code>LS_COLORS</code>.</p>
-              </div>
-              <div class="companion-row">
-                <div class="companion-row-top">
-                  <span class="companion-tools">jq · duckdb · xh · watchexec · hyperfine</span>
-                  <span class="companion-role">Structured Data, HTTP &amp; Ops</span>
-                </div>
-                <p>Filter Collet’s <code>--json</code> / <code>--jsonl</code> streams with <code>jq</code>, run local SQL over <code>.sqlite</code>/<code>.jsonl</code>/<code>.parquet</code> with <code>duckdb</code>, query APIs with <code>xh</code>, watch loops with <code>watchexec</code>, and benchmark with <code>hyperfine</code>.</p>
-              </div>
-              <div class="companion-row">
-                <div class="companion-row-top">
-                  <span class="companion-tools">strop / hx (or nvim) · lazygit · gh · worktrunk</span>
-                  <span class="companion-role">Editing &amp; Git Mutation</span>
-                </div>
-                <p>Modal text editing on matching Sanzo Wada palettes plus interactive Git/PR/worktree mutation. <code>seam</code> handles read-only review and hunk curation; <code>lazygit</code>/<code>gh</code>/<code>worktrunk</code> handle write-side Git flows.</p>
-              </div>
-              <div class="companion-row">
-                <div class="companion-row-top">
-                  <span class="companion-tools">Ghostty · Windows Terminal · herdr · tuios · tmux</span>
-                  <span class="companion-role">Terminal / Mux (Optional)</span>
-                </div>
-                <p><strong>Collet is multiplexer-free</strong>: every instrument (including <code>reel</code>’s <code>OSC 133</code> transcript ring) works identically with or without <code>tmux</code>. Keep a multiplexer or terminal panes purely for layout or detach—never for scrollback scraping.</p>
-              </div>
-            </div>
-
-            <div class="retired-callout">
-              <strong>Retired by Collet (safe to drop):</strong> <code>htop</code>/<code>btm</code>, <code>delta</code>/<code>hunk</code>/<code>less</code> pager, <code>starship</code>/<code>atuin</code>/<code>zoxide</code>/<code>fzf</code>/<code>flyline</code>, <code>hexyl</code>, and <code>tmux</code> scrollback-scraping scripts. Keep <code>bat</code> optional for standalone syntax dumps, or let <code>seam</code> handle <code>PAGER</code> and <code>MANPAGER</code> cleanly.
-            </div>
-          </div>
-
-          <div class="stack-right">
-            <div class="code-panel">
-              <div class="code-head">
-                <strong>One palette across every tool · 0 ms runtime cost</strong>
-                <button type="button" class="copy-btn" data-copy-target="theme-bridge-code" data-copy-label="Copy">Copy</button>
-              </div>
-              <pre class="code-pre" id="theme-bridge-code"><span class="c-dim"># Export Wada 263 tokens to collet, eza, fd, rg, bat &amp; jq</span>
-<span class="c-info">eval</span> <span class="c-ok">"$(stride theme env strop-copper)"</span>
-
-<span class="c-dim"># Optional: write static config files + terminal OSC 4/10/11</span>
-stride theme apply strop-copper
-stride theme osc strop-copper</pre>
-              <div class="code-panel-note">
-                Emits calibrated <code>COLLET_THEME</code>, <code>LS_COLORS</code>, <code>JQ_COLORS</code>, <code>BAT_THEME</code>, and ANSI-16 slots with integer WCAG contrast—zero background daemons, zero per-command wrappers.
-              </div>
-            </div>
-
-            <div class="code-panel">
-              <div class="code-head">
-                <strong>AGENTS.md · 2-line coding agent snippet</strong>
-                <button type="button" class="copy-btn" data-copy-target="agents-snippet-code" data-copy-label="Copy">Copy</button>
-              </div>
-              <pre class="code-pre" id="agents-snippet-code">- Prefer the workstation's vetted CLI basis over prose scraping: `rg`/`fd`/`sd` for search/replace, `jq`/`duckdb` for JSON/JSONL/SQLite/Parquet, `xh` for HTTP, `watchexec`/`hyperfine` for watch/bench, and Collet's `--json`/`--jsonl` outputs (`gauge --json`, `gauge --ports --jsonl`, `seam --json`, `stride history --json`, `reel list --jsonl`, `reel locs --jsonl`) whenever installed.
-- Never parse `ps aux`, `ss`, or colorized diff output with regex when the corresponding `--json` mode is available.</pre>
-              <div class="code-panel-note">
-                Drop this into your global <code>AGENTS.md</code>, <code>GEMINI.md</code>, or <code>CLAUDE.md</code> so coding agents use Collet’s schema-locked JSON automatically.
-              </div>
-            </div>
+          <div class="status-col">
+            <span class="state state-planned">Accepted, not built yet</span>
+            <dl>
+              <div><dt>The ownership charter in the code</dt><dd>v0.7.0 still generates themes for tools that have left the set and a key bridge for <code>tmux</code>. Both go. <a href="https://github.com/collet-dev/collet/blob/main/docs/rfcs/0015-loop-cut-ownership-charter.md">RFC-0015</a></dd></div>
+              <div><dt>One design source</dt><dd>Palettes, color roles, glyphs and key meanings as one versioned package that strop uses too. Today strop keeps its own copy of the accent. <a href="https://github.com/collet-dev/collet/blob/main/docs/rfcs/0016-design-source-and-first-party-conformance.md">RFC-0016</a></dd></div>
+              <div><dt>A benchmark runner</dt><dd>Working name <code>lap</code>. It will warn when the machine was busy during a run. <a href="https://github.com/collet-dev/collet/blob/main/docs/rfcs/0017-lap-benchmark-runner.md">RFC-0017</a></dd></div>
+              <div><dt>Complete git and file management in strop</dt><dd>The unbuilt parts listed under Loops, plus a way to open git status straight from the shell.</dd></div>
+            </dl>
           </div>
         </div>
       </div>
@@ -350,71 +436,78 @@ stride theme osc strop-copper</pre>
     <section id="install" class="section">
       <div class="container">
         <div class="section-head">
-          <div>
-            <p class="eyebrow">Install &amp; Quick Start</p>
-            <h2>One manifest, or standalone tarballs.</h2>
-            <p class="section-sub">
-              Built exclusively for <strong>Linux x86_64</strong> and <strong>WSL2</strong>. Zero desktop, GTK, or runtime dependencies.
-            </p>
-          </div>
+          <h2>Install</h2>
+          <p>Linux x86_64 and WSL2 only. The binaries are static and need no desktop libraries or daemon.</p>
         </div>
-
-        <div class="install-grid">
-          <div class="code-panel">
-            <div class="code-head">
-              <strong>gripsack.toml + ~/.bashrc</strong>
-              <button type="button" class="copy-btn" data-copy-target="install-gripsack-code" data-copy-label="Copy">Copy</button>
-            </div>
-            <pre class="code-pre" id="install-gripsack-code"><span class="c-dim"># 1. Pin in gripsack.toml</span>
-[<span class="c-acc">tools.collet</span>]
-github = <span class="c-ok">"collet-dev/collet"</span>
-bins   = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <span class="c-ok">"stride"</span>, <span class="c-ok">"reel"</span>]
-
-<span class="c-dim"># 2. Wire into ~/.bashrc</span>
-<span class="c-info">eval</span> <span class="c-ok">"$(stride init bash --verbs)"</span>
-<span class="c-info">eval</span> <span class="c-ok">"$(stride theme env strop-copper)"</span>
-<span class="c-info">export</span> PAGER=<span class="c-ok">"seam -F"</span>
-<span class="c-info">export</span> GIT_PAGER=<span class="c-ok">"seam -F"</span>
-<span class="c-info">export</span> MANPAGER=<span class="c-ok">"seam --man"</span></pre>
-            <div class="code-panel-note">
-              Prefer the unstamped hairline prompt? Add <code>export STRIDE_STYLE=hairline</code> before <code>stride init bash</code>.
-            </div>
-          </div>
-
-          <div class="install-notes">
-            <div class="note-card">
-              <h3>GitHub Releases (Static musl + glibc 2.28 <code>libstride.so</code>)</h3>
-              <p>
-                Download prebuilt static <code>x86_64-unknown-linux-musl</code> archives for <code>gauge</code>, <code>seam</code>, and <code>stride</code>—plus the Bash 5.x loadable builtin <code>libstride.so</code>—directly from <a href="https://github.com/collet-dev/collet/releases">GitHub Releases ↗</a>.
-              </p>
-            </div>
-            <div class="note-card">
-              <h3>Alder Linux &amp; Distro-Agnostic Rollout</h3>
-              <p>
-                Collet ships cleanly in <a href="https://alderlinux.github.io/">Alder Linux</a> base images and runs identically on Ubuntu, Fedora, Arch, Debian, and WSL2 with the same Sanzo Wada palettes as <a href="https://strop.dev/">strop</a>.
-              </p>
-            </div>
-            <div class="note-card">
-              <h3>Architecture, Proofs &amp; Verification</h3>
-              <p>
-                Curious about the formal Terminal Completeness Basis (26/26 shipped tasks), 151 Lean 4 theorems, Tauten v2.11.1 effect locks, or <code>.plate</code> parity testing? Everything lives in the <a href="https://github.com/collet-dev/collet/wiki">Proofs &amp; Formalization Wiki ↗</a> and <a href="https://github.com/collet-dev/collet/tree/main/docs/rfcs">RFCs ↗</a>.
-              </p>
-            </div>
-          </div>
+        <div class="two-col">
+          <ol class="steps">
+            <li>
+              <h3>1. Get the binaries</h3>
+              <p>Download them from <a href="https://github.com/collet-dev/collet/releases/tag/v0.7.0">the v0.7.0 release</a>, or pin them with <a href="https://gripsack.dev">Gripsack</a>:</p>
+              <div class="code-panel">
+                <div class="code-head"><span>gripsack.toml</span><button type="button" class="copy-btn" data-copy-target="gripsack-code" data-copy-label="Copy">Copy</button></div>
+                <pre class="code-pre" id="gripsack-code" tabindex="0">[tools.collet]
+github  = <span class="c-ok">"collet-dev/collet"</span>
+version = <span class="c-ok">"v0.7.0"</span>
+asset   = <span class="c-ok">"collet-*-x86_64-unknown-linux-musl.tar.gz"</span>
+bin     = [<span class="c-ok">"gauge"</span>, <span class="c-ok">"seam"</span>, <span class="c-ok">"stride"</span>, <span class="c-ok">"reel"</span>]</pre>
+              </div>
+              <p class="caption">The release also has <code>libstride.so</code>, an optional Bash 5.x builtin. Put it in <code>~/.local/lib/bash/</code> and <code>stride</code> will find it.</p>
+            </li>
+            <li>
+              <h3>2. Add the editor</h3>
+              <p>strop has its own installer and releases. See <a href="https://strop.dev/start.html">its first ten minutes</a>.</p>
+              <div class="code-panel">
+                <div class="code-head"><span>Shell</span><button type="button" class="copy-btn" data-copy-target="strop-code" data-copy-label="Copy">Copy</button></div>
+                <pre class="code-pre" id="strop-code" tabindex="0">curl -fsSL https://strop.dev/install.sh | sh</pre>
+              </div>
+            </li>
+          </ol>
+          <ol class="steps" start="3">
+            <li>
+              <h3>3. Turn it on in Bash</h3>
+              <p>This adds the prompt, history and picker, sets the palette, and makes <code>seam</code> the pager for git and man pages.</p>
+              <div class="code-panel">
+                <div class="code-head"><span>~/.bashrc</span><button type="button" class="copy-btn" data-copy-target="bashrc-code" data-copy-label="Copy">Copy</button></div>
+                <pre class="code-pre" id="bashrc-code" tabindex="0">eval <span class="c-ok">"$(stride init bash --verbs)"</span>
+eval <span class="c-ok">"$(stride theme env strop-copper)"</span>
+export EDITOR=strop
+export GIT_PAGER=<span class="c-ok">"seam -F"</span></pre>
+              </div>
+              <p class="caption">For a plain rule above the prompt instead of the copper stamp, put <code>export STRIDE_STYLE=hairline</code> first.</p>
+            </li>
+            <li>
+              <h3>4. Check it</h3>
+              <p><code>stride doctor</code> reports what is set up and what is missing.</p>
+            </li>
+          </ol>
         </div>
+      </div>
+    </section>
+
+    <section id="next" class="section">
+      <div class="container">
+        <div class="section-head"><h2>Where to go next</h2></div>
+        <ul class="links">
+          <li><a href="/ownership.html"><strong>How ownership works</strong><span>The five levels of ownership, what left the set, and what would change the rule.</span></a></li>
+          <li><a href="https://github.com/collet-dev/collet"><strong>The repository</strong><span>Source, releases and issues for the instruments.</span></a></li>
+          <li><a href="https://github.com/collet-dev/collet/tree/main/docs/rfcs"><strong>The RFCs</strong><span>Every accepted design, from the key table to the transcript relay.</span></a></li>
+          <li><a href="https://github.com/collet-dev/collet/wiki"><strong>The engineering wiki</strong><span>The task model behind the set, the Lean 4 proofs, and how the plates are checked.</span></a></li>
+          <li><a href="https://strop.dev"><strong>strop</strong><span>The editor, with its own guide and releases.</span></a></li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span><strong>collet-dev</strong> · Precision terminal instruments for Linux x86_64 &amp; WSL2.</span>
+      <span>Collet. MIT licensed, for Linux x86_64 and WSL2.</span>
       <div class="footer-links">
-        <a href="https://github.com/collet-dev">GitHub Org</a>
-        <a href="https://github.com/collet-dev/collet">Monorepo</a>
+        <a href="https://github.com/collet-dev/collet">Repository</a>
         <a href="https://github.com/collet-dev/collet/releases">Releases</a>
         <a href="https://github.com/collet-dev/collet/tree/main/docs/rfcs">RFCs</a>
-        <a href="https://github.com/collet-dev/collet/wiki">Proofs &amp; Formalization Wiki</a>
+        <a href="https://github.com/collet-dev/collet/wiki">Engineering wiki</a>
+        <a href="https://strop.dev">strop</a>
       </div>
     </div>
   </footer>
